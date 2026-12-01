@@ -45,7 +45,10 @@
   </h2>
 
   <div class="card">
-    <button id="btn-scan" type="button" onclick="toggleScanner()">📷 Scansiona Codice a Barre</button>
+    <div style="display:flex; gap:8px;">
+      <button id="btn-scan" type="button" onclick="toggleScanner()">📷 Scansiona Codice a Barre</button>
+      <button id="btn-torch" type="button" class="secondary" style="width:auto; display:none; white-space:nowrap;" onclick="toggleTorcia()">🔦 Torcia</button>
+    </div>
     <div id="stato"></div>
     <div id="reader"></div>
 
@@ -105,6 +108,7 @@
 
     let html5QrCode = null;
     let scannerAttivo = false;
+    let torciaAccesa = false;
     let inventarioCompleto = [];
     let filtroCorrente = 'Tutti';
 
@@ -136,19 +140,40 @@
     function toggleScanner() {
       const readerDiv = document.getElementById('reader');
       const btn = document.getElementById('btn-scan');
+      const btnTorch = document.getElementById('btn-torch');
 
       if (!scannerAttivo) {
         if (typeof Html5Qrcode === 'undefined' || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
           setStato("Fotocamera non disponibile in questo browser. Inserisci il codice EAN.");
           return;
         }
-        setStato("Avvio fotocamera...");
+        setStato("Avvio fotocamera HD...");
         readerDiv.style.display = 'block';
-        btn.innerText = '✖ Chiudi Fotocamera';
+        btn.innerText = '✖ Chiudi';
         btn.style.background = '#64748b';
-        html5QrCode = new Html5Qrcode("reader");
+        btnTorch.style.display = 'block';
+        torciaAccesa = false;
 
-        const config = { fps: 10, qrbox: { width: 260, height: 140 } };
+        const formats = [
+          Html5QrcodeSupportedFormats.EAN_13,
+          Html5QrcodeSupportedFormats.EAN_8,
+          Html5QrcodeSupportedFormats.UPC_A,
+          Html5QrcodeSupportedFormats.UPC_E
+        ];
+        html5QrCode = new Html5Qrcode("reader", { formatsToSupport: formats, verbose: false });
+
+        const config = {
+          fps: 15,
+          qrbox: { width: 280, height: 120 },
+          aspectRatio: 1.5,
+          videoConstraints: {
+            facingMode: "environment",
+            width: { ideal: 1280 },
+            height: { ideal: 720 },
+            advanced: [{ focusMode: "continuous" }]
+          }
+        };
+
         const onScanSuccess = (decodedText) => {
           document.getElementById('ean').value = decodedText;
           chiudiScannerUI();
@@ -163,11 +188,12 @@
           () => {}
         ).then(() => {
           scannerAttivo = true;
-          setStato("Inquadra il codice a barre.");
+          setStato("Tieni il codice a 15-20 cm ed evita riflessi sulla plastica.");
         }).catch(() => {
           Html5Qrcode.getCameras().then(cameras => {
             if (cameras && cameras.length > 0) {
-              return html5QrCode.start(cameras[0].id, config, onScanSuccess, () => {}).then(() => {
+              const camId = cameras[cameras.length - 1].id;
+              return html5QrCode.start(camId, { fps: 15, qrbox: { width: 280, height: 120 } }, onScanSuccess, () => {}).then(() => {
                 scannerAttivo = true;
                 setStato("Fotocamera attiva.");
               });
@@ -184,12 +210,28 @@
       }
     }
 
+    function toggleTorcia() {
+      if (!html5QrCode || !scannerAttivo) return;
+      torciaAccesa = !torciaAccesa;
+      html5QrCode.applyVideoConstraints({
+        advanced: [{ torch: torciaAccesa }]
+      }).then(() => {
+        document.getElementById('btn-torch').innerText = torciaAccesa ? '🔦 Off' : '🔦 Torcia';
+      }).catch(() => {
+        setStato("Torcia non controllabile da questo browser.");
+      });
+    }
+
     function chiudiScannerUI() {
       const readerDiv = document.getElementById('reader');
       const btn = document.getElementById('btn-scan');
+      const btnTorch = document.getElementById('btn-torch');
       scannerAttivo = false;
+      torciaAccesa = false;
       btn.innerText = '📷 Scansiona Codice a Barre';
       btn.style.background = 'var(--primary)';
+      btnTorch.style.display = 'none';
+      btnTorch.innerText = '🔦 Torcia';
       readerDiv.style.display = 'none';
       if (html5QrCode) {
         html5QrCode.stop().catch(() => {}).finally(() => {
@@ -251,7 +293,6 @@
 
       document.getElementById('lista').innerHTML = "Salvataggio...";
       try {
-        // text/plain evita il preflight CORS su Google Apps Script
         const resp = await fetch(API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
