@@ -6,12 +6,13 @@
   <title>Dispensa Casa</title>
   <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
   <style>
-    :root { --primary: #2563eb; --danger: #dc2626; --warn: #d97706; --ok: #16a34a; --bg: #f8fafc; }
+    :root { --primary: #2563eb; --whatsapp: #16a34a; --danger: #dc2626; --warn: #d97706; --ok: #16a34a; --bg: #f8fafc; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); margin: 0; padding: 16px; color: #1e293b; }
     h2 { margin: 0 0 12px 0; font-size: 20px; display: flex; justify-content: space-between; align-items: center; }
     .card { background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 16px; }
     button { background: var(--primary); color: #fff; border: none; border-radius: 8px; padding: 12px 16px; font-size: 15px; font-weight: 600; cursor: pointer; width: 100%; }
     button.secondary { background: #e2e8f0; color: #334155; }
+    button.whatsapp { background: var(--whatsapp); color: #fff; margin-bottom: 10px; }
     button.small { padding: 6px 10px; font-size: 13px; width: auto; }
     input, select { width: 100%; padding: 10px; margin: 6px 0 12px 0; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 16px; box-sizing: border-box; }
     label { font-size: 13px; font-weight: 600; color: #475569; }
@@ -93,6 +94,7 @@
   </div>
 
   <div class="card">
+    <button type="button" class="whatsapp" onclick="condividiWhatsApp()">💬 Invia scadenze su WhatsApp</button>
     <div class="filters">
       <button type="button" class="active" onclick="filtra('Tutti', this)">Tutti</button>
       <button type="button" onclick="filtra('Frigo', this)">❄️ Frigo</button>
@@ -342,6 +344,42 @@
       renderLista();
     }
 
+    function calcolaDiffGiorni(scadenzaIso) {
+      const parti = String(scadenzaIso).split('-');
+      if (parti.length !== 3) return 999;
+      const oggi = new Date();
+      oggi.setHours(0, 0, 0, 0);
+      const scad = new Date(Number(parti[0]), Number(parti[1]) - 1, Number(parti[2]));
+      return Math.round((scad - oggi) / (1000 * 60 * 60 * 24));
+    }
+
+    function condividiWhatsApp() {
+      if (!inventarioCompleto || inventarioCompleto.length === 0) {
+        alert("Non ci sono prodotti attivi in dispensa.");
+        return;
+      }
+
+      // Prende i prodotti in scadenza entro 3 giorni o già scaduti; se non ce ne sono, elenca i primi 5
+      let selezionati = inventarioCompleto.filter(p => calcolaDiffGiorni(p.scadenza) <= 3);
+      let intestazione = "⚠️ *Dispensa Casa — Da consumare o controllare:*\n";
+
+      if (selezionati.length === 0) {
+        selezionati = inventarioCompleto.slice(0, 5);
+        intestazione = "🛒 *Dispensa Casa — Prossime scadenze:*\n";
+      }
+
+      const righe = selezionati.map(p => {
+        const diff = calcolaDiffGiorni(p.scadenza);
+        const dataIt = p.scadenza.split('-').reverse().join('/');
+        if (diff < 0) return `• *${p.prodotto}* (${p.posizione}) — SCADUTO (${dataIt})`;
+        if (diff === 0) return `• *${p.prodotto}* (${p.posizione}) — SCADE OGGI`;
+        return `• *${p.prodotto}* (${p.posizione}) — tra ${diff} gg (${dataIt})`;
+      });
+
+      const testo = encodeURIComponent(intestazione + "\n" + righe.join("\n"));
+      window.open(`https://wa.me/?text=${testo}`, "_blank");
+    }
+
     function renderLista() {
       const container = document.getElementById('lista');
       const filtrati = filtroCorrente === 'Tutti'
@@ -353,12 +391,8 @@
         return;
       }
 
-      const oggi = new Date();
-      oggi.setHours(0, 0, 0, 0);
-
       container.innerHTML = filtrati.map(p => {
-        const scad = new Date(p.scadenza);
-        const diffGg = Math.ceil((scad - oggi) / (1000 * 60 * 60 * 24));
+        const diffGg = calcolaDiffGiorni(p.scadenza);
         let classe = 'ok';
         let testoScad = `Scade tra ${diffGg} gg (${p.scadenza.split('-').reverse().join('/')})`;
 
