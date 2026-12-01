@@ -3,6 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Dispensa Casa">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="icon" type="image/png" href="icon.png">
   <title>Dispensa Casa</title>
   <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
   <style>
@@ -21,17 +28,17 @@
     .riconosciuto-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 12px; margin-bottom: 12px; display: none; }
     .riconosciuto-titolo { font-size: 16px; font-weight: 700; color: #1e3a8a; }
     .riconosciuto-meta { font-size: 12px; color: #3b82f6; margin-top: 2px; }
-    .quick-days { display: flex; gap: 6px; margin-bottom: 12px; }
-    .quick-days button { padding: 6px; font-size: 12px; background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe; }
-    .item { display: flex; justify-content: space-between; align-items: center; padding: 12px; border-bottom: 1px solid #f1f5f9; }
+    .suggerimento-scad { font-size: 12px; color: #1e40af; background: #eff6ff; border: 1px solid #bfdbfe; padding: 8px 10px; border-radius: 8px; margin: 6px 0 8px 0; display: none; cursor: pointer; }
+    .item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px; border-bottom: 1px solid #f1f5f9; }
     .item:last-child { border-bottom: none; }
     .badge { padding: 3px 8px; border-radius: 6px; font-size: 12px; font-weight: 700; color: #fff; }
     .scaduto { background: var(--danger); }
     .in-scadenza { background: var(--warn); }
     .ok { background: var(--ok); }
+    .consumato-badge { background: #64748b; }
     .meta { font-size: 12px; color: #64748b; margin-top: 3px; }
     .filters { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 8px; }
-    .filters button { width: auto; padding: 6px 12px; font-size: 13px; background: #e2e8f0; color: #334155; }
+    .filters button { width: auto; padding: 6px 12px; font-size: 13px; background: #e2e8f0; color: #334155; white-space: nowrap; }
     .filters button.active { background: var(--primary); color: #fff; }
   </style>
 </head>
@@ -69,24 +76,20 @@
       </div>
 
       <label style="display:block; margin-top:10px;">Nome Prodotto</label>
-      <input type="text" id="prodotto" placeholder="Es. Latte Parzialmente Scremato">
+      <input type="text" id="prodotto" placeholder="Es. Latte, Salviette, Caffè...">
 
       <label>Dove lo metti?</label>
       <select id="posizione">
         <option value="Frigo">❄️ Frigo</option>
         <option value="Dispensa">🗄️ Dispensa</option>
         <option value="Freezer">🧊 Freezer</option>
+        <option value="Lavoro">💼 Lavoro</option>
       </select>
     </div>
 
     <div id="blocco-scadenza" style="margin-top: 10px;">
-      <label>Data di Scadenza</label>
-      <div class="quick-days">
-        <button type="button" onclick="setGiorni(3)">+3 gg</button>
-        <button type="button" onclick="setGiorni(7)">+7 gg</button>
-        <button type="button" onclick="setGiorni(15)">+15 gg</button>
-        <button type="button" onclick="setGiorni(30)">+1 mese</button>
-      </div>
+      <label>Data di Scadenza (esatta da confezione)</label>
+      <div id="suggerimento-scad" class="suggerimento-scad" onclick="applicaGiorniSuggeriti()"></div>
       <input type="date" id="scadenza">
 
       <button type="button" onclick="salva()">➕ Aggiungi in Dispensa</button>
@@ -100,6 +103,8 @@
       <button type="button" onclick="filtra('Frigo', this)">❄️ Frigo</button>
       <button type="button" onclick="filtra('Dispensa', this)">🗄️ Dispensa</button>
       <button type="button" onclick="filtra('Freezer', this)">🧊 Freezer</button>
+      <button type="button" onclick="filtra('Lavoro', this)">💼 Lavoro</button>
+      <button type="button" onclick="filtra('Consumati', this)">🗑️ Consumati</button>
     </div>
     <div id="lista">Caricamento inventario...</div>
   </div>
@@ -111,24 +116,20 @@
     let html5QrCode = null;
     let scannerAttivo = false;
     let torciaAccesa = false;
-    let inventarioCompleto = [];
+    let prodottiAttivi = [];
+    let prodottiConsumati = [];
     let filtroCorrente = 'Tutti';
+    let giorniSuggeritiCorrente = null;
 
     window.onload = function() {
       const u = localStorage.getItem('utenteDispensa');
       if (u) document.getElementById('utente').value = u;
-      setGiorni(7);
+      document.getElementById('scadenza').value = "";
       caricaLista();
     };
 
     function salvaUtente() {
       localStorage.setItem('utenteDispensa', document.getElementById('utente').value);
-    }
-
-    function setGiorni(gg) {
-      const d = new Date();
-      d.setDate(d.getDate() + gg);
-      document.getElementById('scadenza').value = d.toISOString().split('T')[0];
     }
 
     function setStato(msg) {
@@ -137,6 +138,13 @@
 
     function mostraDettagliManuali() {
       document.getElementById('campi-dettaglio').style.display = 'block';
+    }
+
+    function applicaGiorniSuggeriti() {
+      if (!giorniSuggeritiCorrente) return;
+      const d = new Date();
+      d.setDate(d.getDate() + giorniSuggeritiCorrente);
+      document.getElementById('scadenza').value = d.toISOString().split('T')[0];
     }
 
     function toggleScanner() {
@@ -190,7 +198,7 @@
           () => {}
         ).then(() => {
           scannerAttivo = true;
-          setStato("Tieni il codice a 15-20 cm ed evita riflessi sulla plastica.");
+          setStato("Inquadra il codice a barre a 15-20 cm.");
         }).catch(() => {
           Html5Qrcode.getCameras().then(cameras => {
             if (cameras && cameras.length > 0) {
@@ -246,6 +254,8 @@
       const ean = document.getElementById('ean').value.trim();
       if (!ean) return;
       setStato("Ricerca prodotto per codice " + ean + "...");
+      giorniSuggeritiCorrente = null;
+      document.getElementById('suggerimento-scad').style.display = 'none';
 
       try {
         const resp = await fetch(`${API_URL}?action=lookup&ean=${encodeURIComponent(ean)}`);
@@ -260,7 +270,15 @@
             (res.fonte || 'Riconosciuto') + " • Posizione: " + (res.posizione || 'Dispensa');
           document.getElementById('riconosciuto-box').style.display = 'block';
           document.getElementById('campi-dettaglio').style.display = 'none';
-          setStato("Prodotto riconosciuto: inserisci solo la data di scadenza.");
+
+          if (res.stima && res.stima.giorni) {
+            giorniSuggeritiCorrente = res.stima.giorni;
+            const suggEl = document.getElementById('suggerimento-scad');
+            suggEl.innerText = `💡 Durata media (${res.stima.categoria}): ~${res.stima.giorni} gg — tocca per applicare`;
+            suggEl.style.display = 'block';
+          }
+
+          setStato("Prodotto riconosciuto: inserisci la data di scadenza.");
           document.getElementById('scadenza').focus();
         } else {
           document.getElementById('riconosciuto-box').style.display = 'none';
@@ -278,7 +296,7 @@
       const prodotto = document.getElementById('prodotto').value.trim();
       const scadenza = document.getElementById('scadenza').value;
       if (!prodotto || !scadenza) {
-        alert("Inserisci nome prodotto e data di scadenza.");
+        alert("Inserisci nome prodotto e data di scadenza esatta.");
         return;
       }
 
@@ -300,16 +318,19 @@
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
         });
-        const data = await resp.json();
-        if (data.ok) {
+        const res = await resp.json();
+        if (res.ok) {
           document.getElementById('ean').value = "";
           document.getElementById('prodotto').value = "";
+          document.getElementById('scadenza').value = "";
           document.getElementById('riconosciuto-box').style.display = 'none';
+          document.getElementById('suggerimento-scad').style.display = 'none';
           document.getElementById('campi-dettaglio').style.display = 'block';
+          giorniSuggeritiCorrente = null;
           setStato("Prodotto aggiunto all'archivio condiviso.");
-          aggiornaUI(data.prodotti || []);
+          aggiornaUI(res.data);
         } else {
-          setStato("Errore salvataggio: " + (data.error || 'sconosciuto'));
+          setStato("Errore salvataggio: " + (res.error || 'sconosciuto'));
           caricaLista();
         }
       } catch (err) {
@@ -321,9 +342,9 @@
     async function caricaLista() {
       try {
         const resp = await fetch(`${API_URL}?action=list`);
-        const data = await resp.json();
-        if (data.ok) {
-          aggiornaUI(data.prodotti || []);
+        const res = await resp.json();
+        if (res.ok) {
+          aggiornaUI(res.data);
         } else {
           document.getElementById('lista').innerHTML = "Errore caricamento elenco.";
         }
@@ -339,8 +360,9 @@
       renderLista();
     }
 
-    function aggiornaUI(prodotti) {
-      inventarioCompleto = prodotti;
+    function aggiornaUI(data) {
+      prodottiAttivi = (data && data.attivi) ? data.attivi : [];
+      prodottiConsumati = (data && data.consumati) ? data.consumati : [];
       renderLista();
     }
 
@@ -354,17 +376,16 @@
     }
 
     function condividiWhatsApp() {
-      if (!inventarioCompleto || inventarioCompleto.length === 0) {
+      if (!prodottiAttivi || prodottiAttivi.length === 0) {
         alert("Non ci sono prodotti attivi in dispensa.");
         return;
       }
 
-      // Prende i prodotti in scadenza entro 3 giorni o già scaduti; se non ce ne sono, elenca i primi 5
-      let selezionati = inventarioCompleto.filter(p => calcolaDiffGiorni(p.scadenza) <= 3);
-      let intestazione = "⚠️ *Dispensa Casa — Da consumare o controllare:*\n";
+      let selezionati = prodottiAttivi.filter(p => calcolaDiffGiorni(p.scadenza) <= 2);
+      let intestazione = "⚠️ *Dispensa Casa — In scadenza (oggi/domani/dopodomani):*\n";
 
       if (selezionati.length === 0) {
-        selezionati = inventarioCompleto.slice(0, 5);
+        selezionati = prodottiAttivi.slice(0, 5);
         intestazione = "🛒 *Dispensa Casa — Prossime scadenze:*\n";
       }
 
@@ -373,7 +394,8 @@
         const dataIt = p.scadenza.split('-').reverse().join('/');
         if (diff < 0) return `• *${p.prodotto}* (${p.posizione}) — SCADUTO (${dataIt})`;
         if (diff === 0) return `• *${p.prodotto}* (${p.posizione}) — SCADE OGGI`;
-        return `• *${p.prodotto}* (${p.posizione}) — tra ${diff} gg (${dataIt})`;
+        if (diff === 1) return `• *${p.prodotto}* (${p.posizione}) — SCADE DOMANI`;
+        return `• *${p.prodotto}* (${p.posizione}) — dopodomani (${dataIt})`;
       });
 
       const testo = encodeURIComponent(intestazione + "\n" + righe.join("\n"));
@@ -382,9 +404,28 @@
 
     function renderLista() {
       const container = document.getElementById('lista');
+
+      if (filtroCorrente === 'Consumati') {
+        if (prodottiConsumati.length === 0) {
+          container.innerHTML = "<p style='color:#64748b; text-align:center;'>Nessun prodotto consumato negli ultimi 7 giorni.</p>";
+          return;
+        }
+        container.innerHTML = prodottiConsumati.map(p => `
+          <div class="item">
+            <div>
+              <strong>${p.prodotto}</strong>
+              <div class="meta">${p.posizione} • Finito il ${p.dataConsumo || 'di recente'}</div>
+              <div style="margin-top:4px;"><span class="badge consumato-badge">Scadenza: ${p.scadenza.split('-').reverse().join('/')}</span></div>
+            </div>
+            <button type="button" class="secondary small" onclick="cambiaStato(${p.row}, 'restore')">↩ Ripristina</button>
+          </div>
+        `).join('');
+        return;
+      }
+
       const filtrati = filtroCorrente === 'Tutti'
-        ? inventarioCompleto
-        : inventarioCompleto.filter(p => p.posizione === filtroCorrente);
+        ? prodottiAttivi
+        : prodottiAttivi.filter(p => p.posizione === filtroCorrente);
 
       if (filtrati.length === 0) {
         container.innerHTML = "<p style='color:#64748b; text-align:center;'>Nessun prodotto in elenco.</p>";
@@ -402,9 +443,9 @@
         } else if (diffGg === 0) {
           classe = 'scaduto';
           testoScad = `SCADE OGGI!`;
-        } else if (diffGg <= 3) {
+        } else if (diffGg <= 2) {
           classe = 'in-scadenza';
-          testoScad = `Scade tra ${diffGg} gg!`;
+          testoScad = diffGg === 1 ? `SCADE DOMANI!` : `Scade dopodomani!`;
         }
 
         return `
@@ -414,22 +455,22 @@
               <div class="meta">${p.posizione} • Aggiunto da ${p.inseritoDa}</div>
               <div style="margin-top:4px;"><span class="badge ${classe}">${testoScad}</span></div>
             </div>
-            <button type="button" class="secondary small" onclick="consuma(${p.row})">✔ Finito</button>
+            <button type="button" class="secondary small" onclick="cambiaStato(${p.row}, 'consume')">✔ Finito</button>
           </div>
         `;
       }).join('');
     }
 
-    async function consuma(row) {
+    async function cambiaStato(row, action) {
       document.getElementById('lista').innerHTML = "Aggiornamento...";
       try {
         const resp = await fetch(API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'consume', row: row })
+          body: JSON.stringify({ action: action, row: row })
         });
-        const data = await resp.json();
-        if (data.ok) aggiornaUI(data.prodotti || []);
+        const res = await resp.json();
+        if (res.ok) aggiornaUI(res.data);
       } catch (err) {
         caricaLista();
       }
