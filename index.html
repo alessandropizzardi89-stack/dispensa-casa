@@ -4,8 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <meta name="theme-color" content="#2563eb">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Dispensa Casa">
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icon.png">
@@ -13,105 +11,294 @@
   <title>Dispensa Casa</title>
   <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
   <style>
-    :root { --primary: #2563eb; --whatsapp: #16a34a; --danger: #dc2626; --warn: #d97706; --ok: #16a34a; --bg: #f8fafc; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); margin: 0; padding: 16px; color: #1e293b; }
-    h2 { margin: 0 0 12px 0; font-size: 20px; display: flex; justify-content: space-between; align-items: center; }
-    .card { background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 16px; }
-    button { background: var(--primary); color: #fff; border: none; border-radius: 8px; padding: 12px 16px; font-size: 15px; font-weight: 600; cursor: pointer; width: 100%; }
-    button.secondary { background: #e2e8f0; color: #334155; }
-    button.whatsapp { background: var(--whatsapp); color: #fff; margin-bottom: 10px; }
-    button.small { padding: 6px 10px; font-size: 13px; width: auto; }
-    input, select { width: 100%; padding: 10px; margin: 6px 0 12px 0; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 16px; box-sizing: border-box; }
-    label { font-size: 13px; font-weight: 600; color: #475569; }
-    #reader { width: 100%; border-radius: 8px; overflow: hidden; margin-top: 12px; display: none; }
-    #stato { font-size: 12px; color: #475569; margin: 8px 0 4px 0; min-height: 16px; }
-    .riconosciuto-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 12px; margin-bottom: 12px; display: none; }
-    .riconosciuto-titolo { font-size: 16px; font-weight: 700; color: #1e3a8a; }
-    .riconosciuto-meta { font-size: 12px; color: #3b82f6; margin-top: 2px; }
-    .suggerimento-scad { font-size: 12px; color: #1e40af; background: #eff6ff; border: 1px solid #bfdbfe; padding: 8px 10px; border-radius: 8px; margin: 6px 0 8px 0; display: none; cursor: pointer; }
-    .item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px; border-bottom: 1px solid #f1f5f9; }
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --whatsapp: #16a34a;
+      --danger: #dc2626;
+      --warn: #d97706;
+      --ok: #16a34a;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      margin: 0;
+      padding: 0 0 32px 0;
+      color: var(--text);
+    }
+    .topbar {
+      background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+      color: #fff;
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+    }
+    .topbar-title {
+      font-size: 19px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .topbar select {
+      width: auto;
+      margin: 0;
+      padding: 6px 10px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+    }
+    .topbar select option { color: #0f172a; background: #fff; }
+    .container { padding: 14px; max-width: 600px; margin: 0 auto; }
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin: 0 0 10px 0;
+    }
+    button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      transition: opacity 0.15s;
+    }
+    button:active { opacity: 0.85; }
+    button.secondary { background: #e2e8f0; color: #1e293b; }
+    button.outline { background: #fff; color: var(--primary); border: 1.5px solid #bfdbfe; }
+    button.whatsapp { background: var(--whatsapp); color: #fff; margin-bottom: 12px; }
+    button.small { padding: 6px 10px; font-size: 12px; width: auto; border-radius: 8px; }
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      margin: 5px 0 12px 0;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 16px;
+      background: #fff;
+      color: var(--text);
+    }
+    input[type="date"] {
+      border-color: #93c5fd;
+      background: #f8fafc;
+      font-weight: 600;
+    }
+    label { font-size: 13px; font-weight: 600; color: #334155; display: block; }
+    .hint { font-size: 11px; color: var(--muted); margin-top: -3px; margin-bottom: 6px; }
+    #reader { width: 100%; border-radius: 12px; overflow: hidden; margin-top: 12px; display: none; }
+    #stato { font-size: 12px; color: var(--primary-dark); font-weight: 500; margin: 8px 0 2px 0; min-height: 16px; }
+    .action-row { display: flex; gap: 8px; }
+    .riconosciuto-box {
+      background: #eff6ff;
+      border: 1.5px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 12px;
+      margin: 10px 0 12px 0;
+      display: none;
+    }
+    .riconosciuto-titolo { font-size: 16px; font-weight: 700; color: #1e3a8a; margin-top: 2px; }
+    .riconosciuto-meta { font-size: 12px; color: #2563eb; font-weight: 600; }
+    .pos-pills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 6px 0 12px 0; }
+    .pos-pill {
+      padding: 8px 4px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1.5px solid #cbd5e1;
+      text-align: center;
+    }
+    .pos-pill.active {
+      background: #dbeafe;
+      color: #1e40af;
+      border-color: var(--primary);
+    }
+    .suggerimento-scad {
+      font-size: 12px;
+      color: #1e40af;
+      background: #eff6ff;
+      border: 1px dashed #60a5fa;
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin: 4px 0 8px 0;
+      display: none;
+      cursor: pointer;
+    }
+    .item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 4px;
+      border-bottom: 1px solid #f1f5f9;
+    }
     .item:last-child { border-bottom: none; }
-    .badge { padding: 3px 8px; border-radius: 6px; font-size: 12px; font-weight: 700; color: #fff; }
+    .badge { padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; color: #fff; display: inline-block; }
     .scaduto { background: var(--danger); }
     .in-scadenza { background: var(--warn); }
     .ok { background: var(--ok); }
     .consumato-badge { background: #64748b; }
-    .meta { font-size: 12px; color: #64748b; margin-top: 3px; }
+    .meta { font-size: 12px; color: var(--muted); margin-top: 4px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .move-select {
+      width: auto;
+      margin: 0;
+      padding: 3px 6px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+    }
     .filters { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 8px; }
-    .filters button { width: auto; padding: 6px 12px; font-size: 13px; background: #e2e8f0; color: #334155; white-space: nowrap; }
+    .filters button {
+      width: auto;
+      padding: 7px 12px;
+      font-size: 13px;
+      background: #f1f5f9;
+      color: #475569;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
     .filters button.active { background: var(--primary); color: #fff; }
+    .ocr-box {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 12px;
+      display: none;
+    }
+    .ocr-row {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 8px;
+    }
   </style>
 </head>
 <body>
 
-  <h2>
-    <span>🛒 Dispensa Casa</span>
-    <select id="utente" style="width: auto; margin: 0; padding: 4px 8px; font-size: 14px;" onchange="salvaUtente()">
+  <div class="topbar">
+    <div class="topbar-title">🛒 Dispensa Casa</div>
+    <select id="utente" onchange="salvaUtente()">
       <option value="Alessandro">👤 Alessandro</option>
       <option value="Giulia">👩 Giulia</option>
     </select>
-  </h2>
-
-  <div class="card">
-    <div style="display:flex; gap:8px;">
-      <button id="btn-scan" type="button" onclick="toggleScanner()">📷 Scansiona Codice a Barre</button>
-      <button id="btn-torch" type="button" class="secondary" style="width:auto; display:none; white-space:nowrap;" onclick="toggleTorcia()">🔦 Torcia</button>
-    </div>
-    <div id="stato"></div>
-    <div id="reader"></div>
-
-    <div id="riconosciuto-box" class="riconosciuto-box">
-      <div class="riconosciuto-meta" id="riconosciuto-fonte">Prodotto riconosciuto</div>
-      <div class="riconosciuto-titolo" id="riconosciuto-nome"></div>
-      <div style="margin-top: 6px;">
-        <button type="button" class="small secondary" onclick="mostraDettagliManuali()">Modifica nome / posizione</button>
-      </div>
-    </div>
-
-    <div id="campi-dettaglio" style="margin-top: 12px;">
-      <label>Codice a Barre (EAN)</label>
-      <div style="display: flex; gap: 8px;">
-        <input type="text" id="ean" placeholder="Es. 8001120..." style="margin:0;">
-        <button type="button" class="secondary" style="width: auto; white-space: nowrap;" onclick="cercaEAN()">Cerca</button>
-      </div>
-
-      <label style="display:block; margin-top:10px;">Nome Prodotto</label>
-      <input type="text" id="prodotto" placeholder="Es. Latte, Salviette, Caffè...">
-
-      <label>Dove lo metti?</label>
-      <select id="posizione">
-        <option value="Frigo">❄️ Frigo</option>
-        <option value="Dispensa">🗄️ Dispensa</option>
-        <option value="Freezer">🧊 Freezer</option>
-        <option value="Lavoro">💼 Lavoro</option>
-      </select>
-    </div>
-
-    <div id="blocco-scadenza" style="margin-top: 10px;">
-      <label>Data di Scadenza (esatta da confezione)</label>
-      <div id="suggerimento-scad" class="suggerimento-scad" onclick="applicaGiorniSuggeriti()"></div>
-      <input type="date" id="scadenza">
-
-      <button type="button" onclick="salva()">➕ Aggiungi in Dispensa</button>
-    </div>
   </div>
 
-  <div class="card">
-    <button type="button" class="whatsapp" onclick="condividiWhatsApp()">💬 Invia scadenze su WhatsApp</button>
-    <div class="filters">
-      <button type="button" class="active" onclick="filtra('Tutti', this)">Tutti</button>
-      <button type="button" onclick="filtra('Frigo', this)">❄️ Frigo</button>
-      <button type="button" onclick="filtra('Dispensa', this)">🗄️ Dispensa</button>
-      <button type="button" onclick="filtra('Freezer', this)">🧊 Freezer</button>
-      <button type="button" onclick="filtra('Lavoro', this)">💼 Lavoro</button>
-      <button type="button" onclick="filtra('Consumati', this)">🗑️ Consumati</button>
+  <div class="container">
+    <div class="card">
+      <div class="section-title">Aggiungi Prodotto</div>
+      <div class="action-row">
+        <button id="btn-scan" type="button" onclick="toggleScanner()">📷 Scansiona Codice</button>
+        <button id="btn-torch" type="button" class="secondary" style="width:auto; display:none; white-space:nowrap;" onclick="toggleTorcia()">🔦</button>
+        <button type="button" class="outline" style="width:auto; white-space:nowrap;" onclick="apriSelettoreScontrino()">🧾 Scontrino</button>
+        <input type="file" id="file-scontrino" accept="image/*" capture="environment" style="display:none;" onchange="elaboraScontrino(this)">
+      </div>
+
+      <div id="stato"></div>
+      <div id="reader"></div>
+
+      <!-- Pannello importazione scontrino -->
+      <div id="ocr-box" class="ocr-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <strong style="font-size:14px;">🧾 Prodotti rilevati dallo scontrino</strong>
+          <button type="button" class="small secondary" onclick="chiudiOcrBox()">✖</button>
+        </div>
+        <div id="ocr-lista"></div>
+        <button type="button" onclick="salvaDaScontrino()">✅ Importa selezionati in Dispensa</button>
+      </div>
+
+      <!-- Riquadro prodotto riconosciuto da EAN -->
+      <div id="riconosciuto-box" class="riconosciuto-box">
+        <div class="riconosciuto-meta" id="riconosciuto-fonte">Prodotto riconosciuto</div>
+        <div class="riconosciuto-titolo" id="riconosciuto-nome"></div>
+        <div id="wrap-btn-modifica" style="margin-top: 8px;">
+          <button type="button" class="small secondary" onclick="mostraModificaNome()">✏️ Modifica nome</button>
+        </div>
+      </div>
+
+      <!-- Campi EAN e Nome -->
+      <div id="campi-dettaglio" style="margin-top: 10px;">
+        <label>Codice a Barre (EAN)</label>
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <input type="text" id="ean" inputmode="numeric" pattern="[0-9]*" placeholder="Inserisci solo numeri EAN..." style="margin:0;">
+          <button type="button" class="secondary" style="width: auto; white-space: nowrap; padding: 11px 14px;" onclick="cercaEAN()">Cerca</button>
+        </div>
+
+        <label style="margin-top:10px;">Nome Prodotto</label>
+        <input type="text" id="prodotto" placeholder="Es. Latte, Salviette, Caffè...">
+      </div>
+
+      <!-- Scelta rapida luogo di conservazione SEMPRE visibile -->
+      <div style="margin-top: 6px;">
+        <label>Dove lo conservi?</label>
+        <div class="pos-pills" id="pos-pills">
+          <button type="button" class="pos-pill" data-pos="Frigo" onclick="selezionaPosizione('Frigo')">❄️ Frigo</button>
+          <button type="button" class="pos-pill active" data-pos="Dispensa" onclick="selezionaPosizione('Dispensa')">🗄️ Dispensa</button>
+          <button type="button" class="pos-pill" data-pos="Freezer" onclick="selezionaPosizione('Freezer')">🧊 Freezer</button>
+          <button type="button" class="pos-pill" data-pos="Lavoro" onclick="selezionaPosizione('Lavoro')">💼 Lavoro</button>
+        </div>
+        <input type="hidden" id="posizione" value="Dispensa">
+      </div>
+
+      <!-- Campo data manuale esplicito -->
+      <div id="blocco-scadenza">
+        <label>Data di Scadenza Manuale</label>
+        <div class="hint">Tocca il campo sotto per inserire la data stampata sulla confezione</div>
+        <div id="suggerimento-scad" class="suggerimento-scad" onclick="applicaGiorniSuggeriti()"></div>
+        <input type="date" id="scadenza">
+
+        <button type="button" onclick="salva()">➕ Aggiungi in Dispensa</button>
+      </div>
     </div>
-    <div id="lista">Caricamento inventario...</div>
+
+    <div class="card">
+      <button type="button" class="whatsapp" onclick="condividiWhatsApp()">💬 Invia scadenze su WhatsApp</button>
+      <div class="filters">
+        <button type="button" class="active" onclick="filtra('Tutti', this)">Tutti</button>
+        <button type="button" onclick="filtra('Frigo', this)">❄️ Frigo</button>
+        <button type="button" onclick="filtra('Dispensa', this)">🗄️ Dispensa</button>
+        <button type="button" onclick="filtra('Freezer', this)">🧊 Freezer</button>
+        <button type="button" onclick="filtra('Lavoro', this)">💼 Lavoro</button>
+        <button type="button" onclick="filtra('Consumati', this)">🗑️ Consumati</button>
+      </div>
+      <div id="lista">Caricamento inventario...</div>
+    </div>
   </div>
 
   <script>
     // INCOLLA QUI IL TUO URL /exec DI GOOGLE APPS SCRIPT
-    const API_URL = "https://script.google.com/macros/s/AKfycbxPhkVJTDD0XesxmfxWrwEjLf5wE2zwA1OMdWbyDxQ4JnUu3QuX8QTTgHhT_SzglyS6/exec";
+    const API_URL = "INSERISCI_QUI_IL_TUO_URL_EXEC";
 
     let html5QrCode = null;
     let scannerAttivo = false;
@@ -141,8 +328,17 @@
       document.getElementById('stato').innerText = msg;
     }
 
-    function mostraDettagliManuali() {
+    function selezionaPosizione(pos) {
+      document.getElementById('posizione').value = pos;
+      document.querySelectorAll('.pos-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.pos === pos);
+      });
+    }
+
+    function mostraModificaNome() {
       document.getElementById('campi-dettaglio').style.display = 'block';
+      document.getElementById('wrap-btn-modifica').style.display = 'none';
+      document.getElementById('prodotto').focus();
     }
 
     function applicaGiorniSuggeriti() {
@@ -162,7 +358,7 @@
           setStato("Fotocamera non disponibile in questo browser. Inserisci il codice EAN.");
           return;
         }
-        setStato("Avvio fotocamera HD...");
+        setStato("Avvio fotocamera...");
         readerDiv.style.display = 'block';
         btn.innerText = '✖ Chiudi';
         btn.style.background = '#64748b';
@@ -192,7 +388,7 @@
         const onScanSuccess = (decodedText) => {
           document.getElementById('ean').value = decodedText;
           chiudiScannerUI();
-          setStato("Codice rilevato: " + decodedText + " — ricerca prodotto...");
+          setStato("Codice rilevato: " + decodedText + " — ricerca...");
           cercaEAN();
         };
 
@@ -208,7 +404,7 @@
           Html5Qrcode.getCameras().then(cameras => {
             if (cameras && cameras.length > 0) {
               const camId = cameras[cameras.length - 1].id;
-             return html5QrCode.start(camId, { fps: 15, qrbox: { width: 280, height: 120 } }, onScanSuccess, () => {}).then(() => {
+              return html5QrCode.start(camId, { fps: 15, qrbox: { width: 280, height: 120 } }, onScanSuccess, () => {}).then(() => {
                 scannerAttivo = true;
                 setStato("Fotocamera attiva.");
               });
@@ -231,9 +427,9 @@
       html5QrCode.applyVideoConstraints({
         advanced: [{ torch: torciaAccesa }]
       }).then(() => {
-        document.getElementById('btn-torch').innerText = torciaAccesa ? '🔦 Off' : '🔦 Torcia';
+        document.getElementById('btn-torch').innerText = torciaAccesa ? '🔦 Off' : '🔦';
       }).catch(() => {
-        setStato("Torcia non controllabile da questo browser.");
+        setStato("Torcia non disponibile su questo browser.");
       });
     }
 
@@ -243,10 +439,10 @@
       const btnTorch = document.getElementById('btn-torch');
       scannerAttivo = false;
       torciaAccesa = false;
-      btn.innerText = '📷 Scansiona Codice a Barre';
+      btn.innerText = '📷 Scansiona Codice';
       btn.style.background = 'var(--primary)';
       btnTorch.style.display = 'none';
-      btnTorch.innerText = '🔦 Torcia';
+      btnTorch.innerText = '🔦';
       readerDiv.style.display = 'none';
       if (html5QrCode) {
         html5QrCode.stop().catch(() => {}).finally(() => {
@@ -258,7 +454,7 @@
     async function cercaEAN() {
       const ean = document.getElementById('ean').value.trim();
       if (!ean) return;
-      setStato("Ricerca prodotto per codice " + ean + "...");
+      setStato("Ricerca prodotto " + ean + "...");
       giorniSuggeritiCorrente = null;
       document.getElementById('suggerimento-scad').style.display = 'none';
 
@@ -269,11 +465,11 @@
 
         if (res.trovato && res.nome) {
           document.getElementById('prodotto').value = res.nome;
-          document.getElementById('posizione').value = res.posizione || 'Dispensa';
+          selezionaPosizione(res.posizione || 'Dispensa');
           document.getElementById('riconosciuto-nome').innerText = res.nome;
-          document.getElementById('riconosciuto-fonte').innerText =
-            (res.fonte || 'Riconosciuto') + " • Posizione: " + (res.posizione || 'Dispensa');
+          document.getElementById('riconosciuto-fonte').innerText = res.fonte || 'Prodotto riconosciuto';
           document.getElementById('riconosciuto-box').style.display = 'block';
+          document.getElementById('wrap-btn-modifica').style.display = 'block';
           document.getElementById('campi-dettaglio').style.display = 'none';
 
           if (res.stima && res.stima.giorni) {
@@ -283,14 +479,14 @@
             suggEl.style.display = 'block';
           }
 
-          setStato("Prodotto riconosciuto: inserisci la data di scadenza.");
+          setStato("Conferma il luogo e inserisci la data di scadenza.");
           document.getElementById('scadenza').focus();
         } else {
           document.getElementById('riconosciuto-box').style.display = 'none';
           document.getElementById('campi-dettaglio').style.display = 'block';
           document.getElementById('prodotto').value = "";
           document.getElementById('prodotto').focus();
-          setStato("Codice nuovo: inserisci nome e posizione (verranno salvati per il futuro).");
+          setStato("Codice nuovo: scrivi il nome e scegli il luogo.");
         }
       } catch (err) {
         setStato("Errore di rete durante la ricerca: " + err.message);
@@ -301,7 +497,7 @@
       const prodotto = document.getElementById('prodotto').value.trim();
       const scadenza = document.getElementById('scadenza').value;
       if (!prodotto || !scadenza) {
-        alert("Inserisci nome prodotto e data di scadenza esatta.");
+        alert("Inserisci nome prodotto e data di scadenza manuale.");
         return;
       }
 
@@ -332,18 +528,151 @@
           document.getElementById('suggerimento-scad').style.display = 'none';
           document.getElementById('campi-dettaglio').style.display = 'block';
           giorniSuggeritiCorrente = null;
-          setStato("Prodotto aggiunto all'archivio condiviso.");
+          setStato("Prodotto salvato in dispensa.");
           aggiornaUI(res.data);
         } else {
           setStato("Errore salvataggio: " + (res.error || 'sconosciuto'));
           caricaLista();
         }
       } catch (err) {
-        setStato("Errore di rete durante il salvataggio: " + err.message);
+        setStato("Errore di rete: " + err.message);
         caricaLista();
       }
     }
 
+    // --- GESTIONE IMPORTAZIONE SCONTRINO ---
+    function apriSelettoreScontrino() {
+      document.getElementById('file-scontrino').click();
+    }
+
+    function chiudiOcrBox() {
+      document.getElementById('ocr-box').style.display = 'none';
+      document.getElementById('ocr-lista').innerHTML = '';
+    }
+
+    function comprimiImmagine(file, maxWidth, quality) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            const dataUrl = canvas.toDataURL('image/jpeg', quality);
+            resolve(dataUrl.split(',')[1]);
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function elaboraScontrino(input) {
+      if (!input.files || !input.files[0]) return;
+      const file = input.files[0];
+      setStato("Lettura scontrino in corso (può richiedere qualche secondo)...");
+
+      try {
+        const base64 = await comprimiImmagine(file, 1400, 0.8);
+        const resp = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'ocrReceipt',
+            imageBase64: base64,
+            mimeType: 'image/jpeg'
+          })
+        });
+        const res = await resp.json();
+        input.value = "";
+
+        if (!res.ok || !res.articoli || res.articoli.length === 0) {
+          setStato("Nessun articolo leggibile trovato nello scontrino.");
+          return;
+        }
+
+        setStato(`Trovati ${res.articoli.length} articoli: controlla e conferma l'importazione.`);
+        const listaEl = document.getElementById('ocr-lista');
+        listaEl.innerHTML = res.articoli.map((art, idx) => {
+          const d = new Date();
+          d.setDate(d.getDate() + (art.giorniStimati || 30));
+          const scadDefault = d.toISOString().split('T')[0];
+          return `
+            <div class="ocr-row" data-idx="${idx}">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                <input type="checkbox" class="ocr-check" checked style="width:18px; height:18px; margin:0;">
+                <input type="text" class="ocr-nome" value="${art.nome.replace(/"/g, '&quot;')}" style="margin:0; padding:6px 8px; font-size:14px;">
+              </div>
+              <div style="display:flex; gap:6px;">
+                <select class="ocr-pos" style="margin:0; padding:6px; font-size:13px;">
+                  <option value="Frigo" ${art.posizione === 'Frigo' ? 'selected' : ''}>❄️ Frigo</option>
+                  <option value="Dispensa" ${art.posizione === 'Dispensa' ? 'selected' : ''}>🗄️ Dispensa</option>
+                  <option value="Freezer" ${art.posizione === 'Freezer' ? 'selected' : ''}>🧊 Freezer</option>
+                  <option value="Lavoro" ${art.posizione === 'Lavoro' ? 'selected' : ''}>💼 Lavoro</option>
+                </select>
+                <input type="date" class="ocr-scad" value="${scadDefault}" style="margin:0; padding:6px; font-size:13px;">
+              </div>
+            </div>
+          `;
+        }).join('');
+        document.getElementById('ocr-box').style.display = 'block';
+      } catch (err) {
+        input.value = "";
+        setStato("Errore lettura scontrino: " + err.message);
+      }
+    }
+
+    async function salvaDaScontrino() {
+      const righe = document.querySelectorAll('#ocr-lista .ocr-row');
+      const items = [];
+      const utente = document.getElementById('utente').value;
+
+      righe.forEach(r => {
+        const checked = r.querySelector('.ocr-check').checked;
+        const nome = r.querySelector('.ocr-nome').value.trim();
+        const pos = r.querySelector('.ocr-pos').value;
+        const scad = r.querySelector('.ocr-scad').value;
+        if (checked && nome && scad) {
+          items.push({
+            ean: '',
+            prodotto: nome,
+            posizione: pos,
+            scadenza: scad,
+            utente: utente
+          });
+        }
+      });
+
+      if (items.length === 0) {
+        alert("Seleziona almeno un prodotto con data valida.");
+        return;
+      }
+
+      setStato(`Salvataggio di ${items.length} prodotti...`);
+      try {
+        const resp = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'addBulk', items: items })
+        });
+        const res = await resp.json();
+        if (res.ok) {
+          chiudiOcrBox();
+          setStato(`Importati ${items.length} prodotti dallo scontrino!`);
+          aggiornaUI(res.data);
+        }
+      } catch (err) {
+        setStato("Errore salvataggio scontrino: " + err.message);
+      }
+    }
+
+    // --- LISTA, FILTRI E SPOSTAMENTO RAPIDO ---
     async function caricaLista() {
       try {
         const resp = await fetch(`${API_URL}?action=list`);
@@ -407,6 +736,24 @@
       window.open(`https://wa.me/?text=${testo}`, "_blank");
     }
 
+    async function sposta(row, nuovaPos) {
+      setStato("Spostamento in " + nuovaPos + "...");
+      try {
+        const resp = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'move', row: row, posizione: nuovaPos })
+        });
+        const res = await resp.json();
+        if (res.ok) {
+          setStato("Spostato in " + nuovaPos + ".");
+          aggiornaUI(res.data);
+        }
+      } catch (err) {
+        caricaLista();
+      }
+    }
+
     function renderLista() {
       const container = document.getElementById('lista');
 
@@ -455,10 +802,18 @@
 
         return `
           <div class="item">
-            <div>
+            <div style="flex:1; min-width:0;">
               <strong>${p.prodotto}</strong>
-              <div class="meta">${p.posizione} • Aggiunto da ${p.inseritoDa}</div>
-              <div style="margin-top:4px;"><span class="badge ${classe}">${testoScad}</span></div>
+              <div class="meta">
+                <select class="move-select" onchange="sposta(${p.row}, this.value)" title="Sposta posizione">
+                  <option value="Frigo" ${p.posizione === 'Frigo' ? 'selected' : ''}>❄️ Frigo</option>
+                  <option value="Dispensa" ${p.posizione === 'Dispensa' ? 'selected' : ''}>🗄️ Dispensa</option>
+                  <option value="Freezer" ${p.posizione === 'Freezer' ? 'selected' : ''}>🧊 Freezer</option>
+                  <option value="Lavoro" ${p.posizione === 'Lavoro' ? 'selected' : ''}>💼 Lavoro</option>
+                </select>
+                <span>• ${p.inseritoDa}</span>
+              </div>
+              <div style="margin-top:5px;"><span class="badge ${classe}">${testoScad}</span></div>
             </div>
             <button type="button" class="secondary small" onclick="cambiaStato(${p.row}, 'consume')">✔ Finito</button>
           </div>
