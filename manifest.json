@@ -2,8 +2,8 @@
   "name": "Dispensa Casa",
   "short_name": "Dispensa",
   "start_url": "./index.html",
-  "display": "standalone",
-  "background_color": "#f8fafc",
+  "display": "browser",
+  "background_color": "#f1f5f9",
   "theme_color": "#2563eb",
   "icons": [
     {
