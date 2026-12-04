@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <meta name="theme-color" content="#2563eb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Dispensa Casa">
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icon.png">
@@ -29,23 +30,30 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       margin: 0;
-      padding: 0 0 80px 0;
+      padding: 0 0 84px 0;
       color: var(--text);
     }
     .topbar {
       background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
       color: #fff;
-      padding: 14px 16px;
+      padding: 12px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
     }
-    .topbar-title { font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-    .topbar select {
-      width: auto; margin: 0; padding: 6px 10px; font-size: 14px; font-weight: 600;
+    .topbar-title { font-size: 17px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .topbar-btn {
+      width: auto; margin: 0; padding: 6px 9px; font-size: 13px; font-weight: 600;
       border-radius: 20px; border: 1px solid rgba(255,255,255,0.35);
       background: rgba(255,255,255,0.18); color: #fff;
+    }
+    .topbar select {
+      width: auto; margin: 0; padding: 6px 10px; font-size: 13px; font-weight: 600;
+      border-radius: 20px; border: 1px solid rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.18); color: #fff; max-width: 115px;
     }
     .topbar select option { color: #0f172a; background: #fff; }
     .container { padding: 14px; max-width: 600px; margin: 0 auto; }
@@ -64,24 +72,48 @@
     }
     button:active { opacity: 0.85; }
     button.secondary { background: #e2e8f0; color: #1e293b; }
+    button.danger-soft { background: #fee2e2; color: #b91c1c; }
     button.outline { background: #fff; color: var(--primary); border: 1.5px solid #bfdbfe; }
     button.whatsapp { background: var(--whatsapp); color: #fff; margin-bottom: 12px; }
-    button.ai-btn { background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%); color: #fff; }
-    button.small { padding: 6px 10px; font-size: 12px; width: auto; border-radius: 8px; }
+    button.ai-btn { background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%); color: #fff; font-size: 16px; padding: 14px; }
+    button.small { padding: 7px 10px; font-size: 12px; width: auto; border-radius: 8px; }
     input, select, textarea {
       width: 100%; padding: 11px 12px; margin: 5px 0 12px 0;
       border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 16px;
       background: #fff; color: var(--text); font-family: inherit;
     }
-    input[type="date"] { border-color: #93c5fd; background: #f8fafc; font-weight: 600; }
+    .date-field-wrap {
+      display: flex; align-items: center; gap: 10px;
+      border: 1.5px solid #93c5fd; background: #f8fafc;
+      border-radius: 10px; padding: 6px 12px; margin: 5px 0 12px 0;
+    }
+    .date-field-label { font-size: 13px; font-weight: 700; color: #1e40af; white-space: nowrap; }
+    .date-field-wrap input[type="date"] {
+      border: none; background: transparent; margin: 0; padding: 5px 0;
+      font-weight: 600; color: var(--text); flex: 1; min-width: 0;
+    }
     label { font-size: 13px; font-weight: 600; color: #334155; display: block; }
-    .hint { font-size: 11px; color: var(--muted); margin-top: -3px; margin-bottom: 6px; }
+    .hint { font-size: 12px; color: var(--muted); margin-top: -2px; margin-bottom: 8px; }
     #reader, #shop-reader { width: 100%; border-radius: 12px; overflow: hidden; margin-top: 12px; display: none; }
-    .stato-bar { font-size: 12px; color: var(--primary-dark); font-weight: 500; margin: 8px 0 2px 0; min-height: 16px; }
+    .stato-bar { font-size: 12px; color: var(--primary-dark); font-weight: 600; margin: 8px 0 2px 0; min-height: 16px; }
     .action-row { display: flex; gap: 8px; }
     .riconosciuto-box {
       background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 12px;
       padding: 12px; margin: 10px 0 12px 0; display: none;
+    }
+    .riconosciuto-flex { display: flex; align-items: center; gap: 12px; }
+    .prod-thumb {
+      width: 54px; height: 54px; object-fit: contain; background: #fff;
+      border-radius: 10px; border: 1px solid #cbd5e1; padding: 3px; flex-shrink: 0;
+    }
+    .prod-emoji-box {
+      width: 40px; height: 40px; border-radius: 10px; background: #f1f5f9;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 21px; flex-shrink: 0; border: 1px solid #e2e8f0;
+    }
+    .prod-mini-thumb {
+      width: 40px; height: 40px; object-fit: contain; background: #fff;
+      border-radius: 10px; border: 1px solid #e2e8f0; padding: 2px; flex-shrink: 0;
     }
     .riconosciuto-titolo { font-size: 16px; font-weight: 700; color: #1e3a8a; margin-top: 2px; }
     .riconosciuto-meta { font-size: 12px; color: #2563eb; font-weight: 600; }
@@ -97,14 +129,13 @@
     }
     .item {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 12px 4px; border-bottom: 1px solid #f1f5f9;
+      padding: 11px 2px; border-bottom: 1px solid #f1f5f9;
     }
     .item:last-child { border-bottom: none; }
     .badge { padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; color: #fff; display: inline-block; }
     .scaduto { background: var(--danger); }
     .in-scadenza { background: var(--warn); }
     .ok { background: var(--ok); }
-    .consumato-badge { background: #64748b; }
     .meta { font-size: 12px; color: var(--muted); margin-top: 4px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .move-select {
       width: auto; margin: 0; padding: 3px 6px; font-size: 12px; font-weight: 600;
@@ -121,12 +152,25 @@
       padding: 10px; margin-bottom: 10px;
     }
     .ocr-row { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px; margin-bottom: 8px; }
-    .ricette-output {
-      white-space: pre-wrap; font-size: 14px; line-height: 1.55;
-      background: #faf5ff; border: 1.5px solid #ddd6fe; border-radius: 12px;
-      padding: 14px; margin-top: 12px; display: none;
+    .autocomplete-wrap { position: relative; }
+    .autocomplete-list {
+      position: absolute; top: 100%; left: 0; right: 0; z-index: 50;
+      background: #fff; border: 1.5px solid #93c5fd; border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
+      max-height: 220px; overflow-y: auto; display: none; margin-top: -6px;
     }
-    /* Barra di navigazione inferiore */
+    .autocomplete-item {
+      display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+      border-bottom: 1px solid #f1f5f9; cursor: pointer;
+    }
+    .autocomplete-item:last-child { border-bottom: none; }
+    .autocomplete-item:active { background: #eff6ff; }
+    .ricette-textarea { font-size: 16px; line-height: 1.45; min-height: 115px; padding: 12px; }
+    .ricette-output {
+      white-space: pre-wrap; font-size: 16px; line-height: 1.65;
+      background: #faf5ff; border: 1.5px solid #ddd6fe; border-radius: 12px;
+      padding: 16px; margin-top: 14px; display: none; color: #1e1b4b;
+    }
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0;
       background: #ffffff; border-top: 1px solid #e2e8f0;
@@ -143,18 +187,51 @@
     .nav-icon { font-size: 19px; }
     .tab-view { display: none; }
     .tab-view.active { display: block; }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      display: none; align-items: center; justify-content: center;
+      padding: 16px; z-index: 200;
+    }
+    .modal-card {
+      background: #fff; border-radius: 16px; padding: 18px;
+      width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
   </style>
 </head>
 <body>
 
-<div class="topbar">
-    <div class="topbar-title">🛒 Dispensa Casa</div>
-    <div style="display:flex; align-items:center; gap:8px;">
-      <button type="button" id="btn-notif" onclick="attivaNotificheBrowser()" title="Attiva notifiche scadenze" style="width:auto; padding:6px 10px; font-size:14px; border-radius:20px; background:rgba(255,255,255,0.18); border:1px solid rgba(255,255,255,0.35);">🔔</button>
-      <select id="utente" onchange="salvaUtente()">
-        <option value="Alessandro">👤 Alessandro</option>
-        <option value="Giulia">👩 Giulia</option>
-      </select>
+  <div class="topbar">
+    <div class="topbar-title" id="app-title">🛒 Dispensa Casa</div>
+    <div class="topbar-actions">
+      <button type="button" class="topbar-btn" id="btn-notif" onclick="attivaNotificheBrowser()" title="Attiva notifiche">🔔</button>
+      <button type="button" class="topbar-btn" onclick="apriImpostazioni()" title="Codice Casa e Famiglia">⚙️</button>
+      <select id="utente" onchange="salvaUtente()"></select>
+    </div>
+  </div>
+
+  <!-- MODALE CODICE CASA & CONDIVISIONE AMICI -->
+  <div id="modal-settings" class="modal-backdrop">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <strong style="font-size:16px;">⚙️ Codice Casa & Famiglia</strong>
+        <button type="button" class="small secondary" onclick="chiudiImpostazioni()">✖</button>
+      </div>
+
+      <label>Codice Casa (identificativo unico)</label>
+      <div class="hint">Ogni famiglia inserisce il proprio codice (es. <b>rossi</b>) per avere dispensa e lista spesa separate.</div>
+      <input type="text" id="set-casa-id" placeholder="Es. casa-principale oppure rossi">
+
+      <label>Nome visualizzato in alto</label>
+      <input type="text" id="set-casa" placeholder="Es. Dispensa Rossi">
+
+      <label>Membri della famiglia (separati da virgola)</label>
+      <input type="text" id="set-membri" placeholder="Es. Marco, Sara">
+
+      <button type="button" onclick="salvaImpostazioni()" style="margin-bottom:8px;">💾 Salva ed Entra nella Casa</button>
+      <button type="button" class="outline" onclick="copiaLinkCondivisione()" style="margin-bottom:8px;">🔗 Copia Link Preconfigurato per questa Casa</button>
+      <button type="button" class="secondary small" onclick="ripristinaDefault()" style="width:100%;">↩ Torna a Casa Principale</button>
+      <div id="set-feedback" class="stato-bar" style="text-align:center;"></div>
     </div>
   </div>
 
@@ -175,7 +252,6 @@
         <div id="stato" class="stato-bar"></div>
         <div id="reader"></div>
 
-        <!-- Pannello importazione scontrino -->
         <div id="ocr-box" class="ocr-box" style="display:none;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
             <strong style="font-size:14px;">🧾 Prodotti rilevati dallo scontrino</strong>
@@ -185,10 +261,14 @@
           <button type="button" onclick="salvaDaScontrino()">✅ Importa selezionati in Dispensa</button>
         </div>
 
-        <!-- Riquadro prodotto riconosciuto da EAN -->
         <div id="riconosciuto-box" class="riconosciuto-box">
-          <div class="riconosciuto-meta" id="riconosciuto-fonte">Prodotto riconosciuto</div>
-          <div class="riconosciuto-titolo" id="riconosciuto-nome"></div>
+          <div class="riconosciuto-flex">
+            <img id="riconosciuto-img" class="prod-thumb" src="" alt="" style="display:none;">
+            <div style="flex:1; min-width:0;">
+              <div class="riconosciuto-meta" id="riconosciuto-fonte">Prodotto riconosciuto</div>
+              <div class="riconosciuto-titolo" id="riconosciuto-nome"></div>
+            </div>
+          </div>
           <div id="wrap-btn-modifica" style="margin-top: 8px;">
             <button type="button" class="small secondary" onclick="mostraModificaNome()">✏️ Modifica nome</button>
           </div>
@@ -202,7 +282,7 @@
           </div>
 
           <label style="margin-top:10px;">Nome Prodotto</label>
-          <input type="text" id="prodotto" placeholder="Es. Latte, Salviette, Caffè...">
+          <input type="text" id="prodotto" placeholder="Es. Latte, Coca-Cola, Caffè...">
         </div>
 
         <div style="margin-top: 6px;">
@@ -217,10 +297,11 @@
         </div>
 
         <div id="blocco-scadenza">
-          <label>Data di Scadenza Manuale</label>
-          <div class="hint">Tocca il campo sotto per inserire la data stampata sulla confezione</div>
           <div id="suggerimento-scad" class="suggerimento-scad" onclick="applicaGiorniSuggeriti()"></div>
-          <input type="date" id="scadenza">
+          <div class="date-field-wrap">
+            <span class="date-field-label">📅 Scadenza:</span>
+            <input type="date" id="scadenza">
+          </div>
           <button type="button" onclick="salva()">➕ Aggiungi in Dispensa</button>
         </div>
       </div>
@@ -247,31 +328,24 @@
     <div class="container">
       <div class="card">
         <div class="section-title">Aggiungi alla Lista della Spesa</div>
-        <div style="display:flex; gap:8px; margin-bottom:8px;">
-          <input type="text" id="shop-input" placeholder="Es. Latte, Uova, Carta casa..." style="margin:0;">
-          <select id="shop-pos" style="width:auto; margin:0; font-size:14px;">
-            <option value="Dispensa">🗄️ Dispensa</option>
-            <option value="Frigo">❄️ Frigo</option>
-            <option value="Freezer">🧊 Freezer</option>
-            <option value="Lavoro">💼 Lavoro</option>
-          </select>
+        <div class="autocomplete-wrap">
+          <input type="text" id="shop-input" placeholder="Scrivi prodotto (es. Coca, Latte...)" autocomplete="off" oninput="filtraSuggerimentiSpesa()">
+          <div id="shop-autocomplete" class="autocomplete-list"></div>
         </div>
         <div class="action-row">
-          <button type="button" onclick="aggiungiSpesaManuale()">➕ Aggiungi</button>
+          <button type="button" onclick="aggiungiSpesaManuale()">➕ Aggiungi in Lista</button>
           <button type="button" id="btn-shop-scan" class="outline" onclick="toggleScanner('spesa')">📷 Scansiona al Supermercato</button>
         </div>
         <div id="shop-stato" class="stato-bar"></div>
         <div id="shop-reader"></div>
       </div>
 
-      <!-- Prodotti da comprare -->
       <div class="card">
         <div class="section-title">📝 Da Comprare (<span id="count-da-comprare">0</span>)</div>
-        <div class="hint">Tocca un prodotto quando lo metti nel carrello, oppure scansionalo col barcode</div>
+        <div class="hint">Premi "🛍️ Preso" quando metti il prodotto nel carrello</div>
         <div id="lista-da-comprare">Nessun prodotto in lista.</div>
       </div>
 
-      <!-- Prodotti già acquistati / nel carrello pronti per entrare in dispensa -->
       <div class="card" id="card-carrello" style="display:none; border-color:#93c5fd;">
         <div class="section-title" style="color:#1e40af;">🛍️ Acquistati — Inserisci Scadenza e Sposta in Dispensa</div>
         <div id="lista-nel-carrello"></div>
@@ -286,22 +360,21 @@
   <div id="tab-ricette" class="tab-view">
     <div class="container">
       <div class="card">
-        <div class="section-title">👨‍🍳 Chef AI — Ricette con quello che hai</div>
-        <div class="hint" style="margin-bottom:10px;">
+        <div class="section-title" style="font-size:13px;">👨‍🍳 Chef AI — Ricette con quello che hai</div>
+        <p style="font-size:14px; color:#475569; margin:0 0 12px 0; line-height:1.45;">
           L'AI incrocia i prodotti del tuo inventario (dando priorità a quelli in scadenza) con gli ingredienti base sempre presenti in casa.
-        </div>
+        </p>
 
-        <label>Ingredienti base sempre presenti in casa (modificabili)</label>
-        <textarea id="base-ingredients" rows="3" onchange="salvaIngredientiBase()">Farina, pasta, riso, olio EVO, sale, pepe, aglio, cipolla, uova, passata di pomodoro, frutta e verdura fresca di stagione</textarea>
+        <label style="font-size:14px;">Ingredienti base sempre presenti in casa (modificabili)</label>
+        <textarea id="base-ingredients" class="ricette-textarea" rows="5" onchange="salvaIngredientiBase()">Farina, pasta, riso, olio EVO, sale, pepe, aglio, cipolla, uova, passata di pomodoro, frutta e verdura fresca di stagione</textarea>
 
         <button type="button" class="ai-btn" onclick="generaRicette()">✨ Suggerisci 3 Ricette Anti-Spreco</button>
-        <div id="ricette-stato" class="stato-bar"></div>
+        <div id="ricette-stato" class="stato-bar" style="font-size:14px;"></div>
         <div id="ricette-output" class="ricette-output"></div>
       </div>
     </div>
   </div>
 
-  <!-- Barra di navigazione inferiore -->
   <nav class="bottom-nav">
     <button type="button" class="nav-btn active" onclick="cambiaTab('dispensa', this)">
       <span class="nav-icon">📦</span>
@@ -318,47 +391,237 @@
   </nav>
 
   <script>
-    // INCOLLA QUI IL TUO URL /exec DI GOOGLE APPS SCRIPT
     const API_URL = "https://script.google.com/macros/s/AKfycbxPhkVJTDD0XesxmfxWrwEjLf5wE2zwA1OMdWbyDxQ4JnUu3QuX8QTTgHhT_SzglyS6/exec";
+    const DEFAULT_CASA_ID = "casa-principale";
+    const DEFAULT_CASA = "Dispensa Casa";
+    const DEFAULT_MEMBRI = ["Alessandro", "Giulia"];
 
+    let currentCasaId = DEFAULT_CASA_ID;
     let html5QrCode = null;
-    let scannerMode = null; // 'dispensa' | 'spesa' | null
+    let scannerMode = null;
     let torciaAccesa = false;
     let prodottiAttivi = [];
     let prodottiConsumati = [];
     let listaSpesa = [];
+    let catalogoProdotti = [];
     let filtroCorrente = 'Tutti';
     let giorniSuggeritiCorrente = null;
+    let immagineCorrente = '';
 
     window.onload = function() {
-      const u = localStorage.getItem('utenteDispensa');
-      if (u === 'Alessandro' || u === 'Giulia') {
-        document.getElementById('utente').value = u;
-      } else {
-        document.getElementById('utente').value = 'Alessandro';
-        localStorage.setItem('utenteDispensa', 'Alessandro');
-      }
+      inizializzaConfigurazione();
+
+      const baseSaved = localStorage.getItem('ingredientiBaseCasa_' + currentCasaId);
+      if (baseSaved) document.getElementById('base-ingredients').value = baseSaved;
+
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       }
       aggiornaIconaNotifiche();
-      const baseSaved = localStorage.getItem('ingredientiBaseCasa');
-      if (baseSaved) {
-        document.getElementById('base-ingredients').value = baseSaved;
-      }
 
       document.getElementById('scadenza').value = "";
       caricaLista();
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.autocomplete-wrap')) {
+          document.getElementById('shop-autocomplete').style.display = 'none';
+        }
+      });
     };
 
-    function salvaUtente() {
-      localStorage.setItem('utenteDispensa', document.getElementById('utente').value);
+    function getEmojiProdotto(nome) {
+      const t = String(nome || '').toLowerCase();
+      if (/coca|fanta|sprite|cola|bibita|succo|tè freddo|chinotto/.test(t)) return '🥤';
+      if (/acqua/.test(t)) return '💧';
+      if (/birra/.test(t)) return '🍺';
+      if (/vino|prosecco|spumante/.test(t)) return '🍷';
+      if (/latte|milk/.test(t)) return '🥛';
+      if (/caffè|cialde|capsule|espresso/.test(t)) return '☕';
+      if (/yogurt|kefir|budino|dessert|ricotta|mozzarella|stracchino|fresco/.test(t)) return '🥣';
+      if (/formaggio|parmigiano|grana|pecorino|cheddar|emmental/.test(t)) return '🧀';
+      if (/uova|uovo/.test(t)) return '🥚';
+      if (/carne|pollo|manzo|suino|hamburger|macinato|bistecca/.test(t)) return '🥩';
+      if (/prosciutto|salame|bresaola|mortadella|affettat|salumi/.test(t)) return '🥓';
+      if (/pesce|salmone|tonno|merluzzo|gamber/.test(t)) return '🐟';
+      if (/pasta|spaghetti|penne|fusilli|rigatoni/.test(t)) return '🍝';
+      if (/riso/.test(t)) return '🍚';
+      if (/pane|focaccia|piadina|pancarr|grissini|cracker/.test(t)) return '🥖';
+      if (/biscott|merendin|cereali|fette biscottate|cioccolat|nutella/.test(t)) return '🍪';
+      if (/pomodor|passata|pelati/.test(t)) return '🍅';
+      if (/insalata|verdura|zucchin|carot|spinaci|patat/.test(t)) return '🥬';
+      if (/mela|mele|banan|aranc|frutta|fragol/.test(t)) return '🍎';
+      if (/olio/.test(t)) return '🫒';
+      if (/surgelat|gelat|pizza/.test(t)) return '🧊';
+      if (/salviette|carta|fazzolett|detersiv|sapone|shampoo/.test(t)) return '🧻';
+      return '📦';
     }
 
-    function salvaIngredientiBase() {
-      localStorage.setItem('ingredientiBaseCasa', document.getElementById('base-ingredients').value);
+    function renderAvatarProdotto(nome, imageUrl) {
+      if (imageUrl) {
+        return `<img class="prod-mini-thumb" src="${imageUrl}" alt="" onerror="this.style.display='none'">`;
+      }
+      return `<div class="prod-emoji-box">${getEmojiProdotto(nome)}</div>`;
     }
 
+    // ==========================================
+    // CONFIGURAZIONE CODICE CASA (MULTI-FAMIGLIA)
+    // ==========================================
+    function normalizeCasaId(raw) {
+      const clean = String(raw || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
+      return clean || DEFAULT_CASA_ID;
+    }
+
+    function inizializzaConfigurazione() {
+      const params = new URLSearchParams(window.location.search);
+      const paramCasaId = params.get('casaId');
+      const paramCasa = params.get('casa');
+      const paramMembri = params.get('membri');
+
+      if (paramCasaId) {
+        const cleanId = normalizeCasaId(paramCasaId);
+        localStorage.setItem('customCasaId', cleanId);
+        if (paramCasa) localStorage.setItem('customCasaNome', paramCasa.trim());
+        else if (cleanId !== DEFAULT_CASA_ID) localStorage.setItem('customCasaNome', 'Dispensa ' + cleanId.toUpperCase());
+        if (paramMembri) localStorage.setItem('customMembri', paramMembri.trim());
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
+
+      currentCasaId = normalizeCasaId(localStorage.getItem('customCasaId'));
+      const nomeCasa = localStorage.getItem('customCasaNome') || DEFAULT_CASA;
+      const membriRaw = localStorage.getItem('customMembri');
+      const membri = membriRaw ? membriRaw.split(',').map(m => m.trim()).filter(Boolean) : DEFAULT_MEMBRI;
+
+      document.getElementById('app-title').innerText = "🛒 " + nomeCasa;
+      document.title = nomeCasa;
+
+      const sel = document.getElementById('utente');
+      sel.innerHTML = membri.map((m, idx) => `<option value="${m}">${idx === 0 ? '👤' : '👥'} ${m}</option>`).join('');
+
+      const utenteSalvato = localStorage.getItem('utenteDispensa_' + currentCasaId);
+      if (utenteSalvato && membri.includes(utenteSalvato)) sel.value = utenteSalvato;
+      else {
+        sel.value = membri[0];
+        localStorage.setItem('utenteDispensa_' + currentCasaId, membri[0]);
+      }
+    }
+
+    function apriImpostazioni() {
+      document.getElementById('set-casa-id').value = currentCasaId;
+      document.getElementById('set-casa').value = localStorage.getItem('customCasaNome') || DEFAULT_CASA;
+      document.getElementById('set-membri').value = localStorage.getItem('customMembri') || DEFAULT_MEMBRI.join(', ');
+      document.getElementById('set-feedback').innerText = "";
+      document.getElementById('modal-settings').style.display = 'flex';
+    }
+
+    function chiudiImpostazioni() { document.getElementById('modal-settings').style.display = 'none'; }
+
+    function salvaImpostazioni() {
+      const cleanId = normalizeCasaId(document.getElementById('set-casa-id').value);
+      const casa = document.getElementById('set-casa').value.trim() || (cleanId === DEFAULT_CASA_ID ? DEFAULT_CASA : 'Dispensa ' + cleanId);
+      const membri = document.getElementById('set-membri').value.trim() || (cleanId === DEFAULT_CASA_ID ? DEFAULT_MEMBRI.join(', ') : 'Casa, Partner');
+
+      localStorage.setItem('customCasaId', cleanId);
+      localStorage.setItem('customCasaNome', casa);
+      localStorage.setItem('customMembri', membri);
+      localStorage.removeItem('ultimaNotificaData');
+
+      inizializzaConfigurazione();
+      chiudiImpostazioni();
+      caricaLista();
+    }
+
+    function copiaLinkCondivisione() {
+      const cleanId = normalizeCasaId(document.getElementById('set-casa-id').value);
+      const casa = document.getElementById('set-casa').value.trim() || ('Dispensa ' + cleanId);
+      const membri = document.getElementById('set-membri').value.trim() || 'Casa, Partner';
+      const base = window.location.origin + window.location.pathname;
+      const shareUrl = `${base}?casaId=${encodeURIComponent(cleanId)}&casa=${encodeURIComponent(casa)}&membri=${encodeURIComponent(membri)}`;
+
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(shareUrl).then(() => {
+          document.getElementById('set-feedback').innerText = "✅ Link copiato! Chi lo apre entra subito nella casa '" + cleanId + "'.";
+        });
+      } else {
+        prompt("Copia questo link:", shareUrl);
+      }
+    }
+
+    function ripristinaDefault() {
+      localStorage.removeItem('customCasaId');
+      localStorage.removeItem('customCasaNome');
+      localStorage.removeItem('customMembri');
+      inizializzaConfigurazione();
+      chiudiImpostazioni();
+      caricaLista();
+    }
+
+    function salvaUtente() { localStorage.setItem('utenteDispensa_' + currentCasaId, document.getElementById('utente').value); }
+    function salvaIngredientiBase() { localStorage.setItem('ingredientiBaseCasa_' + currentCasaId, document.getElementById('base-ingredients').value); }
+
+    // ==========================================
+    // NOTIFICHE BROWSER / SERVICE WORKER
+    // ==========================================
+    function aggiornaIconaNotifiche() {
+      const btn = document.getElementById('btn-notif');
+      if (!btn || !('Notification' in window)) return;
+      if (Notification.permission === 'granted') btn.innerText = '🔔 Attive';
+      else if (Notification.permission === 'denied') btn.innerText = '🔕';
+      else btn.innerText = '🔔';
+    }
+
+    async function attivaNotificheBrowser() {
+      if (!('Notification' in window)) {
+        alert("Su iPhone: premi Condividi (quadrato con freccia) > Aggiungi alla schermata Home, poi apri l'app dalla Home e ripremi 🔔.");
+        return;
+      }
+      if (Notification.permission === 'granted') {
+        alert("Le notifiche su questo dispositivo sono già attive! Ti avviseranno automaticamente quando ci sono prodotti in scadenza oggi, domani o dopodomani.");
+        return;
+      }
+      const perm = await Notification.requestPermission();
+      aggiornaIconaNotifiche();
+      if (perm === 'granted') {
+        alert("Notifiche attivate su questo dispositivo!");
+      } else {
+        alert("Permesso notifiche bloccato. Abilitalo dalle impostazioni del browser/telefono.");
+      }
+    }
+
+    async function controllaNotificaLocale() {
+      if (!('Notification' in window) || Notification.permission !== 'granted') return;
+      if (!prodottiAttivi || prodottiAttivi.length === 0) return;
+
+      const oggiStr = new Date().toISOString().split('T')[0];
+      if (localStorage.getItem('ultimaNotificaData') === oggiStr) return;
+
+      const urgenti = prodottiAttivi.filter(p => calcolaDiffGiorni(p.scadenza) <= 2);
+      if (urgenti.length === 0) return;
+
+      const righe = urgenti.map(p => {
+        const diff = calcolaDiffGiorni(p.scadenza);
+        if (diff < 0) return `${p.prodotto} (SCADUTO)`;
+        if (diff === 0) return `${p.prodotto} (OGGI)`;
+        if (diff === 1) return `${p.prodotto} (DOMANI)`;
+        return `${p.prodotto} (dopodomani)`;
+      });
+
+      const nomeCasa = localStorage.getItem('customCasaNome') || DEFAULT_CASA;
+      const titolo = `⚠️ ${nomeCasa} (${urgenti.length} in scadenza)`;
+      const corpo = righe.join(' • ');
+
+      try {
+        const reg = await navigator.serviceWorker.ready;
+        await reg.showNotification(titolo, { body: corpo, icon: './icon.png', badge: './icon.png', tag: 'dispensa-scadenze' });
+        localStorage.setItem('ultimaNotificaData', oggiStr);
+      } catch (e) {
+        new Notification(titolo, { body: corpo, icon: './icon.png' });
+        localStorage.setItem('ultimaNotificaData', oggiStr);
+      }
+    }
+
+    // ==========================================
+    // NAVIGAZIONE & UI HELPERS
+    // ==========================================
     function cambiaTab(nomeTab, btn) {
       chiudiScannerUI();
       document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
@@ -393,20 +656,17 @@
     }
 
     // ==========================================
-    // SCANNER FOTOCAMERA (DISPENSA & SPESA)
+    // SCANNER FOTOCAMERA
     // ==========================================
     function toggleScanner(mode) {
-      if (scannerMode) {
-        chiudiScannerUI();
-        return;
-      }
+      if (scannerMode) { chiudiScannerUI(); return; }
 
       const readerId = mode === 'spesa' ? 'shop-reader' : 'reader';
       const statoId = mode === 'spesa' ? 'shop-stato' : 'stato';
       const readerDiv = document.getElementById(readerId);
 
       if (typeof Html5Qrcode === 'undefined' || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        setStato("Fotocamera non disponibile in questo browser.", statoId);
+        setStato("Fotocamera non disponibile.", statoId);
         return;
       }
 
@@ -455,7 +715,7 @@
       };
 
       html5QrCode.start({ facingMode: "environment" }, config, onScanSuccess, () => {})
-        .then(() => setStato("Inquadra il codice a barre a 15-20 cm.", statoId))
+        .then(() => setStato("Inquadra il codice a barre.", statoId))
         .catch(() => {
           Html5Qrcode.getCameras().then(cameras => {
             if (cameras && cameras.length > 0) {
@@ -474,7 +734,7 @@
       torciaAccesa = !torciaAccesa;
       html5QrCode.applyVideoConstraints({ advanced: [{ torch: torciaAccesa }] })
         .then(() => { document.getElementById('btn-torch').innerText = torciaAccesa ? '🔦 Off' : '🔦'; })
-        .catch(() => setStato("Torcia non disponibile su questo browser."));
+        .catch(() => setStato("Torcia non disponibile."));
     }
 
     function chiudiScannerUI() {
@@ -503,30 +763,22 @@
       if (!ean) return;
       setStato("Ricerca prodotto " + ean + "...");
       giorniSuggeritiCorrente = null;
+      immagineCorrente = '';
       document.getElementById('suggerimento-scad').style.display = 'none';
 
+      const inMemoria = catalogoProdotti.find(c => c.ean === ean);
+      if (inMemoria) {
+        mostraBoxRiconosciuto(inMemoria.prodotto, inMemoria.posizione, inMemoria.imageUrl, 'Memoria Casa', null);
+        return;
+      }
+
       try {
-        const resp = await fetch(`${API_URL}?action=lookup&ean=${encodeURIComponent(ean)}`);
+        const resp = await fetch(`${API_URL}?action=lookup&ean=${encodeURIComponent(ean)}&casaId=${encodeURIComponent(currentCasaId)}`);
         const data = await resp.json();
         const res = data.risultato || {};
 
         if (res.trovato && res.nome) {
-          document.getElementById('prodotto').value = res.nome;
-          selezionaPosizione(res.posizione || 'Dispensa');
-          document.getElementById('riconosciuto-nome').innerText = res.nome;
-          document.getElementById('riconosciuto-fonte').innerText = res.fonte || 'Prodotto riconosciuto';
-          document.getElementById('riconosciuto-box').style.display = 'block';
-          document.getElementById('wrap-btn-modifica').style.display = 'block';
-          document.getElementById('campi-dettaglio').style.display = 'none';
-
-          if (res.stima && res.stima.giorni) {
-            giorniSuggeritiCorrente = res.stima.giorni;
-            const suggEl = document.getElementById('suggerimento-scad');
-            suggEl.innerText = `💡 Durata media (${res.stima.categoria}): ~${res.stima.giorni} gg — tocca per applicare`;
-            suggEl.style.display = 'block';
-          }
-          setStato("Conferma il luogo e inserisci la data di scadenza.");
-          document.getElementById('scadenza').focus();
+          mostraBoxRiconosciuto(res.nome, res.posizione || 'Dispensa', res.imageUrl || '', res.fonte || 'Prodotto riconosciuto', res.stima);
         } else {
           document.getElementById('riconosciuto-box').style.display = 'none';
           document.getElementById('campi-dettaglio').style.display = 'block';
@@ -535,55 +787,93 @@
           setStato("Codice nuovo: scrivi il nome e scegli il luogo.");
         }
       } catch (err) {
-        setStato("Errore di rete durante la ricerca: " + err.message);
+        setStato("Errore di rete: " + err.message);
       }
+    }
+
+    function mostraBoxRiconosciuto(nome, posizione, imageUrl, fonte, stima) {
+      document.getElementById('prodotto').value = nome;
+      selezionaPosizione(posizione);
+      immagineCorrente = imageUrl || '';
+
+      const imgEl = document.getElementById('riconosciuto-img');
+      if (immagineCorrente) {
+        imgEl.src = immagineCorrente;
+        imgEl.style.display = 'block';
+      } else {
+        imgEl.style.display = 'none';
+      }
+
+      document.getElementById('riconosciuto-nome').innerText = nome;
+      document.getElementById('riconosciuto-fonte').innerText = fonte;
+      document.getElementById('riconosciuto-box').style.display = 'block';
+      document.getElementById('wrap-btn-modifica').style.display = 'block';
+      document.getElementById('campi-dettaglio').style.display = 'none';
+
+      if (stima && stima.giorni) {
+        giorniSuggeritiCorrente = stima.giorni;
+        const suggEl = document.getElementById('suggerimento-scad');
+        suggEl.innerText = `💡 Durata media (${stima.categoria}): ~${stima.giorni} gg — tocca per applicare`;
+        suggEl.style.display = 'block';
+      }
+      setStato("Inserisci la data di scadenza e salva.");
     }
 
     async function salva() {
       const prodotto = document.getElementById('prodotto').value.trim();
       const scadenza = document.getElementById('scadenza').value;
       if (!prodotto || !scadenza) {
-        alert("Inserisci nome prodotto e data di scadenza manuale.");
+        alert("Inserisci nome prodotto e data di scadenza.");
         return;
       }
 
-      const payload = {
-        action: 'add',
-        dati: {
-          ean: document.getElementById('ean').value.trim(),
-          prodotto: prodotto,
-          posizione: document.getElementById('posizione').value,
-          scadenza: scadenza,
-          utente: document.getElementById('utente').value
-        }
+      const nuovoItem = {
+        ean: document.getElementById('ean').value.trim(),
+        prodotto: prodotto,
+        posizione: document.getElementById('posizione').value,
+        scadenza: scadenza,
+        utente: document.getElementById('utente').value,
+        imageUrl: immagineCorrente
       };
 
-      document.getElementById('lista').innerHTML = "Salvataggio...";
+      prodottiAttivi.push({
+        row: -1,
+        ean: nuovoItem.ean,
+        prodotto: nuovoItem.prodotto,
+        posizione: nuovoItem.posizione,
+        scadenza: nuovoItem.scadenza,
+        inseritoDa: nuovoItem.utente,
+        imageUrl: nuovoItem.imageUrl
+      });
+      prodottiAttivi.sort((a, b) => new Date(a.scadenza) - new Date(b.scadenza));
+      renderLista();
+
+      document.getElementById('ean').value = "";
+      document.getElementById('prodotto').value = "";
+      document.getElementById('scadenza').value = "";
+      document.getElementById('riconosciuto-box').style.display = 'none';
+      document.getElementById('suggerimento-scad').style.display = 'none';
+      document.getElementById('campi-dettaglio').style.display = 'block';
+      giorniSuggeritiCorrente = null;
+      immagineCorrente = '';
+      setStato("Salvataggio in corso...");
+
       try {
         const resp = await fetch(API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
+          body: JSON.stringify({ action: 'add', casaId: currentCasaId, dati: nuovoItem })
         });
         const res = await resp.json();
         if (res.ok) {
-          document.getElementById('ean').value = "";
-          document.getElementById('prodotto').value = "";
-          document.getElementById('scadenza').value = "";
-          document.getElementById('riconosciuto-box').style.display = 'none';
-          document.getElementById('suggerimento-scad').style.display = 'none';
-          document.getElementById('campi-dettaglio').style.display = 'block';
-          giorniSuggeritiCorrente = null;
-          setStato("Prodotto salvato in dispensa.");
-          aggiornaUI(res.data, res.spesa);
+          setStato("✅ Salvato in dispensa.");
+          aggiornaUI(res.data, null, res.catalogo);
         }
       } catch (err) {
-        setStato("Errore di rete: " + err.message);
-        caricaLista();
+        setStato("Errore sincronizzazione: " + err.message);
       }
     }
 
-    // --- IMPORTAZIONE SCONTRINO ---
     function apriSelettoreScontrino() { document.getElementById('file-scontrino').click(); }
     function chiudiOcrBox() {
       document.getElementById('ocr-box').style.display = 'none';
@@ -621,17 +911,17 @@
         const resp = await fetch(API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'ocrReceipt', imageBase64: base64, mimeType: 'image/jpeg' })
+          body: JSON.stringify({ action: 'ocrReceipt', casaId: currentCasaId, imageBase64: base64, mimeType: 'image/jpeg' })
         });
         const res = await resp.json();
         input.value = "";
 
         if (!res.ok || !res.articoli || res.articoli.length === 0) {
-          setStato("Nessun articolo leggibile trovato nello scontrino.");
+          setStato("Nessun articolo leggibile trovato.");
           return;
         }
 
-        setStato(`Trovati ${res.articoli.length} articoli: controlla e conferma l'importazione.`);
+        setStato(`Trovati ${res.articoli.length} articoli: verifica e importa.`);
         document.getElementById('ocr-lista').innerHTML = res.articoli.map(art => {
           const d = new Date();
           d.setDate(d.getDate() + (art.giorniStimati || 30));
@@ -675,32 +965,32 @@
         }
       });
 
-      if (items.length === 0) return alert("Seleziona almeno un prodotto con data valida.");
+      if (items.length === 0) return alert("Seleziona almeno un prodotto.");
 
-      setStato(`Salvataggio di ${items.length} prodotti...`);
+      chiudiOcrBox();
+      setStato(`Importazione di ${items.length} prodotti...`);
       try {
         const resp = await fetch(API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'addBulk', items: items })
+          body: JSON.stringify({ action: 'addBulk', casaId: currentCasaId, items: items })
         });
         const res = await resp.json();
         if (res.ok) {
-          chiudiOcrBox();
-          setStato(`Importati ${items.length} prodotti dallo scontrino!`);
-          aggiornaUI(res.data, res.spesa);
+          setStato(`✅ Importati ${items.length} prodotti!`);
+          aggiornaUI(res.data, null, res.catalogo);
         }
       } catch (err) {
-        setStato("Errore salvataggio scontrino: " + err.message);
+        setStato("Errore salvataggio: " + err.message);
       }
     }
 
-    // --- CARICAMENTO E RENDER DISPENSA ---
     async function caricaLista() {
+      document.getElementById('lista').innerHTML = "Caricamento inventario...";
       try {
-        const resp = await fetch(`${API_URL}?action=list`);
+        const resp = await fetch(`${API_URL}?action=list&casaId=${encodeURIComponent(currentCasaId)}`);
         const res = await resp.json();
-        if (res.ok) aggiornaUI(res.data, res.spesa);
+        if (res.ok) aggiornaUI(res.data, res.spesa, res.catalogo);
       } catch (err) {
         document.getElementById('lista').innerHTML = "Impossibile collegarsi al foglio Google.";
       }
@@ -713,17 +1003,16 @@
       renderLista();
     }
 
-    function aggiornaUI(data, spesa) {
+    function aggiornaUI(data, spesa, catalogo) {
       if (data) {
         prodottiAttivi = data.attivi || [];
         prodottiConsumati = data.consumati || [];
       }
-      if (spesa) {
-        listaSpesa = spesa;
-      }
+      if (spesa) listaSpesa = spesa;
+      if (catalogo) catalogoProdotti = catalogo;
       renderLista();
       renderSpesa();
-      controllaNotificaLocale(false);
+      controllaNotificaLocale();
     }
 
     function calcolaDiffGiorni(scadenzaIso) {
@@ -736,12 +1025,13 @@
     }
 
     function condividiWhatsApp() {
-      if (!prodottiAttivi || prodottiAttivi.length === 0) return alert("Non ci sono prodotti attivi in dispensa.");
+      if (!prodottiAttivi || prodottiAttivi.length === 0) return alert("Non ci sono prodotti attivi.");
+      const nomeCasa = localStorage.getItem('customCasaNome') || DEFAULT_CASA;
       let selezionati = prodottiAttivi.filter(p => calcolaDiffGiorni(p.scadenza) <= 2);
-      let intestazione = "⚠️ *Dispensa Casa — Da consumare:*\n";
+      let intestazione = `⚠️ *${nomeCasa} — Da consumare:*\n`;
       if (selezionati.length === 0) {
         selezionati = prodottiAttivi.slice(0, 5);
-        intestazione = "🛒 *Dispensa Casa — Prossime scadenze:*\n";
+        intestazione = `🛒 *${nomeCasa} — Prossime scadenze:*\n`;
       }
       const righe = selezionati.map(p => {
         const diff = calcolaDiffGiorni(p.scadenza);
@@ -755,19 +1045,15 @@
     }
 
     async function sposta(row, nuovaPos) {
-      setStato("Spostamento in " + nuovaPos + "...");
-      try {
-        const resp = await fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'move', row: row, posizione: nuovaPos })
-        });
-        const res = await resp.json();
-        if (res.ok) {
-          setStato("Spostato in " + nuovaPos + ".");
-          aggiornaUI(res.data, res.spesa);
-        }
-      } catch (err) { caricaLista(); }
+      const item = prodottiAttivi.find(p => p.row === row);
+      if (item) item.posizione = nuovaPos;
+      renderLista();
+      setStato("Spostato in " + nuovaPos + ".");
+      fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'move', casaId: currentCasaId, row: row, posizione: nuovaPos })
+      }).catch(() => caricaLista());
     }
 
     function renderLista() {
@@ -780,12 +1066,13 @@
         }
         container.innerHTML = prodottiConsumati.map(p => `
           <div class="item">
+            ${renderAvatarProdotto(p.prodotto, p.imageUrl)}
             <div style="flex:1; min-width:0;">
               <strong>${p.prodotto}</strong>
               <div class="meta">${p.posizione} • Finito il ${p.dataConsumo || 'di recente'}</div>
             </div>
             <div style="display:flex; gap:6px;">
-              <button type="button" class="outline small" onclick="aggiungiDaConsumato('${p.prodotto.replace(/'/g, "\\'")}', '${p.ean || ''}', '${p.posizione}')">🛒 Lista</button>
+              <button type="button" class="outline small" onclick="aggiungiDaConsumato('${p.prodotto.replace(/'/g, "\\'")}', '${p.ean || ''}', '${p.posizione}', '${p.imageUrl || ''}')">🛒 Lista</button>
               <button type="button" class="secondary small" onclick="cambiaStato(${p.row}, 'restore')">↩</button>
             </div>
           </div>
@@ -813,6 +1100,7 @@
 
         return `
           <div class="item">
+            ${renderAvatarProdotto(p.prodotto, p.imageUrl)}
             <div style="flex:1; min-width:0;">
               <strong>${p.prodotto}</strong>
               <div class="meta">
@@ -826,154 +1114,240 @@
               </div>
               <div style="margin-top:5px;"><span class="badge ${classe}">${testoScad}</span></div>
             </div>
-            <button type="button" class="secondary small" onclick="cambiaStato(${p.row}, 'consume')">✔ Finito</button>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <button type="button" class="secondary small" onclick="cambiaStato(${p.row}, 'consume')" title="Segna come consumato">✔ Finito</button>
+              <button type="button" class="danger-soft small" onclick="eliminaArticolo(${p.row})" title="Elimina definitivamente">✖</button>
+            </div>
           </div>
         `;
       }).join('');
     }
 
     async function cambiaStato(row, action) {
-      document.getElementById('lista').innerHTML = "Aggiornamento...";
+      if (action === 'consume') {
+        const idx = prodottiAttivi.findIndex(p => p.row === row);
+        if (idx > -1) {
+          const [spostato] = prodottiAttivi.splice(idx, 1);
+          prodottiConsumati.unshift(spostato);
+          renderLista();
+        }
+      }
       try {
         const resp = await fetch(API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: action, row: row })
+          body: JSON.stringify({ action: action, casaId: currentCasaId, row: row })
         });
         const res = await resp.json();
-        if (res.ok) aggiornaUI(res.data, res.spesa);
+        if (res.ok) aggiornaUI(res.data, null, null);
+      } catch (err) { caricaLista(); }
+    }
+
+    async function eliminaArticolo(row) {
+      if (!confirm("Vuoi eliminare definitivamente questo prodotto dalla giacenza?")) return;
+      prodottiAttivi = prodottiAttivi.filter(p => p.row !== row);
+      renderLista();
+      try {
+        const resp = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'delete', casaId: currentCasaId, row: row })
+        });
+        const res = await resp.json();
+        if (res.ok) aggiornaUI(res.data, null, null);
       } catch (err) { caricaLista(); }
     }
 
     // ==========================================
-    // LOGICA LISTA DELLA SPESA
+    // LISTA DELLA SPESA
     // ==========================================
-    async function aggiungiSpesaManuale() {
-      const inp = document.getElementById('shop-input');
-      const nome = inp.value.trim();
-      if (!nome) return;
-      const pos = document.getElementById('shop-pos').value;
-      inp.value = "";
-      setStato("Aggiunta in lista spesa...", 'shop-stato');
+    function filtraSuggerimentiSpesa() {
+      const q = document.getElementById('shop-input').value.trim().toLowerCase();
+      const box = document.getElementById('shop-autocomplete');
+      if (q.length < 2 || catalogoProdotti.length === 0) {
+        box.style.display = 'none';
+        return;
+      }
 
-      try {
-        const resp = await fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'shopAdd',
-            dati: { prodotto: nome, posizione: pos, stato: 'DaComprare', utente: document.getElementById('utente').value }
-          })
-        });
-        const res = await resp.json();
-        if (res.ok) {
-          setStato("Aggiunto alla lista della spesa.", 'shop-stato');
-          aggiornaUI(null, res.spesa);
-        }
-      } catch (err) { setStato("Errore: " + err.message, 'shop-stato'); }
+      const matches = catalogoProdotti.filter(c =>
+        c.prodotto.toLowerCase().includes(q) || (c.ean && c.ean.includes(q))
+      ).slice(0, 6);
+
+      if (matches.length === 0) {
+        box.style.display = 'none';
+        return;
+      }
+
+      box.innerHTML = matches.map((m, idx) => `
+        <div class="autocomplete-item" onclick="selezionaDaCatalogo(${idx}, '${q.replace(/'/g, "\\'")}')">
+          ${renderAvatarProdotto(m.prodotto, m.imageUrl)}
+          <div style="flex:1; min-width:0;">
+            <strong style="font-size:14px; display:block;">${m.prodotto}</strong>
+            <span style="font-size:11px; color:#64748b;">${m.ean ? 'EAN: ' + m.ean : 'Salvato in memoria'}</span>
+          </div>
+        </div>
+      `).join('');
+      box.style.display = 'block';
     }
 
-    async function aggiungiDaConsumato(prodotto, ean, posizione) {
-      setStato("Aggiunto '" + prodotto + "' alla lista della spesa.");
-      try {
-        const resp = await fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'shopAdd',
-            dati: { prodotto: prodotto, ean: ean, posizione: posizione, stato: 'DaComprare', utente: document.getElementById('utente').value }
-          })
-        });
-        const res = await resp.json();
-        if (res.ok) aggiornaUI(null, res.spesa);
-      } catch (err) {}
-    }
-
-    async function gestisciScanSupermercato(ean) {
-      setStato("Ricerca codice " + ean + " al supermercato...", 'shop-stato');
-      try {
-        const respLookup = await fetch(`${API_URL}?action=lookup&ean=${encodeURIComponent(ean)}`);
-        const dataLookup = await respLookup.json();
-        const res = dataLookup.risultato || {};
-
-        let nomeTrovato = res.trovato && res.nome ? res.nome : '';
-        let posTrovata = res.posizione || 'Dispensa';
-
-        if (!nomeTrovato) {
-          nomeTrovato = prompt("Codice nuovo (" + ean + "). Scrivi il nome del prodotto acquistato:");
-          if (!nomeTrovato) return;
-        }
-
-        // Controlla se c'è già una voce simile "DaComprare" in lista per trasformarla in "NelCarrello" con EAN
-        const match = listaSpesa.find(v =>
-          v.stato === 'DaComprare' &&
-          (v.ean === ean || nomeTrovato.toLowerCase().includes(v.prodotto.toLowerCase()) || v.prodotto.toLowerCase().includes(nomeTrovato.toLowerCase()))
-        );
-
-        let bodyReq;
-        if (match) {
-          bodyReq = {
-            action: 'shopToggle',
-            row: match.row,
-            stato: 'NelCarrello',
-            ean: ean,
-            prodotto: nomeTrovato,
-            posizione: posTrovata
-          };
-        } else {
-          bodyReq = {
-            action: 'shopAdd',
-            dati: {
-              ean: ean,
-              prodotto: nomeTrovato,
-              posizione: posTrovata,
-              stato: 'NelCarrello',
-              utente: document.getElementById('utente').value
-            }
-          };
-        }
-
-        const resp = await fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(bodyReq)
-        });
-        const resPost = await resp.json();
-        if (resPost.ok) {
-          setStato("✅ Nel carrello: " + nomeTrovato, 'shop-stato');
-          aggiornaUI(null, resPost.spesa);
-        }
-      } catch (err) {
-        setStato("Errore scansione supermercato: " + err.message, 'shop-stato');
+    function selezionaDaCatalogo(idx, q) {
+      const matches = catalogoProdotti.filter(c =>
+        c.prodotto.toLowerCase().includes(q) || (c.ean && c.ean.includes(q))
+      ).slice(0, 6);
+      const scelto = matches[idx];
+      document.getElementById('shop-autocomplete').style.display = 'none';
+      document.getElementById('shop-input').value = '';
+      if (scelto) {
+        eseguiAggiuntaSpesa(scelto.prodotto, scelto.ean, scelto.posizione, scelto.imageUrl);
       }
     }
 
-    async function cambiaStatoSpesa(row, nuovoStato) {
-      setStato("Aggiornamento lista...", 'shop-stato');
-      try {
-        const resp = await fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'shopToggle', row: row, stato: nuovoStato })
-        });
-        const res = await resp.json();
-        if (res.ok) {
-          setStato("", 'shop-stato');
-          aggiornaUI(null, res.spesa);
-        }
-      } catch (err) {}
+    function aggiungiSpesaManuale() {
+      const inp = document.getElementById('shop-input');
+      const nome = inp.value.trim();
+      if (!nome) return;
+      document.getElementById('shop-autocomplete').style.display = 'none';
+      inp.value = "";
+
+      const matchCat = catalogoProdotti.find(c => c.prodotto.toLowerCase() === nome.toLowerCase());
+      eseguiAggiuntaSpesa(
+        matchCat ? matchCat.prodotto : nome,
+        matchCat ? matchCat.ean : '',
+        matchCat ? matchCat.posizione : 'Dispensa',
+        matchCat ? matchCat.imageUrl : ''
+      );
     }
 
-    async function eliminaSpesa(row) {
+    async function eseguiAggiuntaSpesa(prodotto, ean, posizione, imageUrl) {
+      const utente = document.getElementById('utente').value;
+      listaSpesa.push({
+        row: -Date.now(),
+        ean: ean || '',
+        prodotto: prodotto,
+        posizione: posizione || 'Dispensa',
+        stato: 'DaComprare',
+        aggiuntoDa: utente,
+        imageUrl: imageUrl || ''
+      });
+      renderSpesa();
+      setStato("Aggiunto: " + prodotto, 'shop-stato');
+
       try {
         const resp = await fetch(API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'shopDelete', row: row })
+          body: JSON.stringify({
+            action: 'shopAdd',
+            casaId: currentCasaId,
+            dati: { prodotto: prodotto, ean: ean, posizione: posizione, stato: 'DaComprare', utente: utente, imageUrl: imageUrl }
+          })
         });
         const res = await resp.json();
-        if (res.ok) aggiornaUI(null, res.spesa);
-      } catch (err) {}
+        if (res.ok) aggiornaUI(null, res.spesa, null);
+      } catch (err) {
+        setStato("Errore sincronizzazione: " + err.message, 'shop-stato');
+      }
+    }
+
+    async function aggiungiDaConsumato(prodotto, ean, posizione, imageUrl) {
+      setStato("Aggiunto '" + prodotto + "' alla lista della spesa.");
+      eseguiAggiuntaSpesa(prodotto, ean, posizione, imageUrl);
+    }
+
+    async function gestisciScanSupermercato(ean) {
+      setStato("Ricerca codice " + ean + "...", 'shop-stato');
+      let trovato = catalogoProdotti.find(c => c.ean === ean);
+      let nomeTrovato = trovato ? trovato.prodotto : '';
+      let posTrovata = trovato ? trovato.posizione : 'Dispensa';
+      let imgTrovata = trovato ? trovato.imageUrl : '';
+
+      if (!nomeTrovato) {
+        try {
+          const respLookup = await fetch(`${API_URL}?action=lookup&ean=${encodeURIComponent(ean)}&casaId=${encodeURIComponent(currentCasaId)}`);
+          const dataLookup = await respLookup.json();
+          const res = dataLookup.risultato || {};
+          if (res.trovato && res.nome) {
+            nomeTrovato = res.nome;
+            posTrovata = res.posizione || 'Dispensa';
+            imgTrovata = res.imageUrl || '';
+          }
+        } catch (e) {}
+      }
+
+      if (!nomeTrovato) {
+        nomeTrovato = prompt("Codice nuovo (" + ean + "). Scrivi il nome del prodotto:");
+        if (!nomeTrovato) return;
+      }
+
+      const match = listaSpesa.find(v =>
+        v.stato === 'DaComprare' &&
+        (v.ean === ean || nomeTrovato.toLowerCase().includes(v.prodotto.toLowerCase()) || v.prodotto.toLowerCase().includes(nomeTrovato.toLowerCase()))
+      );
+
+      if (match) {
+        match.stato = 'NelCarrello';
+        match.ean = ean;
+        match.prodotto = nomeTrovato;
+        match.posizione = posTrovata;
+        match.imageUrl = imgTrovata;
+        renderSpesa();
+        setStato("✅ Nel carrello: " + nomeTrovato, 'shop-stato');
+
+        if (match.row > 0) {
+          fetch(API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'shopToggle', casaId: currentCasaId, row: match.row, stato: 'NelCarrello',
+              ean: ean, prodotto: nomeTrovato, posizione: posTrovata, imageUrl: imgTrovata
+            })
+          }).then(r => r.json()).then(res => { if (res.ok) aggiornaUI(null, res.spesa, null); });
+        }
+      } else {
+        const utente = document.getElementById('utente').value;
+        listaSpesa.push({
+          row: -Date.now(), ean: ean, prodotto: nomeTrovato,
+          posizione: posTrovata, stato: 'NelCarrello', aggiuntoDa: utente, imageUrl: imgTrovata
+        });
+        renderSpesa();
+        setStato("✅ Nel carrello: " + nomeTrovato, 'shop-stato');
+
+        fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'shopAdd',
+            casaId: currentCasaId,
+            dati: { ean: ean, prodotto: nomeTrovato, posizione: posTrovata, stato: 'NelCarrello', utente: utente, imageUrl: imgTrovata }
+          })
+        }).then(r => r.json()).then(res => { if (res.ok) aggiornaUI(null, res.spesa, null); });
+      }
+    }
+
+    function cambiaStatoSpesa(row, nuovoStato) {
+      const voce = listaSpesa.find(v => v.row === row);
+      if (voce) voce.stato = nuovoStato;
+      renderSpesa();
+
+      if (row > 0) {
+        fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'shopToggle', casaId: currentCasaId, row: row, stato: nuovoStato })
+        }).then(r => r.json()).then(res => { if (res.ok) aggiornaUI(null, res.spesa, null); });
+      }
+    }
+
+    function eliminaSpesa(row) {
+      listaSpesa = listaSpesa.filter(v => v.row !== row);
+      renderSpesa();
+      if (row > 0) {
+        fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'shopDelete', casaId: currentCasaId, row: row })
+        }).then(r => r.json()).then(res => { if (res.ok) aggiornaUI(null, res.spesa, null); });
+      }
     }
 
     function renderSpesa() {
@@ -989,9 +1363,10 @@
       } else {
         boxDaComprare.innerHTML = daComprare.map(v => `
           <div class="item">
-            <div style="flex:1; min-width:0; cursor:pointer;" onclick="cambiaStatoSpesa(${v.row}, 'NelCarrello')">
-              <strong>⬜ ${v.prodotto}</strong>
-              <div class="meta">${v.posizione} • aggiunto da ${v.aggiuntoDa}</div>
+            ${renderAvatarProdotto(v.prodotto, v.imageUrl)}
+            <div style="flex:1; min-width:0;">
+              <strong>${v.prodotto}</strong>
+              <div class="meta">${v.ean ? 'EAN ' + v.ean + ' • ' : ''}aggiunto da ${v.aggiuntoDa}</div>
             </div>
             <div style="display:flex; gap:6px;">
               <button type="button" class="small" onclick="cambiaStatoSpesa(${v.row}, 'NelCarrello')">🛍️ Preso</button>
@@ -1008,19 +1383,23 @@
       } else {
         cardCarrello.style.display = 'block';
         boxCarrello.innerHTML = nelCarrello.map(v => `
-          <div class="cart-item" data-row="${v.row}" data-ean="${v.ean || ''}">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-              <input type="text" class="cart-nome" value="${v.prodotto.replace(/"/g, '&quot;')}" style="margin:0; padding:6px 8px; font-size:14px; font-weight:600;">
-              <button type="button" class="small secondary" style="margin-left:6px;" onclick="cambiaStatoSpesa(${v.row}, 'DaComprare')">↩</button>
+          <div class="cart-item" data-row="${v.row}" data-ean="${v.ean || ''}" data-img="${v.imageUrl || ''}">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+              ${renderAvatarProdotto(v.prodotto, v.imageUrl)}
+              <input type="text" class="cart-nome" value="${v.prodotto.replace(/"/g, '&quot;')}" style="margin:0; padding:7px 8px; font-size:15px; font-weight:600; flex:1;">
+              <button type="button" class="small secondary" onclick="cambiaStatoSpesa(${v.row}, 'DaComprare')">↩</button>
             </div>
-            <div style="display:flex; gap:6px;">
-              <select class="cart-pos" style="margin:0; padding:6px; font-size:13px;">
+            <div style="display:flex; gap:6px; align-items:center;">
+              <select class="cart-pos" style="margin:0; padding:8px; font-size:13px; width:auto;">
                 <option value="Frigo" ${v.posizione === 'Frigo' ? 'selected' : ''}>❄️ Frigo</option>
                 <option value="Dispensa" ${v.posizione === 'Dispensa' ? 'selected' : ''}>🗄️ Dispensa</option>
                 <option value="Freezer" ${v.posizione === 'Freezer' ? 'selected' : ''}>🧊 Freezer</option>
                 <option value="Lavoro" ${v.posizione === 'Lavoro' ? 'selected' : ''}>💼 Lavoro</option>
               </select>
-              <input type="date" class="cart-scad" style="margin:0; padding:6px; font-size:13px;">
+              <div class="date-field-wrap" style="margin:0; flex:1; padding:4px 8px;">
+                <span class="date-field-label" style="font-size:12px;">Scad:</span>
+                <input type="date" class="cart-scad" style="font-size:14px;">
+              </div>
             </div>
           </div>
         `).join('');
@@ -1042,6 +1421,7 @@
           items.push({
             row: Number(r.dataset.row),
             ean: r.dataset.ean || '',
+            imageUrl: r.dataset.img || '',
             prodotto: nome,
             posizione: pos,
             scadenza: scad
@@ -1050,28 +1430,38 @@
       });
 
       if (mancanti > 0) {
-        alert("Inserisci la data di scadenza per tutti i prodotti acquistati prima di spostarli in dispensa.");
+        alert("Inserisci la data di scadenza per tutti i prodotti acquistati.");
         return;
       }
 
-      setStato("Spostamento in dispensa...", 'shop-stato');
+      const rowsSpostate = items.map(i => i.row);
+      listaSpesa = listaSpesa.filter(v => !rowsSpostate.includes(v.row));
+      items.forEach(it => {
+        prodottiAttivi.push({
+          row: -1, ean: it.ean, prodotto: it.prodotto, posizione: it.posizione,
+          scadenza: it.scadenza, inseritoDa: document.getElementById('utente').value, imageUrl: it.imageUrl
+        });
+      });
+      prodottiAttivi.sort((a, b) => new Date(a.scadenza) - new Date(b.scadenza));
+      renderSpesa();
+      renderLista();
+      setStato(`✅ ${items.length} prodotti spostati in dispensa!`, 'shop-stato');
+
       try {
         const resp = await fetch(API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
             action: 'shopMoveToPantry',
+            casaId: currentCasaId,
             items: items,
             utente: document.getElementById('utente').value
           })
         });
         const res = await resp.json();
-        if (res.ok) {
-          setStato(`✅ ${items.length} prodotti spostati in dispensa!`, 'shop-stato');
-          aggiornaUI(res.data, res.spesa);
-        }
+        if (res.ok) aggiornaUI(res.data, res.spesa, res.catalogo);
       } catch (err) {
-        setStato("Errore: " + err.message, 'shop-stato');
+        setStato("Errore sincronizzazione: " + err.message, 'shop-stato');
       }
     }
 
@@ -1081,14 +1471,14 @@
     async function generaRicette() {
       const baseIngredients = document.getElementById('base-ingredients').value.trim();
       const outEl = document.getElementById('ricette-output');
-      setStato("Lo Chef AI sta analizzando la dispensa e le scadenze...", 'ricette-stato');
+      setStato("Lo Chef AI sta preparando 3 ricette...", 'ricette-stato');
       outEl.style.display = 'none';
 
       try {
         const resp = await fetch(API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'recipes', baseIngredients: baseIngredients })
+          body: JSON.stringify({ action: 'recipes', casaId: currentCasaId, baseIngredients: baseIngredients })
         });
         const res = await resp.json();
         if (res.ok) {
@@ -1100,71 +1490,6 @@
         }
       } catch (err) {
         setStato("Errore di rete: " + err.message, 'ricette-stato');
-      }
-    }
-    function aggiornaIconaNotifiche() {
-      const btn = document.getElementById('btn-notif');
-      if (!btn || !('Notification' in window)) return;
-      if (Notification.permission === 'granted') {
-        btn.innerText = '🔔 Attive';
-      } else if (Notification.permission === 'denied') {
-        btn.innerText = '🔕';
-      } else {
-        btn.innerText = '🔔';
-      }
-    }
-
-    async function attivaNotificheBrowser() {
-      if (!('Notification' in window)) {
-        alert("Questo browser non supporta le notifiche push.");
-        return;
-      }
-      const perm = await Notification.requestPermission();
-      aggiornaIconaNotifiche();
-      if (perm === 'granted') {
-        localStorage.removeItem('ultimaNotificaData');
-        controllaNotificaLocale(true);
-      } else {
-        alert("Permesso notifiche bloccato. Abilitalo dalle impostazioni del sito su Chrome.");
-      }
-    }
-
-    async function controllaNotificaLocale(forzaTest = false) {
-      if (!('Notification' in window) || Notification.permission !== 'granted') return;
-      if (!prodottiAttivi || prodottiAttivi.length === 0) return;
-
-      const oggiStr = new Date().toISOString().split('T')[0];
-      if (!forzaTest && localStorage.getItem('ultimaNotificaData') === oggiStr) return;
-
-      const urgenti = prodottiAttivi.filter(p => calcolaDiffGiorni(p.scadenza) <= 2);
-      if (urgenti.length === 0) {
-        if (forzaTest) alert("Notifiche attive! Al momento non hai prodotti in scadenza entro 2 giorni.");
-        return;
-      }
-
-      const righe = urgenti.map(p => {
-        const diff = calcolaDiffGiorni(p.scadenza);
-        if (diff < 0) return `${p.prodotto} (SCADUTO)`;
-        if (diff === 0) return `${p.prodotto} (OGGI)`;
-        if (diff === 1) return `${p.prodotto} (DOMANI)`;
-        return `${p.prodotto} (dopodomani)`;
-      });
-
-      const titolo = `⚠️ Dispensa Casa (${urgenti.length} in scadenza)`;
-      const corpo = righe.join(' • ');
-
-      try {
-        const reg = await navigator.serviceWorker.ready;
-        await reg.showNotification(titolo, {
-          body: corpo,
-          icon: './icon.png',
-          badge: './icon.png',
-          tag: 'dispensa-scadenze'
-        });
-        localStorage.setItem('ultimaNotificaData', oggiStr);
-      } catch (e) {
-        new Notification(titolo, { body: corpo, icon: './icon.png' });
-        localStorage.setItem('ultimaNotificaData', oggiStr);
       }
     }
   </script>
