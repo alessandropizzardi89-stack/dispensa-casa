@@ -29,135 +29,75 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       margin: 0;
-      padding: 0 0 32px 0;
+      padding: 0 0 80px 0;
       color: var(--text);
     }
     .topbar {
       background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
       color: #fff;
-      padding: 16px;
+      padding: 14px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
     }
-    .topbar-title {
-      font-size: 19px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .topbar-title { font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
     .topbar select {
-      width: auto;
-      margin: 0;
-      padding: 6px 10px;
-      font-size: 14px;
-      font-weight: 600;
-      border-radius: 20px;
-      border: 1px solid rgba(255,255,255,0.35);
-      background: rgba(255,255,255,0.18);
-      color: #fff;
+      width: auto; margin: 0; padding: 6px 10px; font-size: 14px; font-weight: 600;
+      border-radius: 20px; border: 1px solid rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.18); color: #fff;
     }
     .topbar select option { color: #0f172a; background: #fff; }
     .container { padding: 14px; max-width: 600px; margin: 0 auto; }
     .card {
-      background: var(--card);
-      border-radius: 16px;
-      padding: 16px;
+      background: var(--card); border-radius: 16px; padding: 16px;
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
-      border: 1px solid var(--border);
-      margin-bottom: 14px;
+      border: 1px solid var(--border); margin-bottom: 14px;
     }
     .section-title {
-      font-size: 13px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-      margin: 0 0 10px 0;
+      font-size: 12px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.04em; color: var(--muted); margin: 0 0 10px 0;
     }
     button {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      width: 100%;
-      transition: opacity 0.15s;
+      background: var(--primary); color: #fff; border: none; border-radius: 10px;
+      padding: 12px 14px; font-size: 15px; font-weight: 600; cursor: pointer; width: 100%;
     }
     button:active { opacity: 0.85; }
     button.secondary { background: #e2e8f0; color: #1e293b; }
     button.outline { background: #fff; color: var(--primary); border: 1.5px solid #bfdbfe; }
     button.whatsapp { background: var(--whatsapp); color: #fff; margin-bottom: 12px; }
+    button.ai-btn { background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%); color: #fff; }
     button.small { padding: 6px 10px; font-size: 12px; width: auto; border-radius: 8px; }
-    input, select {
-      width: 100%;
-      padding: 11px 12px;
-      margin: 5px 0 12px 0;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 10px;
-      font-size: 16px;
-      background: #fff;
-      color: var(--text);
+    input, select, textarea {
+      width: 100%; padding: 11px 12px; margin: 5px 0 12px 0;
+      border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 16px;
+      background: #fff; color: var(--text); font-family: inherit;
     }
-    input[type="date"] {
-      border-color: #93c5fd;
-      background: #f8fafc;
-      font-weight: 600;
-    }
+    input[type="date"] { border-color: #93c5fd; background: #f8fafc; font-weight: 600; }
     label { font-size: 13px; font-weight: 600; color: #334155; display: block; }
     .hint { font-size: 11px; color: var(--muted); margin-top: -3px; margin-bottom: 6px; }
-    #reader { width: 100%; border-radius: 12px; overflow: hidden; margin-top: 12px; display: none; }
-    #stato { font-size: 12px; color: var(--primary-dark); font-weight: 500; margin: 8px 0 2px 0; min-height: 16px; }
+    #reader, #shop-reader { width: 100%; border-radius: 12px; overflow: hidden; margin-top: 12px; display: none; }
+    .stato-bar { font-size: 12px; color: var(--primary-dark); font-weight: 500; margin: 8px 0 2px 0; min-height: 16px; }
     .action-row { display: flex; gap: 8px; }
     .riconosciuto-box {
-      background: #eff6ff;
-      border: 1.5px solid #bfdbfe;
-      border-radius: 12px;
-      padding: 12px;
-      margin: 10px 0 12px 0;
-      display: none;
+      background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 12px;
+      padding: 12px; margin: 10px 0 12px 0; display: none;
     }
     .riconosciuto-titolo { font-size: 16px; font-weight: 700; color: #1e3a8a; margin-top: 2px; }
     .riconosciuto-meta { font-size: 12px; color: #2563eb; font-weight: 600; }
     .pos-pills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 6px 0 12px 0; }
     .pos-pill {
-      padding: 8px 4px;
-      font-size: 12px;
-      font-weight: 600;
-      border-radius: 8px;
-      background: #f1f5f9;
-      color: #334155;
-      border: 1.5px solid #cbd5e1;
-      text-align: center;
+      padding: 8px 4px; font-size: 12px; font-weight: 600; border-radius: 8px;
+      background: #f1f5f9; color: #334155; border: 1.5px solid #cbd5e1; text-align: center;
     }
-    .pos-pill.active {
-      background: #dbeafe;
-      color: #1e40af;
-      border-color: var(--primary);
-    }
+    .pos-pill.active { background: #dbeafe; color: #1e40af; border-color: var(--primary); }
     .suggerimento-scad {
-      font-size: 12px;
-      color: #1e40af;
-      background: #eff6ff;
-      border: 1px dashed #60a5fa;
-      padding: 8px 10px;
-      border-radius: 8px;
-      margin: 4px 0 8px 0;
-      display: none;
-      cursor: pointer;
+      font-size: 12px; color: #1e40af; background: #eff6ff; border: 1px dashed #60a5fa;
+      padding: 8px 10px; border-radius: 8px; margin: 4px 0 8px 0; display: none; cursor: pointer;
     }
     .item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 4px;
-      border-bottom: 1px solid #f1f5f9;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 12px 4px; border-bottom: 1px solid #f1f5f9;
     }
     .item:last-child { border-bottom: none; }
     .badge { padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; color: #fff; display: inline-block; }
@@ -167,42 +107,42 @@
     .consumato-badge { background: #64748b; }
     .meta { font-size: 12px; color: var(--muted); margin-top: 4px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .move-select {
-      width: auto;
-      margin: 0;
-      padding: 3px 6px;
-      font-size: 12px;
-      font-weight: 600;
-      border-radius: 6px;
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      color: #334155;
+      width: auto; margin: 0; padding: 3px 6px; font-size: 12px; font-weight: 600;
+      border-radius: 6px; border: 1px solid #cbd5e1; background: #f8fafc; color: #334155;
     }
     .filters { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 8px; }
     .filters button {
-      width: auto;
-      padding: 7px 12px;
-      font-size: 13px;
-      background: #f1f5f9;
-      color: #475569;
-      border-radius: 20px;
-      white-space: nowrap;
+      width: auto; padding: 7px 12px; font-size: 13px; background: #f1f5f9;
+      color: #475569; border-radius: 20px; white-space: nowrap;
     }
     .filters button.active { background: var(--primary); color: #fff; }
-    .ocr-box {
-      background: #f8fafc;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 12px;
-      margin-top: 12px;
-      display: none;
+    .ocr-box, .cart-item {
+      background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px;
+      padding: 10px; margin-bottom: 10px;
     }
-    .ocr-row {
-      background: #fff;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 10px;
-      margin-bottom: 8px;
+    .ocr-row { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px; margin-bottom: 8px; }
+    .ricette-output {
+      white-space: pre-wrap; font-size: 14px; line-height: 1.55;
+      background: #faf5ff; border: 1.5px solid #ddd6fe; border-radius: 12px;
+      padding: 14px; margin-top: 12px; display: none;
     }
+    /* Barra di navigazione inferiore */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: #ffffff; border-top: 1px solid #e2e8f0;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      padding: 6px 8px; box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.06);
+      z-index: 100;
+    }
+    .nav-btn {
+      background: transparent; color: #64748b; border: none; border-radius: 10px;
+      padding: 6px 4px; font-size: 12px; font-weight: 600;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+    }
+    .nav-btn.active { color: var(--primary); background: #eff6ff; }
+    .nav-icon { font-size: 19px; }
+    .tab-view { display: none; }
+    .tab-view.active { display: block; }
   </style>
 </head>
 <body>
@@ -215,96 +155,175 @@
     </select>
   </div>
 
-  <div class="container">
-    <div class="card">
-      <div class="section-title">Aggiungi Prodotto</div>
-      <div class="action-row">
-        <button id="btn-scan" type="button" onclick="toggleScanner()">📷 Scansiona Codice</button>
-        <button id="btn-torch" type="button" class="secondary" style="width:auto; display:none; white-space:nowrap;" onclick="toggleTorcia()">🔦</button>
-        <button type="button" class="outline" style="width:auto; white-space:nowrap;" onclick="apriSelettoreScontrino()">🧾 Scontrino</button>
-        <input type="file" id="file-scontrino" accept="image/*" capture="environment" style="display:none;" onchange="elaboraScontrino(this)">
-      </div>
-
-      <div id="stato"></div>
-      <div id="reader"></div>
-
-      <!-- Pannello importazione scontrino -->
-      <div id="ocr-box" class="ocr-box">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <strong style="font-size:14px;">🧾 Prodotti rilevati dallo scontrino</strong>
-          <button type="button" class="small secondary" onclick="chiudiOcrBox()">✖</button>
-        </div>
-        <div id="ocr-lista"></div>
-        <button type="button" onclick="salvaDaScontrino()">✅ Importa selezionati in Dispensa</button>
-      </div>
-
-      <!-- Riquadro prodotto riconosciuto da EAN -->
-      <div id="riconosciuto-box" class="riconosciuto-box">
-        <div class="riconosciuto-meta" id="riconosciuto-fonte">Prodotto riconosciuto</div>
-        <div class="riconosciuto-titolo" id="riconosciuto-nome"></div>
-        <div id="wrap-btn-modifica" style="margin-top: 8px;">
-          <button type="button" class="small secondary" onclick="mostraModificaNome()">✏️ Modifica nome</button>
-        </div>
-      </div>
-
-      <!-- Campi EAN e Nome -->
-      <div id="campi-dettaglio" style="margin-top: 10px;">
-        <label>Codice a Barre (EAN)</label>
-        <div style="display: flex; gap: 8px; align-items: center;">
-          <input type="text" id="ean" inputmode="numeric" pattern="[0-9]*" placeholder="Inserisci solo numeri EAN..." style="margin:0;">
-          <button type="button" class="secondary" style="width: auto; white-space: nowrap; padding: 11px 14px;" onclick="cercaEAN()">Cerca</button>
+  <!-- ========================================== -->
+  <!-- TAB 1: DISPENSA (INVENTARIO)               -->
+  <!-- ========================================== -->
+  <div id="tab-dispensa" class="tab-view active">
+    <div class="container">
+      <div class="card">
+        <div class="section-title">Aggiungi in Dispensa</div>
+        <div class="action-row">
+          <button id="btn-scan" type="button" onclick="toggleScanner('dispensa')">📷 Scansiona Codice</button>
+          <button id="btn-torch" type="button" class="secondary" style="width:auto; display:none;" onclick="toggleTorcia()">🔦</button>
+          <button type="button" class="outline" style="width:auto; white-space:nowrap;" onclick="apriSelettoreScontrino()">🧾 Scontrino</button>
+          <input type="file" id="file-scontrino" accept="image/*" capture="environment" style="display:none;" onchange="elaboraScontrino(this)">
         </div>
 
-        <label style="margin-top:10px;">Nome Prodotto</label>
-        <input type="text" id="prodotto" placeholder="Es. Latte, Salviette, Caffè...">
-      </div>
+        <div id="stato" class="stato-bar"></div>
+        <div id="reader"></div>
 
-      <!-- Scelta rapida luogo di conservazione SEMPRE visibile -->
-      <div style="margin-top: 6px;">
-        <label>Dove lo conservi?</label>
-        <div class="pos-pills" id="pos-pills">
-          <button type="button" class="pos-pill" data-pos="Frigo" onclick="selezionaPosizione('Frigo')">❄️ Frigo</button>
-          <button type="button" class="pos-pill active" data-pos="Dispensa" onclick="selezionaPosizione('Dispensa')">🗄️ Dispensa</button>
-          <button type="button" class="pos-pill" data-pos="Freezer" onclick="selezionaPosizione('Freezer')">🧊 Freezer</button>
-          <button type="button" class="pos-pill" data-pos="Lavoro" onclick="selezionaPosizione('Lavoro')">💼 Lavoro</button>
+        <!-- Pannello importazione scontrino -->
+        <div id="ocr-box" class="ocr-box" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong style="font-size:14px;">🧾 Prodotti rilevati dallo scontrino</strong>
+            <button type="button" class="small secondary" onclick="chiudiOcrBox()">✖</button>
+          </div>
+          <div id="ocr-lista"></div>
+          <button type="button" onclick="salvaDaScontrino()">✅ Importa selezionati in Dispensa</button>
         </div>
-        <input type="hidden" id="posizione" value="Dispensa">
+
+        <!-- Riquadro prodotto riconosciuto da EAN -->
+        <div id="riconosciuto-box" class="riconosciuto-box">
+          <div class="riconosciuto-meta" id="riconosciuto-fonte">Prodotto riconosciuto</div>
+          <div class="riconosciuto-titolo" id="riconosciuto-nome"></div>
+          <div id="wrap-btn-modifica" style="margin-top: 8px;">
+            <button type="button" class="small secondary" onclick="mostraModificaNome()">✏️ Modifica nome</button>
+          </div>
+        </div>
+
+        <div id="campi-dettaglio" style="margin-top: 10px;">
+          <label>Codice a Barre (EAN)</label>
+          <div style="display: flex; gap: 8px; align-items: center;">
+            <input type="text" id="ean" inputmode="numeric" pattern="[0-9]*" placeholder="Inserisci solo numeri EAN..." style="margin:0;">
+            <button type="button" class="secondary" style="width: auto; white-space: nowrap; padding: 11px 14px;" onclick="cercaEAN()">Cerca</button>
+          </div>
+
+          <label style="margin-top:10px;">Nome Prodotto</label>
+          <input type="text" id="prodotto" placeholder="Es. Latte, Salviette, Caffè...">
+        </div>
+
+        <div style="margin-top: 6px;">
+          <label>Dove lo conservi?</label>
+          <div class="pos-pills" id="pos-pills">
+            <button type="button" class="pos-pill" data-pos="Frigo" onclick="selezionaPosizione('Frigo')">❄️ Frigo</button>
+            <button type="button" class="pos-pill active" data-pos="Dispensa" onclick="selezionaPosizione('Dispensa')">🗄️ Dispensa</button>
+            <button type="button" class="pos-pill" data-pos="Freezer" onclick="selezionaPosizione('Freezer')">🧊 Freezer</button>
+            <button type="button" class="pos-pill" data-pos="Lavoro" onclick="selezionaPosizione('Lavoro')">💼 Lavoro</button>
+          </div>
+          <input type="hidden" id="posizione" value="Dispensa">
+        </div>
+
+        <div id="blocco-scadenza">
+          <label>Data di Scadenza Manuale</label>
+          <div class="hint">Tocca il campo sotto per inserire la data stampata sulla confezione</div>
+          <div id="suggerimento-scad" class="suggerimento-scad" onclick="applicaGiorniSuggeriti()"></div>
+          <input type="date" id="scadenza">
+          <button type="button" onclick="salva()">➕ Aggiungi in Dispensa</button>
+        </div>
       </div>
 
-      <!-- Campo data manuale esplicito -->
-      <div id="blocco-scadenza">
-        <label>Data di Scadenza Manuale</label>
-        <div class="hint">Tocca il campo sotto per inserire la data stampata sulla confezione</div>
-        <div id="suggerimento-scad" class="suggerimento-scad" onclick="applicaGiorniSuggeriti()"></div>
-        <input type="date" id="scadenza">
-
-        <button type="button" onclick="salva()">➕ Aggiungi in Dispensa</button>
+      <div class="card">
+        <button type="button" class="whatsapp" onclick="condividiWhatsApp()">💬 Invia scadenze su WhatsApp</button>
+        <div class="filters">
+          <button type="button" class="active" onclick="filtra('Tutti', this)">Tutti</button>
+          <button type="button" onclick="filtra('Frigo', this)">❄️ Frigo</button>
+          <button type="button" onclick="filtra('Dispensa', this)">🗄️ Dispensa</button>
+          <button type="button" onclick="filtra('Freezer', this)">🧊 Freezer</button>
+          <button type="button" onclick="filtra('Lavoro', this)">💼 Lavoro</button>
+          <button type="button" onclick="filtra('Consumati', this)">🗑️ Consumati</button>
+        </div>
+        <div id="lista">Caricamento inventario...</div>
       </div>
-    </div>
-
-    <div class="card">
-      <button type="button" class="whatsapp" onclick="condividiWhatsApp()">💬 Invia scadenze su WhatsApp</button>
-      <div class="filters">
-        <button type="button" class="active" onclick="filtra('Tutti', this)">Tutti</button>
-        <button type="button" onclick="filtra('Frigo', this)">❄️ Frigo</button>
-        <button type="button" onclick="filtra('Dispensa', this)">🗄️ Dispensa</button>
-        <button type="button" onclick="filtra('Freezer', this)">🧊 Freezer</button>
-        <button type="button" onclick="filtra('Lavoro', this)">💼 Lavoro</button>
-        <button type="button" onclick="filtra('Consumati', this)">🗑️ Consumati</button>
-      </div>
-      <div id="lista">Caricamento inventario...</div>
     </div>
   </div>
+
+  <!-- ========================================== -->
+  <!-- TAB 2: LISTA DELLA SPESA                   -->
+  <!-- ========================================== -->
+  <div id="tab-spesa" class="tab-view">
+    <div class="container">
+      <div class="card">
+        <div class="section-title">Aggiungi alla Lista della Spesa</div>
+        <div style="display:flex; gap:8px; margin-bottom:8px;">
+          <input type="text" id="shop-input" placeholder="Es. Latte, Uova, Carta casa..." style="margin:0;">
+          <select id="shop-pos" style="width:auto; margin:0; font-size:14px;">
+            <option value="Dispensa">🗄️ Dispensa</option>
+            <option value="Frigo">❄️ Frigo</option>
+            <option value="Freezer">🧊 Freezer</option>
+            <option value="Lavoro">💼 Lavoro</option>
+          </select>
+        </div>
+        <div class="action-row">
+          <button type="button" onclick="aggiungiSpesaManuale()">➕ Aggiungi</button>
+          <button type="button" id="btn-shop-scan" class="outline" onclick="toggleScanner('spesa')">📷 Scansiona al Supermercato</button>
+        </div>
+        <div id="shop-stato" class="stato-bar"></div>
+        <div id="shop-reader"></div>
+      </div>
+
+      <!-- Prodotti da comprare -->
+      <div class="card">
+        <div class="section-title">📝 Da Comprare (<span id="count-da-comprare">0</span>)</div>
+        <div class="hint">Tocca un prodotto quando lo metti nel carrello, oppure scansionalo col barcode</div>
+        <div id="lista-da-comprare">Nessun prodotto in lista.</div>
+      </div>
+
+      <!-- Prodotti già acquistati / nel carrello pronti per entrare in dispensa -->
+      <div class="card" id="card-carrello" style="display:none; border-color:#93c5fd;">
+        <div class="section-title" style="color:#1e40af;">🛍️ Acquistati — Inserisci Scadenza e Sposta in Dispensa</div>
+        <div id="lista-nel-carrello"></div>
+        <button type="button" onclick="confermaSpesaInDispensa()">📥 Sposta tutti in Dispensa</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- TAB 3: RICETTE AI ANTI-SPRECO              -->
+  <!-- ========================================== -->
+  <div id="tab-ricette" class="tab-view">
+    <div class="container">
+      <div class="card">
+        <div class="section-title">👨‍🍳 Chef AI — Ricette con quello che hai</div>
+        <div class="hint" style="margin-bottom:10px;">
+          L'AI incrocia i prodotti del tuo inventario (dando priorità a quelli in scadenza) con gli ingredienti base sempre presenti in casa.
+        </div>
+
+        <label>Ingredienti base sempre presenti in casa (modificabili)</label>
+        <textarea id="base-ingredients" rows="3" onchange="salvaIngredientiBase()">Farina, pasta, riso, olio EVO, sale, pepe, aglio, cipolla, uova, passata di pomodoro, frutta e verdura fresca di stagione</textarea>
+
+        <button type="button" class="ai-btn" onclick="generaRicette()">✨ Suggerisci 3 Ricette Anti-Spreco</button>
+        <div id="ricette-stato" class="stato-bar"></div>
+        <div id="ricette-output" class="ricette-output"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barra di navigazione inferiore -->
+  <nav class="bottom-nav">
+    <button type="button" class="nav-btn active" onclick="cambiaTab('dispensa', this)">
+      <span class="nav-icon">📦</span>
+      <span>Dispensa</span>
+    </button>
+    <button type="button" class="nav-btn" onclick="cambiaTab('spesa', this)">
+      <span class="nav-icon">🛒</span>
+      <span>Spesa (<span id="badge-spesa">0</span>)</span>
+    </button>
+    <button type="button" class="nav-btn" onclick="cambiaTab('ricette', this)">
+      <span class="nav-icon">👨‍🍳</span>
+      <span>Ricette AI</span>
+    </button>
+  </nav>
 
   <script>
     // INCOLLA QUI IL TUO URL /exec DI GOOGLE APPS SCRIPT
     const API_URL = "https://script.google.com/macros/s/AKfycbxPhkVJTDD0XesxmfxWrwEjLf5wE2zwA1OMdWbyDxQ4JnUu3QuX8QTTgHhT_SzglyS6/exec";
 
     let html5QrCode = null;
-    let scannerAttivo = false;
+    let scannerMode = null; // 'dispensa' | 'spesa' | null
     let torciaAccesa = false;
     let prodottiAttivi = [];
     let prodottiConsumati = [];
+    let listaSpesa = [];
     let filtroCorrente = 'Tutti';
     let giorniSuggeritiCorrente = null;
 
@@ -316,6 +335,12 @@
         document.getElementById('utente').value = 'Alessandro';
         localStorage.setItem('utenteDispensa', 'Alessandro');
       }
+
+      const baseSaved = localStorage.getItem('ingredientiBaseCasa');
+      if (baseSaved) {
+        document.getElementById('base-ingredients').value = baseSaved;
+      }
+
       document.getElementById('scadenza').value = "";
       caricaLista();
     };
@@ -324,8 +349,21 @@
       localStorage.setItem('utenteDispensa', document.getElementById('utente').value);
     }
 
-    function setStato(msg) {
-      document.getElementById('stato').innerText = msg;
+    function salvaIngredientiBase() {
+      localStorage.setItem('ingredientiBaseCasa', document.getElementById('base-ingredients').value);
+    }
+
+    function cambiaTab(nomeTab, btn) {
+      chiudiScannerUI();
+      document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + nomeTab).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function setStato(msg, targetId = 'stato') {
+      const el = document.getElementById(targetId);
+      if (el) el.innerText = msg;
     }
 
     function selezionaPosizione(pos) {
@@ -348,109 +386,112 @@
       document.getElementById('scadenza').value = d.toISOString().split('T')[0];
     }
 
-    function toggleScanner() {
-      const readerDiv = document.getElementById('reader');
-      const btn = document.getElementById('btn-scan');
-      const btnTorch = document.getElementById('btn-torch');
+    // ==========================================
+    // SCANNER FOTOCAMERA (DISPENSA & SPESA)
+    // ==========================================
+    function toggleScanner(mode) {
+      if (scannerMode) {
+        chiudiScannerUI();
+        return;
+      }
 
-      if (!scannerAttivo) {
-        if (typeof Html5Qrcode === 'undefined' || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          setStato("Fotocamera non disponibile in questo browser. Inserisci il codice EAN.");
-          return;
+      const readerId = mode === 'spesa' ? 'shop-reader' : 'reader';
+      const statoId = mode === 'spesa' ? 'shop-stato' : 'stato';
+      const readerDiv = document.getElementById(readerId);
+
+      if (typeof Html5Qrcode === 'undefined' || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        setStato("Fotocamera non disponibile in questo browser.", statoId);
+        return;
+      }
+
+      scannerMode = mode;
+      setStato("Avvio fotocamera...", statoId);
+      readerDiv.style.display = 'block';
+
+      if (mode === 'dispensa') {
+        document.getElementById('btn-scan').innerText = '✖ Chiudi';
+        document.getElementById('btn-scan').style.background = '#64748b';
+        document.getElementById('btn-torch').style.display = 'block';
+      } else {
+        document.getElementById('btn-shop-scan').innerText = '✖ Chiudi';
+      }
+
+      const formats = [
+        Html5QrcodeSupportedFormats.EAN_13,
+        Html5QrcodeSupportedFormats.EAN_8,
+        Html5QrcodeSupportedFormats.UPC_A,
+        Html5QrcodeSupportedFormats.UPC_E
+      ];
+      html5QrCode = new Html5Qrcode(readerId, { formatsToSupport: formats, verbose: false });
+
+      const config = {
+        fps: 15,
+        qrbox: { width: 280, height: 120 },
+        aspectRatio: 1.5,
+        videoConstraints: {
+          facingMode: "environment",
+          width: { ideal: 1280 },
+          height: { ideal: 720 },
+          advanced: [{ focusMode: "continuous" }]
         }
-        setStato("Avvio fotocamera...");
-        readerDiv.style.display = 'block';
-        btn.innerText = '✖ Chiudi';
-        btn.style.background = '#64748b';
-        btnTorch.style.display = 'block';
-        torciaAccesa = false;
+      };
 
-        const formats = [
-          Html5QrcodeSupportedFormats.EAN_13,
-          Html5QrcodeSupportedFormats.EAN_8,
-          Html5QrcodeSupportedFormats.UPC_A,
-          Html5QrcodeSupportedFormats.UPC_E
-        ];
-        html5QrCode = new Html5Qrcode("reader", { formatsToSupport: formats, verbose: false });
-
-        const config = {
-          fps: 15,
-          qrbox: { width: 280, height: 120 },
-          aspectRatio: 1.5,
-          videoConstraints: {
-            facingMode: "environment",
-            width: { ideal: 1280 },
-            height: { ideal: 720 },
-            advanced: [{ focusMode: "continuous" }]
-          }
-        };
-
-        const onScanSuccess = (decodedText) => {
+      const onScanSuccess = (decodedText) => {
+        const currentMode = scannerMode;
+        chiudiScannerUI();
+        if (currentMode === 'dispensa') {
           document.getElementById('ean').value = decodedText;
-          chiudiScannerUI();
-          setStato("Codice rilevato: " + decodedText + " — ricerca...");
+          setStato("Codice rilevato: " + decodedText + " — ricerca...", 'stato');
           cercaEAN();
-        };
+        } else {
+          gestisciScanSupermercato(decodedText);
+        }
+      };
 
-        html5QrCode.start(
-          { facingMode: "environment" },
-          config,
-          onScanSuccess,
-          () => {}
-        ).then(() => {
-          scannerAttivo = true;
-          setStato("Inquadra il codice a barre a 15-20 cm.");
-        }).catch(() => {
+      html5QrCode.start({ facingMode: "environment" }, config, onScanSuccess, () => {})
+        .then(() => setStato("Inquadra il codice a barre a 15-20 cm.", statoId))
+        .catch(() => {
           Html5Qrcode.getCameras().then(cameras => {
             if (cameras && cameras.length > 0) {
-              const camId = cameras[cameras.length - 1].id;
-              return html5QrCode.start(camId, { fps: 15, qrbox: { width: 280, height: 120 } }, onScanSuccess, () => {}).then(() => {
-                scannerAttivo = true;
-                setStato("Fotocamera attiva.");
-              });
+              return html5QrCode.start(cameras[cameras.length - 1].id, { fps: 15, qrbox: { width: 280, height: 120 } }, onScanSuccess, () => {});
             }
             throw new Error("Nessuna fotocamera trovata.");
           }).catch(err => {
             chiudiScannerUI();
-            setStato("Errore fotocamera: " + (err.message || err));
+            setStato("Errore fotocamera: " + (err.message || err), statoId);
           });
         });
-      } else {
-        chiudiScannerUI();
-        setStato("Fotocamera chiusa.");
-      }
     }
 
     function toggleTorcia() {
-      if (!html5QrCode || !scannerAttivo) return;
+      if (!html5QrCode || !scannerMode) return;
       torciaAccesa = !torciaAccesa;
-      html5QrCode.applyVideoConstraints({
-        advanced: [{ torch: torciaAccesa }]
-      }).then(() => {
-        document.getElementById('btn-torch').innerText = torciaAccesa ? '🔦 Off' : '🔦';
-      }).catch(() => {
-        setStato("Torcia non disponibile su questo browser.");
-      });
+      html5QrCode.applyVideoConstraints({ advanced: [{ torch: torciaAccesa }] })
+        .then(() => { document.getElementById('btn-torch').innerText = torciaAccesa ? '🔦 Off' : '🔦'; })
+        .catch(() => setStato("Torcia non disponibile su questo browser."));
     }
 
     function chiudiScannerUI() {
-      const readerDiv = document.getElementById('reader');
-      const btn = document.getElementById('btn-scan');
-      const btnTorch = document.getElementById('btn-torch');
-      scannerAttivo = false;
+      scannerMode = null;
       torciaAccesa = false;
-      btn.innerText = '📷 Scansiona Codice';
-      btn.style.background = 'var(--primary)';
-      btnTorch.style.display = 'none';
-      btnTorch.innerText = '🔦';
-      readerDiv.style.display = 'none';
+      document.getElementById('btn-scan').innerText = '📷 Scansiona Codice';
+      document.getElementById('btn-scan').style.background = 'var(--primary)';
+      document.getElementById('btn-torch').style.display = 'none';
+      document.getElementById('btn-torch').innerText = '🔦';
+      document.getElementById('btn-shop-scan').innerText = '📷 Scansiona al Supermercato';
+      document.getElementById('reader').style.display = 'none';
+      document.getElementById('shop-reader').style.display = 'none';
       if (html5QrCode) {
         html5QrCode.stop().catch(() => {}).finally(() => {
           html5QrCode.clear().catch(() => {});
+          html5QrCode = null;
         });
       }
     }
 
+    // ==========================================
+    // LOGICA DISPENSA
+    // ==========================================
     async function cercaEAN() {
       const ean = document.getElementById('ean').value.trim();
       if (!ean) return;
@@ -478,7 +519,6 @@
             suggEl.innerText = `💡 Durata media (${res.stima.categoria}): ~${res.stima.giorni} gg — tocca per applicare`;
             suggEl.style.display = 'block';
           }
-
           setStato("Conferma il luogo e inserisci la data di scadenza.");
           document.getElementById('scadenza').focus();
         } else {
@@ -529,10 +569,7 @@
           document.getElementById('campi-dettaglio').style.display = 'block';
           giorniSuggeritiCorrente = null;
           setStato("Prodotto salvato in dispensa.");
-          aggiornaUI(res.data);
-        } else {
-          setStato("Errore salvataggio: " + (res.error || 'sconosciuto'));
-          caricaLista();
+          aggiornaUI(res.data, res.spesa);
         }
       } catch (err) {
         setStato("Errore di rete: " + err.message);
@@ -540,11 +577,8 @@
       }
     }
 
-    // --- GESTIONE IMPORTAZIONE SCONTRINO ---
-    function apriSelettoreScontrino() {
-      document.getElementById('file-scontrino').click();
-    }
-
+    // --- IMPORTAZIONE SCONTRINO ---
+    function apriSelettoreScontrino() { document.getElementById('file-scontrino').click(); }
     function chiudiOcrBox() {
       document.getElementById('ocr-box').style.display = 'none';
       document.getElementById('ocr-lista').innerHTML = '';
@@ -560,10 +594,8 @@
             const canvas = document.createElement('canvas');
             canvas.width = Math.round(img.width * scale);
             canvas.height = Math.round(img.height * scale);
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            const dataUrl = canvas.toDataURL('image/jpeg', quality);
-            resolve(dataUrl.split(',')[1]);
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality).split(',')[1]);
           };
           img.onerror = reject;
           img.src = e.target.result;
@@ -576,18 +608,14 @@
     async function elaboraScontrino(input) {
       if (!input.files || !input.files[0]) return;
       const file = input.files[0];
-      setStato("Lettura scontrino in corso (può richiedere qualche secondo)...");
+      setStato("Lettura scontrino in corso...");
 
       try {
         const base64 = await comprimiImmagine(file, 1400, 0.8);
         const resp = await fetch(API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'ocrReceipt',
-            imageBase64: base64,
-            mimeType: 'image/jpeg'
-          })
+          body: JSON.stringify({ action: 'ocrReceipt', imageBase64: base64, mimeType: 'image/jpeg' })
         });
         const res = await resp.json();
         input.value = "";
@@ -598,13 +626,12 @@
         }
 
         setStato(`Trovati ${res.articoli.length} articoli: controlla e conferma l'importazione.`);
-        const listaEl = document.getElementById('ocr-lista');
-        listaEl.innerHTML = res.articoli.map((art, idx) => {
+        document.getElementById('ocr-lista').innerHTML = res.articoli.map(art => {
           const d = new Date();
           d.setDate(d.getDate() + (art.giorniStimati || 30));
           const scadDefault = d.toISOString().split('T')[0];
           return `
-            <div class="ocr-row" data-idx="${idx}">
+            <div class="ocr-row">
               <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
                 <input type="checkbox" class="ocr-check" checked style="width:18px; height:18px; margin:0;">
                 <input type="text" class="ocr-nome" value="${art.nome.replace(/"/g, '&quot;')}" style="margin:0; padding:6px 8px; font-size:14px;">
@@ -634,25 +661,15 @@
       const utente = document.getElementById('utente').value;
 
       righe.forEach(r => {
-        const checked = r.querySelector('.ocr-check').checked;
-        const nome = r.querySelector('.ocr-nome').value.trim();
-        const pos = r.querySelector('.ocr-pos').value;
-        const scad = r.querySelector('.ocr-scad').value;
-        if (checked && nome && scad) {
-          items.push({
-            ean: '',
-            prodotto: nome,
-            posizione: pos,
-            scadenza: scad,
-            utente: utente
-          });
+        if (r.querySelector('.ocr-check').checked) {
+          const nome = r.querySelector('.ocr-nome').value.trim();
+          const pos = r.querySelector('.ocr-pos').value;
+          const scad = r.querySelector('.ocr-scad').value;
+          if (nome && scad) items.push({ ean: '', prodotto: nome, posizione: pos, scadenza: scad, utente: utente });
         }
       });
 
-      if (items.length === 0) {
-        alert("Seleziona almeno un prodotto con data valida.");
-        return;
-      }
+      if (items.length === 0) return alert("Seleziona almeno un prodotto con data valida.");
 
       setStato(`Salvataggio di ${items.length} prodotti...`);
       try {
@@ -665,23 +682,19 @@
         if (res.ok) {
           chiudiOcrBox();
           setStato(`Importati ${items.length} prodotti dallo scontrino!`);
-          aggiornaUI(res.data);
+          aggiornaUI(res.data, res.spesa);
         }
       } catch (err) {
         setStato("Errore salvataggio scontrino: " + err.message);
       }
     }
 
-    // --- LISTA, FILTRI E SPOSTAMENTO RAPIDO ---
+    // --- CARICAMENTO E RENDER DISPENSA ---
     async function caricaLista() {
       try {
         const resp = await fetch(`${API_URL}?action=list`);
         const res = await resp.json();
-        if (res.ok) {
-          aggiornaUI(res.data);
-        } else {
-          document.getElementById('lista').innerHTML = "Errore caricamento elenco.";
-        }
+        if (res.ok) aggiornaUI(res.data, res.spesa);
       } catch (err) {
         document.getElementById('lista').innerHTML = "Impossibile collegarsi al foglio Google.";
       }
@@ -694,10 +707,16 @@
       renderLista();
     }
 
-    function aggiornaUI(data) {
-      prodottiAttivi = (data && data.attivi) ? data.attivi : [];
-      prodottiConsumati = (data && data.consumati) ? data.consumati : [];
+    function aggiornaUI(data, spesa) {
+      if (data) {
+        prodottiAttivi = data.attivi || [];
+        prodottiConsumati = data.consumati || [];
+      }
+      if (spesa) {
+        listaSpesa = spesa;
+      }
       renderLista();
+      renderSpesa();
     }
 
     function calcolaDiffGiorni(scadenzaIso) {
@@ -710,30 +729,22 @@
     }
 
     function condividiWhatsApp() {
-      if (!prodottiAttivi || prodottiAttivi.length === 0) {
-        alert("Non ci sono prodotti attivi in dispensa.");
-        return;
-      }
-
+      if (!prodottiAttivi || prodottiAttivi.length === 0) return alert("Non ci sono prodotti attivi in dispensa.");
       let selezionati = prodottiAttivi.filter(p => calcolaDiffGiorni(p.scadenza) <= 2);
-      let intestazione = "⚠️ *Dispensa Casa — In scadenza (oggi/domani/dopodomani):*\n";
-
+      let intestazione = "⚠️ *Dispensa Casa — Da consumare:*\n";
       if (selezionati.length === 0) {
         selezionati = prodottiAttivi.slice(0, 5);
         intestazione = "🛒 *Dispensa Casa — Prossime scadenze:*\n";
       }
-
       const righe = selezionati.map(p => {
         const diff = calcolaDiffGiorni(p.scadenza);
         const dataIt = p.scadenza.split('-').reverse().join('/');
-        if (diff < 0) return `• *${p.prodotto}* (${p.posizione}) — SCADUTO (${dataIt})`;
-        if (diff === 0) return `• *${p.prodotto}* (${p.posizione}) — SCADE OGGI`;
-        if (diff === 1) return `• *${p.prodotto}* (${p.posizione}) — SCADE DOMANI`;
-        return `• *${p.prodotto}* (${p.posizione}) — dopodomani (${dataIt})`;
+        if (diff < 0) return `🚨 *${p.prodotto}* (${p.posizione}) — SCADUTO (${dataIt})`;
+        if (diff === 0) return `🔴 *${p.prodotto}* (${p.posizione}) — SCADE OGGI`;
+        if (diff === 1) return `🟠 *${p.prodotto}* (${p.posizione}) — SCADE DOMANI`;
+        return `⏳ *${p.prodotto}* (${p.posizione}) — dopodomani (${dataIt})`;
       });
-
-      const testo = encodeURIComponent(intestazione + "\n" + righe.join("\n"));
-      window.open(`https://wa.me/?text=${testo}`, "_blank");
+      window.open(`https://wa.me/?text=${encodeURIComponent(intestazione + "\n" + righe.join("\n"))}`, "_blank");
     }
 
     async function sposta(row, nuovaPos) {
@@ -747,11 +758,9 @@
         const res = await resp.json();
         if (res.ok) {
           setStato("Spostato in " + nuovaPos + ".");
-          aggiornaUI(res.data);
+          aggiornaUI(res.data, res.spesa);
         }
-      } catch (err) {
-        caricaLista();
-      }
+      } catch (err) { caricaLista(); }
     }
 
     function renderLista() {
@@ -764,12 +773,14 @@
         }
         container.innerHTML = prodottiConsumati.map(p => `
           <div class="item">
-            <div>
+            <div style="flex:1; min-width:0;">
               <strong>${p.prodotto}</strong>
               <div class="meta">${p.posizione} • Finito il ${p.dataConsumo || 'di recente'}</div>
-              <div style="margin-top:4px;"><span class="badge consumato-badge">Scadenza: ${p.scadenza.split('-').reverse().join('/')}</span></div>
             </div>
-            <button type="button" class="secondary small" onclick="cambiaStato(${p.row}, 'restore')">↩ Ripristina</button>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="outline small" onclick="aggiungiDaConsumato('${p.prodotto.replace(/'/g, "\\'")}', '${p.ean || ''}', '${p.posizione}')">🛒 Lista</button>
+              <button type="button" class="secondary small" onclick="cambiaStato(${p.row}, 'restore')">↩</button>
+            </div>
           </div>
         `).join('');
         return;
@@ -789,23 +800,16 @@
         let classe = 'ok';
         let testoScad = `Scade tra ${diffGg} gg (${p.scadenza.split('-').reverse().join('/')})`;
 
-        if (diffGg < 0) {
-          classe = 'scaduto';
-          testoScad = `SCADUTO da ${Math.abs(diffGg)} gg!`;
-        } else if (diffGg === 0) {
-          classe = 'scaduto';
-          testoScad = `SCADE OGGI!`;
-        } else if (diffGg <= 2) {
-          classe = 'in-scadenza';
-          testoScad = diffGg === 1 ? `SCADE DOMANI!` : `Scade dopodomani!`;
-        }
+        if (diffGg < 0) { classe = 'scaduto'; testoScad = `SCADUTO da ${Math.abs(diffGg)} gg!`; }
+        else if (diffGg === 0) { classe = 'scaduto'; testoScad = `SCADE OGGI!`; }
+        else if (diffGg <= 2) { classe = 'in-scadenza'; testoScad = diffGg === 1 ? `SCADE DOMANI!` : `Scade dopodomani!`; }
 
         return `
           <div class="item">
             <div style="flex:1; min-width:0;">
               <strong>${p.prodotto}</strong>
               <div class="meta">
-                <select class="move-select" onchange="sposta(${p.row}, this.value)" title="Sposta posizione">
+                <select class="move-select" onchange="sposta(${p.row}, this.value)">
                   <option value="Frigo" ${p.posizione === 'Frigo' ? 'selected' : ''}>❄️ Frigo</option>
                   <option value="Dispensa" ${p.posizione === 'Dispensa' ? 'selected' : ''}>🗄️ Dispensa</option>
                   <option value="Freezer" ${p.posizione === 'Freezer' ? 'selected' : ''}>🧊 Freezer</option>
@@ -830,9 +834,265 @@
           body: JSON.stringify({ action: action, row: row })
         });
         const res = await resp.json();
-        if (res.ok) aggiornaUI(res.data);
+        if (res.ok) aggiornaUI(res.data, res.spesa);
+      } catch (err) { caricaLista(); }
+    }
+
+    // ==========================================
+    // LOGICA LISTA DELLA SPESA
+    // ==========================================
+    async function aggiungiSpesaManuale() {
+      const inp = document.getElementById('shop-input');
+      const nome = inp.value.trim();
+      if (!nome) return;
+      const pos = document.getElementById('shop-pos').value;
+      inp.value = "";
+      setStato("Aggiunta in lista spesa...", 'shop-stato');
+
+      try {
+        const resp = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'shopAdd',
+            dati: { prodotto: nome, posizione: pos, stato: 'DaComprare', utente: document.getElementById('utente').value }
+          })
+        });
+        const res = await resp.json();
+        if (res.ok) {
+          setStato("Aggiunto alla lista della spesa.", 'shop-stato');
+          aggiornaUI(null, res.spesa);
+        }
+      } catch (err) { setStato("Errore: " + err.message, 'shop-stato'); }
+    }
+
+    async function aggiungiDaConsumato(prodotto, ean, posizione) {
+      setStato("Aggiunto '" + prodotto + "' alla lista della spesa.");
+      try {
+        const resp = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'shopAdd',
+            dati: { prodotto: prodotto, ean: ean, posizione: posizione, stato: 'DaComprare', utente: document.getElementById('utente').value }
+          })
+        });
+        const res = await resp.json();
+        if (res.ok) aggiornaUI(null, res.spesa);
+      } catch (err) {}
+    }
+
+    async function gestisciScanSupermercato(ean) {
+      setStato("Ricerca codice " + ean + " al supermercato...", 'shop-stato');
+      try {
+        const respLookup = await fetch(`${API_URL}?action=lookup&ean=${encodeURIComponent(ean)}`);
+        const dataLookup = await respLookup.json();
+        const res = dataLookup.risultato || {};
+
+        let nomeTrovato = res.trovato && res.nome ? res.nome : '';
+        let posTrovata = res.posizione || 'Dispensa';
+
+        if (!nomeTrovato) {
+          nomeTrovato = prompt("Codice nuovo (" + ean + "). Scrivi il nome del prodotto acquistato:");
+          if (!nomeTrovato) return;
+        }
+
+        // Controlla se c'è già una voce simile "DaComprare" in lista per trasformarla in "NelCarrello" con EAN
+        const match = listaSpesa.find(v =>
+          v.stato === 'DaComprare' &&
+          (v.ean === ean || nomeTrovato.toLowerCase().includes(v.prodotto.toLowerCase()) || v.prodotto.toLowerCase().includes(nomeTrovato.toLowerCase()))
+        );
+
+        let bodyReq;
+        if (match) {
+          bodyReq = {
+            action: 'shopToggle',
+            row: match.row,
+            stato: 'NelCarrello',
+            ean: ean,
+            prodotto: nomeTrovato,
+            posizione: posTrovata
+          };
+        } else {
+          bodyReq = {
+            action: 'shopAdd',
+            dati: {
+              ean: ean,
+              prodotto: nomeTrovato,
+              posizione: posTrovata,
+              stato: 'NelCarrello',
+              utente: document.getElementById('utente').value
+            }
+          };
+        }
+
+        const resp = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(bodyReq)
+        });
+        const resPost = await resp.json();
+        if (resPost.ok) {
+          setStato("✅ Nel carrello: " + nomeTrovato, 'shop-stato');
+          aggiornaUI(null, resPost.spesa);
+        }
       } catch (err) {
-        caricaLista();
+        setStato("Errore scansione supermercato: " + err.message, 'shop-stato');
+      }
+    }
+
+    async function cambiaStatoSpesa(row, nuovoStato) {
+      setStato("Aggiornamento lista...", 'shop-stato');
+      try {
+        const resp = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'shopToggle', row: row, stato: nuovoStato })
+        });
+        const res = await resp.json();
+        if (res.ok) {
+          setStato("", 'shop-stato');
+          aggiornaUI(null, res.spesa);
+        }
+      } catch (err) {}
+    }
+
+    async function eliminaSpesa(row) {
+      try {
+        const resp = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'shopDelete', row: row })
+        });
+        const res = await resp.json();
+        if (res.ok) aggiornaUI(null, res.spesa);
+      } catch (err) {}
+    }
+
+    function renderSpesa() {
+      const daComprare = listaSpesa.filter(v => v.stato !== 'NelCarrello');
+      const nelCarrello = listaSpesa.filter(v => v.stato === 'NelCarrello');
+
+      document.getElementById('badge-spesa').innerText = daComprare.length;
+      document.getElementById('count-da-comprare').innerText = daComprare.length;
+
+      const boxDaComprare = document.getElementById('lista-da-comprare');
+      if (daComprare.length === 0) {
+        boxDaComprare.innerHTML = "<p style='color:#64748b; text-align:center;'>Nessun prodotto da comprare.</p>";
+      } else {
+        boxDaComprare.innerHTML = daComprare.map(v => `
+          <div class="item">
+            <div style="flex:1; min-width:0; cursor:pointer;" onclick="cambiaStatoSpesa(${v.row}, 'NelCarrello')">
+              <strong>⬜ ${v.prodotto}</strong>
+              <div class="meta">${v.posizione} • aggiunto da ${v.aggiuntoDa}</div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="small" onclick="cambiaStatoSpesa(${v.row}, 'NelCarrello')">🛍️ Preso</button>
+              <button type="button" class="small secondary" onclick="eliminaSpesa(${v.row})">✖</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const cardCarrello = document.getElementById('card-carrello');
+      const boxCarrello = document.getElementById('lista-nel-carrello');
+      if (nelCarrello.length === 0) {
+        cardCarrello.style.display = 'none';
+      } else {
+        cardCarrello.style.display = 'block';
+        boxCarrello.innerHTML = nelCarrello.map(v => `
+          <div class="cart-item" data-row="${v.row}" data-ean="${v.ean || ''}">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <input type="text" class="cart-nome" value="${v.prodotto.replace(/"/g, '&quot;')}" style="margin:0; padding:6px 8px; font-size:14px; font-weight:600;">
+              <button type="button" class="small secondary" style="margin-left:6px;" onclick="cambiaStatoSpesa(${v.row}, 'DaComprare')">↩</button>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <select class="cart-pos" style="margin:0; padding:6px; font-size:13px;">
+                <option value="Frigo" ${v.posizione === 'Frigo' ? 'selected' : ''}>❄️ Frigo</option>
+                <option value="Dispensa" ${v.posizione === 'Dispensa' ? 'selected' : ''}>🗄️ Dispensa</option>
+                <option value="Freezer" ${v.posizione === 'Freezer' ? 'selected' : ''}>🧊 Freezer</option>
+                <option value="Lavoro" ${v.posizione === 'Lavoro' ? 'selected' : ''}>💼 Lavoro</option>
+              </select>
+              <input type="date" class="cart-scad" style="margin:0; padding:6px; font-size:13px;">
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    async function confermaSpesaInDispensa() {
+      const righe = document.querySelectorAll('#lista-nel-carrello .cart-item');
+      const items = [];
+      let mancanti = 0;
+
+      righe.forEach(r => {
+        const scad = r.querySelector('.cart-scad').value;
+        const nome = r.querySelector('.cart-nome').value.trim();
+        const pos = r.querySelector('.cart-pos').value;
+        if (!scad) {
+          mancanti++;
+        } else if (nome) {
+          items.push({
+            row: Number(r.dataset.row),
+            ean: r.dataset.ean || '',
+            prodotto: nome,
+            posizione: pos,
+            scadenza: scad
+          });
+        }
+      });
+
+      if (mancanti > 0) {
+        alert("Inserisci la data di scadenza per tutti i prodotti acquistati prima di spostarli in dispensa.");
+        return;
+      }
+
+      setStato("Spostamento in dispensa...", 'shop-stato');
+      try {
+        const resp = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'shopMoveToPantry',
+            items: items,
+            utente: document.getElementById('utente').value
+          })
+        });
+        const res = await resp.json();
+        if (res.ok) {
+          setStato(`✅ ${items.length} prodotti spostati in dispensa!`, 'shop-stato');
+          aggiornaUI(res.data, res.spesa);
+        }
+      } catch (err) {
+        setStato("Errore: " + err.message, 'shop-stato');
+      }
+    }
+
+    // ==========================================
+    // LOGICA RICETTE AI
+    // ==========================================
+    async function generaRicette() {
+      const baseIngredients = document.getElementById('base-ingredients').value.trim();
+      const outEl = document.getElementById('ricette-output');
+      setStato("Lo Chef AI sta analizzando la dispensa e le scadenze...", 'ricette-stato');
+      outEl.style.display = 'none';
+
+      try {
+        const resp = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'recipes', baseIngredients: baseIngredients })
+        });
+        const res = await resp.json();
+        if (res.ok) {
+          setStato("Ecco 3 idee pronte per te:", 'ricette-stato');
+          outEl.innerText = res.ricette;
+          outEl.style.display = 'block';
+        } else {
+          setStato("Errore AI: " + (res.error || 'sconosciuto'), 'ricette-stato');
+        }
+      } catch (err) {
+        setStato("Errore di rete: " + err.message, 'ricette-stato');
       }
     }
   </script>
