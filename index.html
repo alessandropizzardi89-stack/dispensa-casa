@@ -342,7 +342,7 @@
 
       <div class="card">
         <div class="section-title">📝 Da Comprare (<span id="count-da-comprare">0</span>)</div>
-        <div class="hint">Premi "🛍️ Preso" quando metti il prodotto nel carrello</div>
+        <div class="hint">Premi "🛒 Preso" quando metti il prodotto nel carrello</div>
         <div id="lista-da-comprare">Nessun prodotto in lista.</div>
       </div>
 
@@ -431,33 +431,50 @@
 
     function getEmojiProdotto(nome) {
       const t = String(nome || '').toLowerCase();
-      if (/coca|fanta|sprite|cola|bibita|succo|tè freddo|chinotto/.test(t)) return '🥤';
+      if (/coca|fanta|sprite|cola|bibita|tè freddo|chinotto/.test(t)) return '🥤';
       if (/acqua/.test(t)) return '💧';
       if (/birra/.test(t)) return '🍺';
       if (/vino/.test(t)) return '🍷';
       if (/prosecco|spumante/.test(t)) return '🍾';
-      if (/latte|milk/.test(t)) return '🥛';
+      if (/patat/.test(t)) return '🥔';
       if (/caffè|cialde|capsule|espresso/.test(t)) return '☕';
-      if (/yogurt|kefir|ricotta|mozzarella|stracchino|fresco/.test(t)) return '🥣';
+      if (/yogurt|kefir|ricotta|stracchino|fresco|philadelphia/.test(t)) return '🥣';
+      if (/latte|milk/.test(t)) return '🥛';
       if (/budino|dessert/.test(t)) return '🍮';
-      if (/formaggio|parmigiano|grana|pecorino|cheddar|emmental/.test(t)) return '🧀';
+      if (/formaggio|parmigiano|grana|pecorino|cheddar|emmental|biraghi|grana/.test(t)) return '🧀';
       if (/uova|uovo/.test(t)) return '🥚';
       if (/carne|pollo|manzo|suino|hamburger|macinato|bistecca/.test(t)) return '🥩';
       if (/prosciutto|salame|bresaola|mortadella|affettat|salumi/.test(t)) return '🥓';
-      if (/pesce|salmone|tonno|merluzzo|gamber/.test(t)) return '🐟';
-      if (/pasta|spaghetti|penne|fusilli|rigatoni/.test(t)) return '🍝';
+      if (/pesce|salmone|tonno|merluzzo/.test(t)) return '🐟';
+      if (/granchi|aragost|crostace/.test(t)) return '🦞';
+      if (/pasta|spaghetti|penne|fusilli|rigatoni!raviol|gnocc|fettuccin|tagliatel/.test(t)) return '🍝';
       if (/riso/.test(t)) return '🍚';
-      if (/pane|focaccia|piadina|pancarr|grissini|cracker/.test(t)) return '🥖';
-      if (/biscott|merendin|cereali|fette biscottate|cioccolat|nutella/.test(t)) return '🍪';
-      if (/pomodor|passata|pelati/.test(t)) return '🥫';
+      if (/pane|grissini|cracker/.test(t)) return '🥖';
+      if (/pancarr/.test(t)) return '🍞';
+      if (/biscott|merendin|cereali|fette biscottate|gocciol/.test(t)) return '🍪';
+      if (/cioccolat|nutella|kinder|ferrero/.test(t)) return '🍫';
+      if (/pomodor/.test(t)) return '🍅';
+      if (/sushi|sashimi/.test(t)) return '🍣';
+      if (/scatolett|passata|pelati/.test(t)) return '🥫';
       if (/insalata|verdura|zucchin|carot|spinaci|patat/.test(t)) return '🥬';
       if (/mela|mele|banan|aranc|frutta|fragol/.test(t)) return '🍎';
+      if (/anguri/.test(t)) return '🍉';
+      if (/gamber/.test(t)) return '🦐';
+      if (/olio/.test(t)) return '🏺';
       if (/oliv/.test(t)) return '🫒';
       if (/surgelat|gelat/.test(t)) return '🧊';
-      if (/salviette|carta|fazzolett|detersiv|sapone|shampoo/.test(t)) return '🧻';
-      if (/olio/.test(t)) return '🏺';
+      if (/salviette/.test(t)) return '🧻';
+      if (/arachidi|nocciolin|noc|anacard/.test(t)) return '🏺';
       if (/castagn/.test(t)) return '🌰';
       if (/pizza/.test(t)) return '🍕';
+      if (/fung/.test(t)) return '🍄‍🟫';
+      if (/babà/.test(t)) return '🥧';
+      if (/miele/.test(t)) return '🍯';
+      if (/succ/.test(t)) return '🧃';
+      if (/crostat|tort|cake/.test(t)) return '🍰';
+      if (/focac|piadin/.test(t)) return '🫓';
+      if (/pannocchi/.test(t)) return '🌽';
+      if (/cornett|croissant/.test(t)) return '🥐';
       return '📦';
     }
 
