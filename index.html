@@ -147,12 +147,15 @@
 </head>
 <body>
 
-  <div class="topbar">
+<div class="topbar">
     <div class="topbar-title">🛒 Dispensa Casa</div>
-    <select id="utente" onchange="salvaUtente()">
-      <option value="Alessandro">👤 Alessandro</option>
-      <option value="Giulia">👩 Giulia</option>
-    </select>
+    <div style="display:flex; align-items:center; gap:8px;">
+      <button type="button" id="btn-notif" onclick="attivaNotificheBrowser()" title="Attiva notifiche scadenze" style="width:auto; padding:6px 10px; font-size:14px; border-radius:20px; background:rgba(255,255,255,0.18); border:1px solid rgba(255,255,255,0.35);">🔔</button>
+      <select id="utente" onchange="salvaUtente()">
+        <option value="Alessandro">👤 Alessandro</option>
+        <option value="Giulia">👩 Giulia</option>
+      </select>
+    </div>
   </div>
 
   <!-- ========================================== -->
@@ -335,7 +338,10 @@
         document.getElementById('utente').value = 'Alessandro';
         localStorage.setItem('utenteDispensa', 'Alessandro');
       }
-
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+      aggiornaIconaNotifiche();
       const baseSaved = localStorage.getItem('ingredientiBaseCasa');
       if (baseSaved) {
         document.getElementById('base-ingredients').value = baseSaved;
@@ -717,6 +723,7 @@
       }
       renderLista();
       renderSpesa();
+      controllaNotificaLocale(false);
     }
 
     function calcolaDiffGiorni(scadenzaIso) {
@@ -1093,6 +1100,71 @@
         }
       } catch (err) {
         setStato("Errore di rete: " + err.message, 'ricette-stato');
+      }
+    }
+    function aggiornaIconaNotifiche() {
+      const btn = document.getElementById('btn-notif');
+      if (!btn || !('Notification' in window)) return;
+      if (Notification.permission === 'granted') {
+        btn.innerText = '🔔 Attive';
+      } else if (Notification.permission === 'denied') {
+        btn.innerText = '🔕';
+      } else {
+        btn.innerText = '🔔';
+      }
+    }
+
+    async function attivaNotificheBrowser() {
+      if (!('Notification' in window)) {
+        alert("Questo browser non supporta le notifiche push.");
+        return;
+      }
+      const perm = await Notification.requestPermission();
+      aggiornaIconaNotifiche();
+      if (perm === 'granted') {
+        localStorage.removeItem('ultimaNotificaData');
+        controllaNotificaLocale(true);
+      } else {
+        alert("Permesso notifiche bloccato. Abilitalo dalle impostazioni del sito su Chrome.");
+      }
+    }
+
+    async function controllaNotificaLocale(forzaTest = false) {
+      if (!('Notification' in window) || Notification.permission !== 'granted') return;
+      if (!prodottiAttivi || prodottiAttivi.length === 0) return;
+
+      const oggiStr = new Date().toISOString().split('T')[0];
+      if (!forzaTest && localStorage.getItem('ultimaNotificaData') === oggiStr) return;
+
+      const urgenti = prodottiAttivi.filter(p => calcolaDiffGiorni(p.scadenza) <= 2);
+      if (urgenti.length === 0) {
+        if (forzaTest) alert("Notifiche attive! Al momento non hai prodotti in scadenza entro 2 giorni.");
+        return;
+      }
+
+      const righe = urgenti.map(p => {
+        const diff = calcolaDiffGiorni(p.scadenza);
+        if (diff < 0) return `${p.prodotto} (SCADUTO)`;
+        if (diff === 0) return `${p.prodotto} (OGGI)`;
+        if (diff === 1) return `${p.prodotto} (DOMANI)`;
+        return `${p.prodotto} (dopodomani)`;
+      });
+
+      const titolo = `⚠️ Dispensa Casa (${urgenti.length} in scadenza)`;
+      const corpo = righe.join(' • ');
+
+      try {
+        const reg = await navigator.serviceWorker.ready;
+        await reg.showNotification(titolo, {
+          body: corpo,
+          icon: './icon.png',
+          badge: './icon.png',
+          tag: 'dispensa-scadenze'
+        });
+        localStorage.setItem('ultimaNotificaData', oggiStr);
+      } catch (e) {
+        new Notification(titolo, { body: corpo, icon: './icon.png' });
+        localStorage.setItem('ultimaNotificaData', oggiStr);
       }
     }
   </script>
