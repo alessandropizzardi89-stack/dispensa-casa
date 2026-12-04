@@ -434,10 +434,12 @@
       if (/coca|fanta|sprite|cola|bibita|succo|tè freddo|chinotto/.test(t)) return '🥤';
       if (/acqua/.test(t)) return '💧';
       if (/birra/.test(t)) return '🍺';
-      if (/vino|prosecco|spumante/.test(t)) return '🍷';
+      if (/vino/.test(t)) return '🍷';
+      if (/prosecco|spumante/.test(t)) return '🍾';
       if (/latte|milk/.test(t)) return '🥛';
       if (/caffè|cialde|capsule|espresso/.test(t)) return '☕';
-      if (/yogurt|kefir|budino|dessert|ricotta|mozzarella|stracchino|fresco/.test(t)) return '🥣';
+      if (/yogurt|kefir|ricotta|mozzarella|stracchino|fresco/.test(t)) return '🥣';
+      if (/budino|dessert/.test(t)) return '🍮';
       if (/formaggio|parmigiano|grana|pecorino|cheddar|emmental/.test(t)) return '🧀';
       if (/uova|uovo/.test(t)) return '🥚';
       if (/carne|pollo|manzo|suino|hamburger|macinato|bistecca/.test(t)) return '🥩';
@@ -447,12 +449,15 @@
       if (/riso/.test(t)) return '🍚';
       if (/pane|focaccia|piadina|pancarr|grissini|cracker/.test(t)) return '🥖';
       if (/biscott|merendin|cereali|fette biscottate|cioccolat|nutella/.test(t)) return '🍪';
-      if (/pomodor|passata|pelati/.test(t)) return '🍅';
+      if (/pomodor|passata|pelati/.test(t)) return '🥫';
       if (/insalata|verdura|zucchin|carot|spinaci|patat/.test(t)) return '🥬';
       if (/mela|mele|banan|aranc|frutta|fragol/.test(t)) return '🍎';
-      if (/olio/.test(t)) return '🫒';
-      if (/surgelat|gelat|pizza/.test(t)) return '🧊';
+      if (/oliv/.test(t)) return '🫒';
+      if (/surgelat|gelat/.test(t)) return '🧊';
       if (/salviette|carta|fazzolett|detersiv|sapone|shampoo/.test(t)) return '🧻';
+      if (/olio/.test(t)) return '🏺';
+      if (/castagn/.test(t)) return '🌰';
+      if (/pizza/.test(t)) return '🍕';
       return '📦';
     }
 
