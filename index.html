@@ -76,7 +76,7 @@
     button.outline { background: #fff; color: var(--primary); border: 1.5px solid #bfdbfe; }
     button.whatsapp { background: var(--whatsapp); color: #fff; margin-bottom: 12px; }
     button.ai-btn { background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%); color: #fff; font-size: 16px; padding: 14px; }
-    button.small { padding: 7px 10px; font-size: 12px; width: auto; border-radius: 8px; }
+    button.small { padding: 7px 9px; font-size: 12px; width: auto; border-radius: 8px; }
     input, select, textarea {
       width: 100%; padding: 11px 12px; margin: 5px 0 12px 0;
       border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 16px;
@@ -119,16 +119,22 @@
     .riconosciuto-meta { font-size: 12px; color: #2563eb; font-weight: 600; }
     .pos-pills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 6px 0 12px 0; }
     .pos-pill {
-      padding: 8px 4px; font-size: 12px; font-weight: 600; border-radius: 8px;
+      padding: 8px 4px; font-size: 11px; font-weight: 600; border-radius: 8px;
       background: #f1f5f9; color: #334155; border: 1.5px solid #cbd5e1; text-align: center;
     }
     .pos-pill.active { background: #dbeafe; color: #1e40af; border-color: var(--primary); }
+    .med-auto-banner {
+      background: #fdf2f8; border: 1.5px solid #fbcfe8; color: #9d174d;
+      border-radius: 10px; padding: 9px 12px; margin: 6px 0 12px 0;
+      font-size: 13px; font-weight: 600; display: none;
+      justify-content: space-between; align-items: center; gap: 8px;
+    }
     .suggerimento-scad {
       font-size: 12px; color: #1e40af; background: #eff6ff; border: 1px dashed #60a5fa;
       padding: 8px 10px; border-radius: 8px; margin: 4px 0 8px 0; display: none; cursor: pointer;
     }
     .item {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
       padding: 11px 2px; border-bottom: 1px solid #f1f5f9;
     }
     .item:last-child { border-bottom: none; }
@@ -235,13 +241,43 @@
     </div>
   </div>
 
+  <!-- MODALE MODIFICA PRODOTTO -->
+  <div id="modal-edit" class="modal-backdrop">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <strong style="font-size:16px;">✏️ Modifica Articolo</strong>
+        <button type="button" class="small secondary" onclick="chiudiModificaArticolo()">✖</button>
+      </div>
+
+      <input type="hidden" id="edit-row">
+      <label>Nome Prodotto</label>
+      <input type="text" id="edit-prodotto">
+
+      <label>Posizione</label>
+      <select id="edit-posizione">
+        <option value="Frigo">❄️ Frigo</option>
+        <option value="Dispensa">🗄️ Dispensa</option>
+        <option value="Medicinali">💊 Medicinali</option>
+        <option value="Lavoro">💼 Lavoro</option>
+      </select>
+
+      <label>Data di Scadenza</label>
+      <div class="date-field-wrap">
+        <span class="date-field-label">📅 Scadenza:</span>
+        <input type="date" id="edit-scadenza">
+      </div>
+
+      <button type="button" onclick="salvaModificaArticolo()">💾 Salva Modifiche</button>
+    </div>
+  </div>
+
   <!-- ========================================== -->
   <!-- TAB 1: DISPENSA (INVENTARIO)               -->
   <!-- ========================================== -->
   <div id="tab-dispensa" class="tab-view active">
     <div class="container">
       <div class="card">
-        <div class="section-title">Aggiungi in Dispensa</div>
+        <div class="section-title">Aggiungi in Dispensa / Medicinali</div>
         <div class="action-row">
           <button id="btn-scan" type="button" onclick="toggleScanner('dispensa')">📷 Scansiona Codice</button>
           <button id="btn-torch" type="button" class="secondary" style="width:auto; display:none;" onclick="toggleTorcia()">🔦</button>
@@ -275,26 +311,31 @@
         </div>
 
         <div id="campi-dettaglio" style="margin-top: 10px;">
-          <label>Codice a Barre (EAN)</label>
+          <label>Codice a Barre (EAN / MINSAN)</label>
           <div style="display: flex; gap: 8px; align-items: center;">
-            <input type="text" id="ean" inputmode="numeric" pattern="[0-9]*" placeholder="Inserisci solo numeri EAN..." style="margin:0;">
+            <input type="text" id="ean" inputmode="numeric" pattern="[0-9]*" placeholder="Inserisci codice a barre..." style="margin:0;">
             <button type="button" class="secondary" style="width: auto; white-space: nowrap; padding: 11px 14px;" onclick="cercaEAN()">Cerca</button>
           </div>
 
-          <label style="margin-top:10px;">Nome Prodotto</label>
-          <input type="text" id="prodotto" placeholder="Es. Latte, Coca-Cola, Caffè...">
+          <label style="margin-top:10px;">Nome Prodotto / Medicinale</label>
+          <input type="text" id="prodotto" placeholder="Es. Latte, Coca-Cola, Tachipirina..." oninput="controllaSeMedicinaleDaTesto()">
         </div>
 
-        <div style="margin-top: 6px;">
+        <div id="med-auto-banner" class="med-auto-banner">
+          <span>💊 Inserimento automatico in <b>Medicinali</b></span>
+          <button type="button" class="small secondary" onclick="mostraSceltaPosizioneManuale()">Cambia</button>
+        </div>
+
+        <div id="blocco-posizione" style="margin-top: 6px;">
           <label>Dove lo conservi?</label>
           <div class="pos-pills" id="pos-pills">
             <button type="button" class="pos-pill" data-pos="Frigo" onclick="selezionaPosizione('Frigo')">❄️ Frigo</button>
             <button type="button" class="pos-pill active" data-pos="Dispensa" onclick="selezionaPosizione('Dispensa')">🗄️ Dispensa</button>
-            <button type="button" class="pos-pill" data-pos="Freezer" onclick="selezionaPosizione('Freezer')">🧊 Freezer</button>
+            <button type="button" class="pos-pill" data-pos="Medicinali" onclick="selezionaPosizione('Medicinali')">💊 Medicinali</button>
             <button type="button" class="pos-pill" data-pos="Lavoro" onclick="selezionaPosizione('Lavoro')">💼 Lavoro</button>
           </div>
-          <input type="hidden" id="posizione" value="Dispensa">
         </div>
+        <input type="hidden" id="posizione" value="Dispensa">
 
         <div id="blocco-scadenza">
           <div id="suggerimento-scad" class="suggerimento-scad" onclick="applicaGiorniSuggeriti()"></div>
@@ -302,7 +343,7 @@
             <span class="date-field-label">📅 Scadenza:</span>
             <input type="date" id="scadenza">
           </div>
-          <button type="button" onclick="salva()">➕ Aggiungi in Dispensa</button>
+          <button type="button" onclick="salva()">➕ Aggiungi in Elenco</button>
         </div>
       </div>
 
@@ -312,7 +353,7 @@
           <button type="button" class="active" onclick="filtra('Tutti', this)">Tutti</button>
           <button type="button" onclick="filtra('Frigo', this)">❄️ Frigo</button>
           <button type="button" onclick="filtra('Dispensa', this)">🗄️ Dispensa</button>
-          <button type="button" onclick="filtra('Freezer', this)">🧊 Freezer</button>
+          <button type="button" onclick="filtra('Medicinali', this)">💊 Medicinali</button>
           <button type="button" onclick="filtra('Lavoro', this)">💼 Lavoro</button>
           <button type="button" onclick="filtra('Consumati', this)">🗑️ Consumati</button>
         </div>
@@ -329,7 +370,7 @@
       <div class="card">
         <div class="section-title">Aggiungi alla Lista della Spesa</div>
         <div class="autocomplete-wrap">
-          <input type="text" id="shop-input" placeholder="Scrivi prodotto (es. Coca, Latte...)" autocomplete="off" oninput="filtraSuggerimentiSpesa()">
+          <input type="text" id="shop-input" placeholder="Scrivi prodotto (es. Coca, Latte, Tachipirina...)" autocomplete="off" oninput="filtraSuggerimentiSpesa()">
           <div id="shop-autocomplete" class="autocomplete-list"></div>
         </div>
         <div class="action-row">
@@ -360,9 +401,9 @@
   <div id="tab-ricette" class="tab-view">
     <div class="container">
       <div class="card">
-        <div class="section-title" style="font-size:13px;">👨‍🍳 Chef AI — Ricette con quello che hai</div>
+        <div class="section-title" style="font-size:13px;">👨‍🍳 Chef AI — Ricette con quello che hai a casa</div>
         <p style="font-size:14px; color:#475569; margin:0 0 12px 0; line-height:1.45;">
-          L'AI incrocia i prodotti del tuo inventario (dando priorità a quelli in scadenza) con gli ingredienti base sempre presenti in casa.
+          L'AI incrocia solo i prodotti alimentari presenti a casa (escludendo Lavoro e Medicinali, e dando priorità a quelli in scadenza).
         </p>
 
         <label style="font-size:14px;">Ingredienti base sempre presenti in casa (modificabili)</label>
@@ -429,8 +470,14 @@
       });
     };
 
+    function isTestoMedicinale(nome) {
+      const t = String(nome || '').toLowerCase();
+      return /tachipirina|oki|brufen|nurofen|moment|aspirina|aulin|voltaren|bentelan|augmentin|antibiotic|sciroppo|compresse|capsule|bustine|collirio|spray nasale|pomata|cerotti|paracetamolo|ibuprofene|ketoprofene|fermenti lattici|enterogermina|integrator|vitamin|medicinal|farmac/.test(t);
+    }
+
     function getEmojiProdotto(nome) {
       const t = String(nome || '').toLowerCase();
+      if (isTestoMedicinale(t)) return '💊';
       if (/coca|fanta|sprite|cola|bibita|tè freddo|chinotto/.test(t)) return '🥤';
       if (/acqua/.test(t)) return '💧';
       if (/birra/.test(t)) return '🍺';
@@ -441,22 +488,22 @@
       if (/yogurt|kefir|ricotta|stracchino|fresco|philadelphia/.test(t)) return '🥣';
       if (/latte|milk/.test(t)) return '🥛';
       if (/budino|dessert/.test(t)) return '🍮';
-      if (/formaggio|parmigiano|grana|pecorino|cheddar|emmental|biraghi|grana/.test(t)) return '🧀';
+      if (/formaggio|parmigiano|grana|pecorino|cheddar|emmental|biraghi/.test(t)) return '🧀';
       if (/uova|uovo/.test(t)) return '🥚';
-      if (/carne|pollo|manzo|suino|hamburger|macinato|bistecca/.test(t)) return '🥩';
-      if (/prosciutto|salame|bresaola|mortadella|affettat|salumi/.test(t)) return '🥓';
-      if (/pesce|salmone|tonno|merluzzo/.test(t)) return '🐟';
+      if (/carne|pollo|manzo|suino|hamburger|macinato|bistecca|polpette|salsiccia/.test(t)) return '🥩';
+      if (/prosciutto|salame|bresaola|mortadella|affettat|salumi|speck|pancetta/.test(t)) return '🥓';
+      if (/pesce|salmone|tonno|merluzzo|gamber/.test(t)) return '🐟';
       if (/granchi|aragost|crostace/.test(t)) return '🦞';
-      if (/pasta|spaghetti|penne|fusilli|rigatoni!raviol|gnocc|fettuccin|tagliatel/.test(t)) return '🍝';
+      if (/pasta|spaghetti|penne|fusilli|rigatoni|raviol|gnocc|fettuccin|tagliatel|lasagne/.test(t)) return '🍝';
       if (/riso/.test(t)) return '🍚';
       if (/pane|grissini|cracker/.test(t)) return '🥖';
       if (/pancarr|bauletto/.test(t)) return '🍞';
-      if (/biscott|merendin|cereali|fette biscottate|gocciol/.test(t)) return '🍪';
+      if (/biscott|merendin|cereali|fette biscottate|gocciol|panettone|pandoro/.test(t)) return '🍪';
       if (/cioccolat|nutella|kinder|ferrero/.test(t)) return '🍫';
       if (/pomodor/.test(t)) return '🍅';
       if (/sushi|sashimi/.test(t)) return '🍣';
-      if (/scatolett|passata|pelati/.test(t)) return '🥫';
-      if (/insalata|verdura|zucchin|carot|spinaci|patat/.test(t)) return '🥬';
+      if (/scatolett|passata|pelati|scatol/.test(t)) return '🥫';
+      if (/insalata|verdura|zucchin|carot|spinaci/.test(t)) return '🥬';
       if (/mela|mele|banan|aranc|frutta|fragol/.test(t)) return '🍎';
       if (/anguri/.test(t)) return '🍉';
       if (/gamber/.test(t)) return '🦐';
@@ -664,6 +711,24 @@
       });
     }
 
+    function attivaModalitaMedicinaleAuto() {
+      selezionaPosizione('Medicinali');
+      document.getElementById('blocco-posizione').style.display = 'none';
+      document.getElementById('med-auto-banner').style.display = 'flex';
+    }
+
+    function mostraSceltaPosizioneManuale() {
+      document.getElementById('med-auto-banner').style.display = 'none';
+      document.getElementById('blocco-posizione').style.display = 'block';
+    }
+
+    function controllaSeMedicinaleDaTesto() {
+      const nome = document.getElementById('prodotto').value;
+      if (isTestoMedicinale(nome)) {
+        attivaModalitaMedicinaleAuto();
+      }
+    }
+
     function mostraModificaNome() {
       document.getElementById('campi-dettaglio').style.display = 'block';
       document.getElementById('wrap-btn-modifica').style.display = 'none';
@@ -778,7 +843,7 @@
     }
 
     // ==========================================
-    // LOGICA DISPENSA
+    // LOGICA DISPENSA & MEDICINALI
     // ==========================================
     async function cercaEAN() {
       const ean = document.getElementById('ean').value.trim();
@@ -787,6 +852,7 @@
       giorniSuggeritiCorrente = null;
       immagineCorrente = '';
       document.getElementById('suggerimento-scad').style.display = 'none';
+      mostraSceltaPosizioneManuale();
 
       const inMemoria = catalogoProdotti.find(c => c.ean === ean);
       if (inMemoria) {
@@ -805,8 +871,13 @@
           document.getElementById('riconosciuto-box').style.display = 'none';
           document.getElementById('campi-dettaglio').style.display = 'block';
           document.getElementById('prodotto').value = "";
+          if (res.isMedicinale || res.posizione === 'Medicinali') {
+            attivaModalitaMedicinaleAuto();
+            setStato("💊 Codice farmaco rilevato: scrivi il nome e la scadenza.");
+          } else {
+            setStato("Codice nuovo: scrivi il nome e scegli il luogo.");
+          }
           document.getElementById('prodotto').focus();
-          setStato("Codice nuovo: scrivi il nome e scegli il luogo.");
         }
       } catch (err) {
         setStato("Errore di rete: " + err.message);
@@ -815,9 +886,15 @@
 
     function mostraBoxRiconosciuto(nome, posizione, imageUrl, fonte, stima) {
       document.getElementById('prodotto').value = nome;
-      selezionaPosizione(posizione);
-      immagineCorrente = imageUrl || '';
+      const isMed = posizione === 'Medicinali' || isTestoMedicinale(nome);
+      if (isMed) {
+        attivaModalitaMedicinaleAuto();
+      } else {
+        mostraSceltaPosizioneManuale();
+        selezionaPosizione(posizione || 'Dispensa');
+      }
 
+      immagineCorrente = imageUrl || '';
       const imgEl = document.getElementById('riconosciuto-img');
       if (immagineCorrente) {
         imgEl.src = immagineCorrente;
@@ -876,6 +953,8 @@
       document.getElementById('riconosciuto-box').style.display = 'none';
       document.getElementById('suggerimento-scad').style.display = 'none';
       document.getElementById('campi-dettaglio').style.display = 'block';
+      mostraSceltaPosizioneManuale();
+      selezionaPosizione('Dispensa');
       giorniSuggeritiCorrente = null;
       immagineCorrente = '';
       setStato("Salvataggio in corso...");
@@ -896,6 +975,65 @@
       }
     }
 
+    // --- MODIFICA ARTICOLO ESISTENTE ---
+    function apriModificaArticolo(row) {
+      const item = prodottiAttivi.find(p => p.row === row);
+      if (!item) return;
+      document.getElementById('edit-row').value = row;
+      document.getElementById('edit-prodotto').value = item.prodotto;
+      document.getElementById('edit-posizione').value = ['Frigo', 'Dispensa', 'Medicinali', 'Lavoro'].includes(item.posizione) ? item.posizione : 'Dispensa';
+      document.getElementById('edit-scadenza').value = item.scadenza;
+      document.getElementById('modal-edit').style.display = 'flex';
+    }
+
+    function chiudiModificaArticolo() {
+      document.getElementById('modal-edit').style.display = 'none';
+    }
+
+    async function salvaModificaArticolo() {
+      const row = Number(document.getElementById('edit-row').value);
+      const prodotto = document.getElementById('edit-prodotto').value.trim();
+      const posizione = document.getElementById('edit-posizione').value;
+      const scadenza = document.getElementById('edit-scadenza').value;
+
+      if (!prodotto || !scadenza) {
+        alert("Inserisci nome e data di scadenza.");
+        return;
+      }
+
+      const item = prodottiAttivi.find(p => p.row === row);
+      if (item) {
+        item.prodotto = prodotto;
+        item.posizione = posizione;
+        item.scadenza = scadenza;
+        prodottiAttivi.sort((a, b) => new Date(a.scadenza) - new Date(b.scadenza));
+        renderLista();
+      }
+      chiudiModificaArticolo();
+      setStato("Aggiornamento articolo...");
+
+      try {
+        const resp = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'edit',
+            casaId: currentCasaId,
+            row: row,
+            dati: { prodotto: prodotto, posizione: posizione, scadenza: scadenza }
+          })
+        });
+        const res = await resp.json();
+        if (res.ok) {
+          setStato("✅ Articolo aggiornato.");
+          aggiornaUI(res.data, null, res.catalogo);
+        }
+      } catch (err) {
+        setStato("Errore aggiornamento: " + err.message);
+      }
+    }
+
+    // --- LETTURA SCONTRINO AI ---
     function apriSelettoreScontrino() { document.getElementById('file-scontrino').click(); }
     function chiudiOcrBox() {
       document.getElementById('ocr-box').style.display = 'none';
@@ -926,10 +1064,10 @@
     async function elaboraScontrino(input) {
       if (!input.files || !input.files[0]) return;
       const file = input.files[0];
-      setStato("Lettura scontrino in corso...");
+      setStato("Analisi intelligente dello scontrino in corso...");
 
       try {
-        const base64 = await comprimiImmagine(file, 1400, 0.8);
+        const base64 = await comprimiImmagine(file, 1400, 0.85);
         const resp = await fetch(API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -938,12 +1076,16 @@
         const res = await resp.json();
         input.value = "";
 
-        if (!res.ok || !res.articoli || res.articoli.length === 0) {
-          setStato("Nessun articolo leggibile trovato.");
+        if (!res.ok) {
+          setStato("Errore scontrino: " + (res.error || "impossibile leggere l'immagine"));
+          return;
+        }
+        if (!res.articoli || res.articoli.length === 0) {
+          setStato("Nessun articolo trovato nello scontrino.");
           return;
         }
 
-        setStato(`Trovati ${res.articoli.length} articoli: verifica e importa.`);
+        setStato(`Trovati ${res.articoli.length} articoli: controlla e importa.`);
         document.getElementById('ocr-lista').innerHTML = res.articoli.map(art => {
           const d = new Date();
           d.setDate(d.getDate() + (art.giorniStimati || 30));
@@ -958,7 +1100,7 @@
                 <select class="ocr-pos" style="margin:0; padding:6px; font-size:13px;">
                   <option value="Frigo" ${art.posizione === 'Frigo' ? 'selected' : ''}>❄️ Frigo</option>
                   <option value="Dispensa" ${art.posizione === 'Dispensa' ? 'selected' : ''}>🗄️ Dispensa</option>
-                  <option value="Freezer" ${art.posizione === 'Freezer' ? 'selected' : ''}>🧊 Freezer</option>
+                  <option value="Medicinali" ${art.posizione === 'Medicinali' ? 'selected' : ''}>💊 Medicinali</option>
                   <option value="Lavoro" ${art.posizione === 'Lavoro' ? 'selected' : ''}>💼 Lavoro</option>
                 </select>
                 <input type="date" class="ocr-scad" value="${scadDefault}" style="margin:0; padding:6px; font-size:13px;">
@@ -1050,7 +1192,7 @@
       if (!prodottiAttivi || prodottiAttivi.length === 0) return alert("Non ci sono prodotti attivi.");
       const nomeCasa = localStorage.getItem('customCasaNome') || DEFAULT_CASA;
       let selezionati = prodottiAttivi.filter(p => calcolaDiffGiorni(p.scadenza) <= 2);
-      let intestazione = `⚠️ *${nomeCasa} — Da consumare:*\n`;
+      let intestazione = `⚠️ *${nomeCasa} — Da consumare / controllare:*\n`;
       if (selezionati.length === 0) {
         selezionati = prodottiAttivi.slice(0, 5);
         intestazione = `🛒 *${nomeCasa} — Prossime scadenze:*\n`;
@@ -1129,15 +1271,16 @@
                 <select class="move-select" onchange="sposta(${p.row}, this.value)">
                   <option value="Frigo" ${p.posizione === 'Frigo' ? 'selected' : ''}>❄️ Frigo</option>
                   <option value="Dispensa" ${p.posizione === 'Dispensa' ? 'selected' : ''}>🗄️ Dispensa</option>
-                  <option value="Freezer" ${p.posizione === 'Freezer' ? 'selected' : ''}>🧊 Freezer</option>
+                  <option value="Medicinali" ${p.posizione === 'Medicinali' ? 'selected' : ''}>💊 Medicinali</option>
                   <option value="Lavoro" ${p.posizione === 'Lavoro' ? 'selected' : ''}>💼 Lavoro</option>
                 </select>
                 <span>• ${p.inseritoDa}</span>
               </div>
               <div style="margin-top:5px;"><span class="badge ${classe}">${testoScad}</span></div>
             </div>
-            <div style="display:flex; gap:6px; align-items:center;">
-              <button type="button" class="secondary small" onclick="cambiaStato(${p.row}, 'consume')" title="Segna come consumato">✔ Finito</button>
+            <div style="display:flex; gap:5px; align-items:center;">
+              <button type="button" class="outline small" onclick="apriModificaArticolo(${p.row})" title="Modifica nome o scadenza">✏️</button>
+              <button type="button" class="secondary small" onclick="cambiaStato(${p.row}, 'consume')" title="Segna come consumato">✔</button>
               <button type="button" class="danger-soft small" onclick="eliminaArticolo(${p.row})" title="Elimina definitivamente">✖</button>
             </div>
           </div>
@@ -1232,10 +1375,11 @@
       inp.value = "";
 
       const matchCat = catalogoProdotti.find(c => c.prodotto.toLowerCase() === nome.toLowerCase());
+      const posDefault = matchCat ? matchCat.posizione : (isTestoMedicinale(nome) ? 'Medicinali' : 'Dispensa');
       eseguiAggiuntaSpesa(
         matchCat ? matchCat.prodotto : nome,
         matchCat ? matchCat.ean : '',
-        matchCat ? matchCat.posizione : 'Dispensa',
+        posDefault,
         matchCat ? matchCat.imageUrl : ''
       );
     }
@@ -1292,6 +1436,8 @@
             nomeTrovato = res.nome;
             posTrovata = res.posizione || 'Dispensa';
             imgTrovata = res.imageUrl || '';
+          } else if (res.isMedicinale) {
+            posTrovata = 'Medicinali';
           }
         } catch (e) {}
       }
@@ -1299,6 +1445,7 @@
       if (!nomeTrovato) {
         nomeTrovato = prompt("Codice nuovo (" + ean + "). Scrivi il nome del prodotto:");
         if (!nomeTrovato) return;
+        if (isTestoMedicinale(nomeTrovato)) posTrovata = 'Medicinali';
       }
 
       const match = listaSpesa.find(v =>
@@ -1391,7 +1538,7 @@
               <div class="meta">${v.ean ? 'EAN ' + v.ean + ' • ' : ''}aggiunto da ${v.aggiuntoDa}</div>
             </div>
             <div style="display:flex; gap:6px;">
-              <button type="button" class="small" onclick="cambiaStatoSpesa(${v.row}, 'NelCarrello')">🛍️ Preso</button>
+              <button type="button" class="small" onclick="cambiaStatoSpesa(${v.row}, 'NelCarrello')">🛒 Preso</button>
               <button type="button" class="small secondary" onclick="eliminaSpesa(${v.row})">✖</button>
             </div>
           </div>
@@ -1415,7 +1562,7 @@
               <select class="cart-pos" style="margin:0; padding:8px; font-size:13px; width:auto;">
                 <option value="Frigo" ${v.posizione === 'Frigo' ? 'selected' : ''}>❄️ Frigo</option>
                 <option value="Dispensa" ${v.posizione === 'Dispensa' ? 'selected' : ''}>🗄️ Dispensa</option>
-                <option value="Freezer" ${v.posizione === 'Freezer' ? 'selected' : ''}>🧊 Freezer</option>
+                <option value="Medicinali" ${v.posizione === 'Medicinali' ? 'selected' : ''}>💊 Medicinali</option>
                 <option value="Lavoro" ${v.posizione === 'Lavoro' ? 'selected' : ''}>💼 Lavoro</option>
               </select>
               <div class="date-field-wrap" style="margin:0; flex:1; padding:4px 8px;">
