@@ -203,70 +203,151 @@
       width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto;
       box-shadow: 0 10px 25px rgba(0,0,0,0.2);
     }
+
+    /* === RICETTE AI: VERSIONE 1+3 (CARD + MODALITÀ CUCINA) === */
     .recipe-card {
       background: #ffffff;
       border: 1.5px solid #e2e8f0;
+      border-left: 5px solid #6366f1;
       border-radius: 16px;
       padding: 16px;
-      margin-top: 14px;
-      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.06);
+      margin-top: 16px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      text-align: left;
     }
     .recipe-header {
       display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      margin-bottom: 10px;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .recipe-emoji {
+      font-size: 32px;
+      background: #eef2ff;
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .recipe-title-wrap {
+      flex: 1;
+      min-width: 0;
     }
     .recipe-title {
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 800;
       color: #1e1b4b;
-      margin: 0;
+      margin: 0 0 6px 0;
       line-height: 1.3;
+    }
+    .recipe-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
     }
     .recipe-badge {
       background: #ede9fe;
       color: #5b21b6;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 20px;
-      white-space: nowrap;
-      flex-shrink: 0;
     }
-    .recipe-tags {
+    .recipe-section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #64748b;
+      margin: 12px 0 8px 0;
+    }
+    .recipe-ingredients {
       display: flex;
       flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+    .ing-pill {
+      display: inline-flex;
+      align-items: center;
       gap: 6px;
-      margin-bottom: 12px;
-    }
-    .tag-urgente {
-      background: #fef3c7;
-      color: #b45309;
-      border: 1px solid #fcd34d;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 8px;
-    }
-    .tag-base {
-      background: #f1f5f9;
-      color: #475569;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 600;
-      padding: 4px 9px;
-      border-radius: 8px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+    .ing-pill.urgente {
+      background: #fffbeb;
+      color: #b45309;
+      border: 1.5px solid #fcd34d;
+    }
+    .ing-pill.base {
+      background: #f8fafc;
+      color: #334155;
+      border: 1.5px solid #cbd5e1;
+    }
+    .ing-pill.preso {
+      opacity: 0.45;
+      text-decoration: line-through;
+    }
+    .ing-add-cart {
+      background: #e0e7ff;
+      color: #3730a3;
+      border: none;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6px;
+      margin-left: 2px;
+      cursor: pointer;
+      width: auto;
     }
     .recipe-steps {
+      list-style: none;
       margin: 0;
-      padding-left: 18px;
-      color: #334155;
-      font-size: 14px;
-      line-height: 1.55;
+      padding: 0;
     }
-    .recipe-steps li {
+    .recipe-step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 10px;
       margin-bottom: 6px;
+      background: #f8fafc;
+      border-radius: 10px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #1e293b;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .recipe-step-item.fatto {
+      background: #f0fdf4;
+      color: #64748b;
+      text-decoration: line-through;
+    }
+    .step-num {
+      background: #6366f1;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      min-width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+      flex-shrink: 0;
+    }
+    .recipe-step-item.fatto .step-num {
+      background: #22c55e;
     }
   </style>
 </head>
@@ -342,7 +423,7 @@
   <div id="tab-dispensa" class="tab-view active">
     <div class="container">
       <div class="card">
-        <div class="section-title">Aggiungi in Dispensa / Medicinali</div>
+        <div class="section-title">Aggiungi in Inventario / Medicinali</div>
         <div class="action-row">
           <button id="btn-scan" type="button" onclick="toggleScanner('dispensa')">📷 Scansiona Codice</button>
           <button id="btn-torch" type="button" class="secondary" style="width:auto; display:none;" onclick="toggleTorcia()">🔦</button>
@@ -359,7 +440,7 @@
             <button type="button" class="small secondary" onclick="chiudiOcrBox()">✖</button>
           </div>
           <div id="ocr-lista"></div>
-          <button type="button" onclick="salvaDaScontrino()">✅ Importa selezionati in Dispensa</button>
+          <button type="button" onclick="salvaDaScontrino()">✅ Importa selezionati in Inventario</button>
         </div>
 
         <div id="riconosciuto-box" class="riconosciuto-box">
@@ -453,9 +534,9 @@
       </div>
 
       <div class="card" id="card-carrello" style="display:none; border-color:#93c5fd;">
-        <div class="section-title" style="color:#1e40af;">🛍️ Acquistati — Inserisci Scadenza e Sposta in Dispensa</div>
+        <div class="section-title" style="color:#1e40af;">🛍️ Acquistati — Inserisci Scadenza e Sposta in Inventario</div>
         <div id="lista-nel-carrello"></div>
-        <button type="button" onclick="confermaSpesaInDispensa()">📥 Sposta tutti in Dispensa</button>
+        <button type="button" onclick="confermaSpesaInDispensa()">📥 Sposta tutti in Inventario</button>
       </div>
     </div>
   </div>
@@ -483,8 +564,8 @@
 
   <nav class="bottom-nav">
     <button type="button" class="nav-btn active" onclick="cambiaTab('dispensa', this)">
-      <span class="nav-icon">📦</span>
-      <span>Dispensa</span>
+      <span class="nav-icon">🏠</span>
+      <span>Inventario</span>
     </button>
     <button type="button" class="nav-btn" onclick="cambiaTab('spesa', this)">
       <span class="nav-icon">🛒</span>
@@ -1032,7 +1113,7 @@
         });
         const res = await resp.json();
         if (res.ok) {
-          setStato("✅ Salvato in dispensa.");
+          setStato("✅ Salvato in inventario.");
           aggiornaUI(res.data, null, res.catalogo);
         }
       } catch (err) {
@@ -1679,7 +1760,7 @@
       prodottiAttivi.sort((a, b) => new Date(a.scadenza) - new Date(b.scadenza));
       renderSpesa();
       renderLista();
-      setStato(`✅ ${items.length} prodotti spostati in dispensa!`, 'shop-stato');
+      setStato(`✅ ${items.length} prodotti spostati in inventario!`, 'shop-stato');
 
       try {
         const resp = await fetch(API_URL, {
@@ -1700,9 +1781,41 @@
     }
 
     // ==========================================
-    // LOGICA RICETTE AI
+    // LOGICA RICETTE AI (VERSIONE 1+3 INTERATTIVA)
     // ==========================================
-async function generaRicette() {
+    function toggleIngredienteRicetta(el) {
+      el.classList.toggle('preso');
+    }
+
+    function toggleStepRicetta(el) {
+      el.classList.toggle('fatto');
+      const numEl = el.querySelector('.step-num');
+      if (el.classList.contains('fatto')) {
+        numEl.dataset.num = numEl.innerText;
+        numEl.innerText = '✓';
+      } else if (numEl.dataset.num) {
+        numEl.innerText = numEl.dataset.num;
+      }
+    }
+
+    async function aggiungiIngredienteASpesa(event, nomeIngrediente) {
+      event.stopPropagation();
+      const btn = event.target;
+      const nomePulito = nomeIngrediente.replace(/\s*\(.*?\)\s*/g, '').replace(/\s+\d+\s*(g|gr|kg|ml|l|cucchiai|pz)\b/gi, '').trim();
+      btn.disabled = true;
+      btn.innerText = '⏳';
+      try {
+        await eseguiAggiuntaSpesa(nomePulito, '', 'Dispensa', '');
+        btn.innerText = '✓ In lista';
+        btn.style.background = '#dcfce7';
+        btn.style.color = '#166534';
+      } catch (e) {
+        btn.innerText = 'Errore';
+        btn.disabled = false;
+      }
+    }
+
+    async function generaRicette() {
       const baseIngredients = document.getElementById('base-ingredients').value.trim();
       const outEl = document.getElementById('ricette-output');
       setStato("👨‍🍳 Lo Chef AI sta preparando 3 ricette...", 'ricette-stato');
@@ -1723,7 +1836,7 @@ async function generaRicette() {
           return;
         }
 
-        setStato("✨ Ecco 3 idee pronte per te:", 'ricette-stato');
+        setStato("✨ Tocca gli ingredienti per spuntarli o + Spesa se ti mancano:", 'ricette-stato');
         outEl.style.background = 'transparent';
         outEl.style.border = 'none';
         outEl.style.padding = '0';
@@ -1731,20 +1844,43 @@ async function generaRicette() {
 
         if (Array.isArray(res.ricette)) {
           outEl.innerHTML = res.ricette.map((r, idx) => {
-            const urgentiHtml = (r.ingredientiUrgenti || []).map(i => `<span class="tag-urgente">🔥 ${i}</span>`).join('');
-            const altriHtml = (r.altriIngredienti || []).map(i => `<span class="tag-base">${i}</span>`).join('');
-            const stepsHtml = (r.passaggi || []).map(s => `<li>${s}</li>`).join('');
+            const emoji = r.emoji || '🍽️';
+            const urgentiHtml = (r.ingredientiUrgenti || []).map(i => {
+              return `<span class="ing-pill urgente" onclick="toggleIngredienteRicetta(this)">🔥 ${i}</span>`;
+            }).join('');
+
+            const altriHtml = (r.altriIngredienti || []).map(i => {
+              const safeName = String(i).replace(/'/g, "\\'");
+              return `<span class="ing-pill base" onclick="toggleIngredienteRicetta(this)">${i} <button type="button" class="ing-add-cart" onclick="aggiungiIngredienteASpesa(event, '${safeName}')">+ Spesa</button></span>`;
+            }).join('');
+
+            const stepsHtml = (r.passaggi || []).map((s, sIdx) => `
+              <li class="recipe-step-item" onclick="toggleStepRicetta(this)">
+                <span class="step-num">${sIdx + 1}</span>
+                <span>${s}</span>
+              </li>
+            `).join('');
 
             return `
               <div class="recipe-card">
                 <div class="recipe-header">
-                  <h3 class="recipe-title">${idx + 1}. ${r.titolo || 'Ricetta'}</h3>
-                  <span class="recipe-badge">⏱️ ${r.tempo || '20 min'}</span>
+                  <div class="recipe-emoji">${emoji}</div>
+                  <div class="recipe-title-wrap">
+                    <h3 class="recipe-title">${r.titolo || 'Ricetta ' + (idx + 1)}</h3>
+                    <div class="recipe-meta">
+                      <span class="recipe-badge">⏱️ ${r.tempo || '20 min'}</span>
+                      <span class="recipe-badge">⚡ ${r.difficolta || 'Facile'}</span>
+                    </div>
+                  </div>
                 </div>
-                <div class="recipe-tags">
+
+                <div class="recipe-section-label">Ingredienti (tocca per spuntare)</div>
+                <div class="recipe-ingredients">
                   ${urgentiHtml}
                   ${altriHtml}
                 </div>
+
+                <div class="recipe-section-label">Procedimento (tocca ogni step fatto)</div>
                 <ol class="recipe-steps">
                   ${stepsHtml}
                 </ol>
