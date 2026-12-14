@@ -203,6 +203,71 @@
       width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto;
       box-shadow: 0 10px 25px rgba(0,0,0,0.2);
     }
+    .recipe-card {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 14px;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.06);
+    }
+    .recipe-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .recipe-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #1e1b4b;
+      margin: 0;
+      line-height: 1.3;
+    }
+    .recipe-badge {
+      background: #ede9fe;
+      color: #5b21b6;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .recipe-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .tag-urgente {
+      background: #fef3c7;
+      color: #b45309;
+      border: 1px solid #fcd34d;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 8px;
+    }
+    .tag-base {
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 8px;
+    }
+    .recipe-steps {
+      margin: 0;
+      padding-left: 18px;
+      color: #334155;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .recipe-steps li {
+      margin-bottom: 6px;
+    }
   </style>
 </head>
 <body>
@@ -1637,28 +1702,65 @@
     // ==========================================
     // LOGICA RICETTE AI
     // ==========================================
-    async function generaRicette() {
+async function generaRicette() {
       const baseIngredients = document.getElementById('base-ingredients').value.trim();
       const outEl = document.getElementById('ricette-output');
-      setStato("Lo Chef AI sta preparando 3 ricette...", 'ricette-stato');
+      setStato("👨‍🍳 Lo Chef AI sta preparando 3 ricette...", 'ricette-stato');
       outEl.style.display = 'none';
+      outEl.innerHTML = '';
 
       try {
         const resp = await fetch(API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'recipes', casaId: currentCasaId, baseIngredients: baseIngredients })
+          body: JSON.stringify({ action: 'recipes', casaId: currentCasaId, baseIngredients: baseIngredients }),
+          signal: AbortSignal.timeout(30000)
         });
         const res = await resp.json();
-        if (res.ok) {
-          setStato("Ecco 3 idee pronte per te:", 'ricette-stato');
-          outEl.innerText = res.ricette;
-          outEl.style.display = 'block';
-        } else {
+
+        if (!res.ok) {
           setStato("Errore AI: " + (res.error || 'sconosciuto'), 'ricette-stato');
+          return;
         }
+
+        setStato("✨ Ecco 3 idee pronte per te:", 'ricette-stato');
+        outEl.style.background = 'transparent';
+        outEl.style.border = 'none';
+        outEl.style.padding = '0';
+        outEl.style.whiteSpace = 'normal';
+
+        if (Array.isArray(res.ricette)) {
+          outEl.innerHTML = res.ricette.map((r, idx) => {
+            const urgentiHtml = (r.ingredientiUrgenti || []).map(i => `<span class="tag-urgente">🔥 ${i}</span>`).join('');
+            const altriHtml = (r.altriIngredienti || []).map(i => `<span class="tag-base">${i}</span>`).join('');
+            const stepsHtml = (r.passaggi || []).map(s => `<li>${s}</li>`).join('');
+
+            return `
+              <div class="recipe-card">
+                <div class="recipe-header">
+                  <h3 class="recipe-title">${idx + 1}. ${r.titolo || 'Ricetta'}</h3>
+                  <span class="recipe-badge">⏱️ ${r.tempo || '20 min'}</span>
+                </div>
+                <div class="recipe-tags">
+                  ${urgentiHtml}
+                  ${altriHtml}
+                </div>
+                <ol class="recipe-steps">
+                  ${stepsHtml}
+                </ol>
+              </div>
+            `;
+          }).join('');
+        } else {
+          outEl.innerText = res.ricette;
+        }
+        outEl.style.display = 'block';
       } catch (err) {
-        setStato("Errore di rete: " + err.message, 'ricette-stato');
+        if (err.name === 'TimeoutError') {
+          setStato("⏱️ Richiesta troppo lenta, riprova tra un attimo.", 'ricette-stato');
+        } else {
+          setStato("Errore di rete: " + err.message, 'ricette-stato');
+        }
       }
     }
   </script>
