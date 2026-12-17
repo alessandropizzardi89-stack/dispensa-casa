@@ -818,7 +818,7 @@
       const oggiStr = new Date().toISOString().split('T')[0];
       if (localStorage.getItem('ultimaNotificaData') === oggiStr) return;
 
-      const urgenti = prodottiAttivi.filter(p => calcolaDiffGiorni(p.scadenza) <= 2);
+      const urgenti = prodottiAttivi.filter(p => p.posizione !== 'Medicinali' && calcolaDiffGiorni(p.scadenza) <= 2);
       if (urgenti.length === 0) return;
 
       const righe = urgenti.map(p => {
@@ -929,6 +929,9 @@
         Html5QrcodeSupportedFormats.EAN_8,
         Html5QrcodeSupportedFormats.UPC_A,
         Html5QrcodeSupportedFormats.UPC_E
+        Html5QrcodeSupportedFormats.CODE_39,
+        Html5QrcodeSupportedFormats.CODE_128,
+        Html5QrcodeSupportedFormats.ITF
       ];
       html5QrCode = new Html5Qrcode(readerId, { formatsToSupport: formats, verbose: false });
 
@@ -944,15 +947,17 @@
         }
       };
 
-      const onScanSuccess = (decodedText) => {
+     const onScanSuccess = (decodedText) => {
         const currentMode = scannerMode;
         chiudiScannerUI();
+        // I bollini farmaceutici italiani (Code 39) spesso iniziano con la lettera "A"
+        const codicePulito = String(decodedText || '').trim().replace(/^A(?=\d{8,9}$)/i, '');
         if (currentMode === 'dispensa') {
-          document.getElementById('ean').value = decodedText;
-          setStato("Codice rilevato: " + decodedText + " — ricerca...", 'stato');
+          document.getElementById('ean').value = codicePulito;
+          setStato("Codice rilevato: " + codicePulito + " — ricerca...", 'stato');
           cercaEAN();
         } else {
-          gestisciScanSupermercato(decodedText);
+          gestisciScanSupermercato(codicePulito);
         }
       };
 
@@ -1344,12 +1349,13 @@
     }
 
     function condividiWhatsApp() {
-      if (!prodottiAttivi || prodottiAttivi.length === 0) return alert("Non ci sono prodotti attivi.");
+    const soloCibo = prodottiAttivi.filter(p => p.posizione !== 'Medicinali');
+      if (soloCibo.length === 0) return alert("Non ci sono prodotti alimentari attivi.");
       const nomeCasa = localStorage.getItem('customCasaNome') || DEFAULT_CASA;
-      let selezionati = prodottiAttivi.filter(p => calcolaDiffGiorni(p.scadenza) <= 2);
+      let selezionati = soloCibo.filter(p => calcolaDiffGiorni(p.scadenza) <= 2);
       let intestazione = `⚠️ *${nomeCasa} — Da consumare / controllare:*\n`;
       if (selezionati.length === 0) {
-        selezionati = prodottiAttivi.slice(0, 5);
+        selezionati = soloCibo.slice(0, 5);
         intestazione = `🛒 *${nomeCasa} — Prossime scadenze:*\n`;
       }
       const righe = selezionati.map(p => {
@@ -1399,8 +1405,8 @@
         return;
       }
 
-      const filtrati = filtroCorrente === 'Tutti'
-        ? prodottiAttivi
+   const filtrati = filtroCorrente === 'Tutti'
+        ? prodottiAttivi.filter(p => p.posizione !== 'Medicinali')
         : prodottiAttivi.filter(p => p.posizione === filtroCorrente);
 
       if (filtrati.length === 0) {
@@ -1845,7 +1851,7 @@
           return;
         }
 
-        setStato("✨ Tocca gli ingredienti per spuntarli o + Spesa se ti mancano:", 'ricette-stato');
+        setStato("✨ Tocca gli ingredienti o i passaggi per spuntarli:", 'ricette-stato');
         outEl.style.background = 'transparent';
         outEl.style.border = 'none';
         outEl.style.padding = '0';
@@ -1858,10 +1864,9 @@
               return `<span class="ing-pill urgente" onclick="toggleIngredienteRicetta(this)">🔥 ${i}</span>`;
             }).join('');
 
-            const altriHtml = (r.altriIngredienti || []).map(i => {
-              const safeName = String(i).replace(/'/g, "\\'");
-              return `<span class="ing-pill base" onclick="toggleIngredienteRicetta(this)">${i} <button type="button" class="ing-add-cart" onclick="aggiungiIngredienteASpesa(event, '${safeName}')">+ Spesa</button></span>`;
-            }).join('');
+     const altriHtml = (r.altriIngredienti || []).map(i => {
+              return `<span class="ing-pill base" onclick="toggleIngredienteRicetta(this)">${i}</span>`;
+            }).join('');  
 
             const stepsHtml = (r.passaggi || []).map((s, sIdx) => `
               <li class="recipe-step-item" onclick="toggleStepRicetta(this)">
