@@ -96,7 +96,7 @@
     .hint { font-size: 12px; color: var(--muted); margin-top: -2px; margin-bottom: 8px; }
     #reader, #shop-reader { width: 100%; border-radius: 12px; overflow: hidden; margin-top: 12px; display: none; }
     .stato-bar { font-size: 12px; color: var(--primary-dark); font-weight: 600; margin: 8px 0 2px 0; min-height: 16px; }
-    .action-row { display: flex; gap: 8px; }
+    .action-row { display: flex; gap: 8px; flex-wrap: nowrap; }
     .riconosciuto-box {
       background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 12px;
       padding: 12px; margin: 10px 0 12px 0; display: none;
@@ -232,10 +232,7 @@
       justify-content: center;
       flex-shrink: 0;
     }
-    .recipe-title-wrap {
-      flex: 1;
-      min-width: 0;
-    }
+    .recipe-title-wrap { flex: 1; min-width: 0; }
     .recipe-title {
       font-size: 16px;
       font-weight: 800;
@@ -243,11 +240,7 @@
       margin: 0 0 6px 0;
       line-height: 1.3;
     }
-    .recipe-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .recipe-meta { display: flex; flex-wrap: wrap; gap: 6px; }
     .recipe-badge {
       background: #ede9fe;
       color: #5b21b6;
@@ -264,12 +257,7 @@
       color: #64748b;
       margin: 12px 0 8px 0;
     }
-    .recipe-ingredients {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 14px;
-    }
+    .recipe-ingredients { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
     .ing-pill {
       display: inline-flex;
       align-items: center;
@@ -292,27 +280,8 @@
       color: #334155;
       border: 1.5px solid #cbd5e1;
     }
-    .ing-pill.preso {
-      opacity: 0.45;
-      text-decoration: line-through;
-    }
-    .ing-add-cart {
-      background: #e0e7ff;
-      color: #3730a3;
-      border: none;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 6px;
-      margin-left: 2px;
-      cursor: pointer;
-      width: auto;
-    }
-    .recipe-steps {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
+    .ing-pill.preso { opacity: 0.45; text-decoration: line-through; }
+    .recipe-steps { list-style: none; margin: 0; padding: 0; }
     .recipe-step-item {
       display: flex;
       align-items: flex-start;
@@ -346,9 +315,7 @@
       margin-top: 1px;
       flex-shrink: 0;
     }
-    .recipe-step-item.fatto .step-num {
-      background: #22c55e;
-    }
+    .recipe-step-item.fatto .step-num { background: #22c55e; }
   </style>
 </head>
 <body>
@@ -425,9 +392,11 @@
       <div class="card">
         <div class="section-title">Aggiungi in Inventario / Medicinali</div>
         <div class="action-row">
-          <button id="btn-scan" type="button" onclick="toggleScanner('dispensa')">📷 Scansiona Codice</button>
+          <button id="btn-scan" type="button" onclick="toggleScanner('dispensa')" style="font-size:14px; padding:11px 8px;">📷 Codice</button>
           <button id="btn-torch" type="button" class="secondary" style="width:auto; display:none;" onclick="toggleTorcia()">🔦</button>
-          <button type="button" class="outline" style="width:auto; white-space:nowrap;" onclick="apriSelettoreScontrino()">🧾 Scontrino</button>
+          <button type="button" class="outline" style="width:auto; white-space:nowrap; font-size:14px; padding:11px 10px;" onclick="apriSelettoreFotoProdotto()">📸 Foto AI</button>
+          <button type="button" class="outline" style="width:auto; white-space:nowrap; font-size:14px; padding:11px 10px;" onclick="apriSelettoreScontrino()">🧾 Scontrino</button>
+          <input type="file" id="file-prodotto-ai" accept="image/*" capture="environment" style="display:none;" onchange="identificaDaFoto(this)">
           <input type="file" id="file-scontrino" accept="image/*" capture="environment" style="display:none;" onchange="elaboraScontrino(this)">
         </div>
 
@@ -618,10 +587,11 @@
 
     function isTestoMedicinale(nome) {
       const t = String(nome || '').toLowerCase();
-      return /tachipirina|oki|brufen|nurofen|moment|aspirina|aulin|voltaren|bentelan|augmentin|antibiotic|sciroppo|compresse|capsule|bustine|collirio|spray nasale|pomata|cerotti|paracetamolo|ibuprofene|ketoprofene|fermenti lattici|enterogermina|integrator|vitamin|medicinal|farmac/.test(t);
+      return /tachipirina|oki|brufen|nurofen|moment|aspirina|aulin|voltaren|bentelan|augmentin|antibiotic|sciroppo|compresse|capsule|bustine|collirio|spray nasale|pomata|cerotti|paracetamolo|ibuprofene|ketoprofene|imodium|loperamide|gaviscon|maalox|buscopan|plasil|enterogermina|fermenti lattici|integrator|vitamin|medicinal|farmac/.test(t);
     }
 
-    function getEmojiProdotto(nome) {
+    function getEmojiProdotto(nome, posizione) {
+      if (String(posizione || '').trim().toLowerCase() === 'medicinali') return '💊';
       const t = String(nome || '').toLowerCase();
       if (isTestoMedicinale(t)) return '💊';
       if (/coca|fanta|sprite|cola|bibita|tè freddo|chinotto/.test(t)) return '🥤';
@@ -694,22 +664,20 @@
       if (/pisell/.test(t)) return '🫛';
       if (/kiwi/.test(t)) return '🥝';
       if (/frutta/.test(t)) return '🍏';
-      if (/broccol|cavolfior|/.test(t)) return '🥦';
+      if (/broccol|cavolfior/.test(t)) return '🥦';
       if (/pop corn/.test(t)) return '🍿';
       if (/spiedin/.test(t)) return '🍡';
       if (/pollo|tacchino/.test(t)) return '🍗';
       if (/omogeneizzati|bambin/.test(t)) return '🍼';
-      if (/miele/.test(t)) return '🍯';
-      if (/mela|mele|/.test(t)) return '🍎';
-      
+      if (/mela|mele/.test(t)) return '🍎';
       return '📦';
     }
 
-    function renderAvatarProdotto(nome, imageUrl) {
+    function renderAvatarProdotto(nome, imageUrl, posizione) {
       if (imageUrl) {
         return `<img class="prod-mini-thumb" src="${imageUrl}" alt="" onerror="this.style.display='none'">`;
       }
-      return `<div class="prod-emoji-box">${getEmojiProdotto(nome)}</div>`;
+      return `<div class="prod-emoji-box">${getEmojiProdotto(nome, posizione)}</div>`;
     }
 
     // ==========================================
@@ -972,10 +940,9 @@
         }
       };
 
-     const onScanSuccess = (decodedText) => {
+      const onScanSuccess = (decodedText) => {
         const currentMode = scannerMode;
         chiudiScannerUI();
-        // I bollini farmaceutici italiani (Code 39) spesso iniziano con la lettera "A"
         const codicePulito = String(decodedText || '').trim().replace(/^A(?=\d{8,9}$)/i, '');
         if (currentMode === 'dispensa') {
           document.getElementById('ean').value = codicePulito;
@@ -1012,7 +979,7 @@
     function chiudiScannerUI() {
       scannerMode = null;
       torciaAccesa = false;
-      document.getElementById('btn-scan').innerText = '📷 Scansiona Codice';
+      document.getElementById('btn-scan').innerText = '📷 Codice';
       document.getElementById('btn-scan').style.background = 'var(--primary)';
       document.getElementById('btn-torch').style.display = 'none';
       document.getElementById('btn-torch').innerText = '🔦';
@@ -1024,6 +991,57 @@
           html5QrCode.clear().catch(() => {});
           html5QrCode = null;
         });
+      }
+    }
+
+    // ==========================================
+    // RICONOSCIMENTO PRODOTTO / MEDICINALE DA FOTO AI
+    // ==========================================
+    function apriSelettoreFotoProdotto() {
+      document.getElementById('file-prodotto-ai').click();
+    }
+
+    async function identificaDaFoto(input) {
+      if (!input.files || !input.files[0]) return;
+      const file = input.files[0];
+      setStato("🤖 Analisi foto in corso (riconoscimento prodotto/farmaco)...");
+
+      try {
+        const base64 = await comprimiImmagine(file, 1024, 0.82);
+        const resp = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'identifyProduct',
+            casaId: currentCasaId,
+            imageBase64: base64,
+            mimeType: 'image/jpeg'
+          })
+        });
+        const res = await resp.json();
+        input.value = "";
+
+        if (!res.ok || !res.prodotto) {
+          setStato("Errore riconoscimento foto: " + (res.error || "riprova"));
+          return;
+        }
+
+        const p = res.prodotto;
+        const nome = p.nome || '';
+        const isMed = p.posizione === 'Medicinali' || isTestoMedicinale(nome);
+        const pos = isMed ? 'Medicinali' : (p.posizione || 'Dispensa');
+        const stima = p.giorniStimati ? { categoria: pos, giorni: p.giorniStimati } : null;
+
+        mostraBoxRiconosciuto(nome, pos, '', 'Foto AI riconosciuta', stima);
+        if (p.scadenza && /^\d{4}-\d{2}-\d{2}$/.test(p.scadenza)) {
+          document.getElementById('scadenza').value = p.scadenza;
+          setStato("✅ Riconosciuto! Nome e scadenza già compilati.");
+        } else {
+          setStato("✅ Riconosciuto! Controlla la scadenza e salva.");
+        }
+      } catch (err) {
+        input.value = "";
+        setStato("Errore analisi foto: " + err.message);
       }
     }
 
@@ -1058,9 +1076,9 @@
           document.getElementById('prodotto').value = "";
           if (res.isMedicinale || res.posizione === 'Medicinali') {
             attivaModalitaMedicinaleAuto();
-            setStato("💊 Codice farmaco rilevato: scrivi il nome e la scadenza.");
+            setStato("💊 Codice farmaco rilevato: scrivi il nome o usa 'Foto AI'.");
           } else {
-            setStato("Codice nuovo: scrivi il nome e scegli il luogo.");
+            setStato("Codice nuovo: scrivi il nome o usa 'Foto AI'.");
           }
           document.getElementById('prodotto').focus();
         }
@@ -1374,7 +1392,7 @@
     }
 
     function condividiWhatsApp() {
-    const soloCibo = prodottiAttivi.filter(p => p.posizione !== 'Medicinali');
+      const soloCibo = prodottiAttivi.filter(p => p.posizione !== 'Medicinali');
       if (soloCibo.length === 0) return alert("Non ci sono prodotti alimentari attivi.");
       const nomeCasa = localStorage.getItem('customCasaNome') || DEFAULT_CASA;
       let selezionati = soloCibo.filter(p => calcolaDiffGiorni(p.scadenza) <= 2);
@@ -1416,7 +1434,7 @@
         }
         container.innerHTML = prodottiConsumati.map(p => `
           <div class="item">
-            ${renderAvatarProdotto(p.prodotto, p.imageUrl)}
+            ${renderAvatarProdotto(p.prodotto, p.imageUrl, p.posizione)}
             <div style="flex:1; min-width:0;">
               <strong>${p.prodotto}</strong>
               <div class="meta">${p.posizione} • Finito il ${p.dataConsumo || 'di recente'}</div>
@@ -1430,7 +1448,7 @@
         return;
       }
 
-   const filtrati = filtroCorrente === 'Tutti'
+      const filtrati = filtroCorrente === 'Tutti'
         ? prodottiAttivi.filter(p => p.posizione !== 'Medicinali')
         : prodottiAttivi.filter(p => p.posizione === filtroCorrente);
 
@@ -1450,7 +1468,7 @@
 
         return `
           <div class="item">
-            ${renderAvatarProdotto(p.prodotto, p.imageUrl)}
+            ${renderAvatarProdotto(p.prodotto, p.imageUrl, p.posizione)}
             <div style="flex:1; min-width:0;">
               <strong>${p.prodotto}</strong>
               <div class="meta">
@@ -1531,7 +1549,7 @@
 
       box.innerHTML = matches.map((m, idx) => `
         <div class="autocomplete-item" onclick="selezionaDaCatalogo(${idx}, '${q.replace(/'/g, "\\'")}')">
-          ${renderAvatarProdotto(m.prodotto, m.imageUrl)}
+          ${renderAvatarProdotto(m.prodotto, m.imageUrl, m.posizione)}
           <div style="flex:1; min-width:0;">
             <strong style="font-size:14px; display:block;">${m.prodotto}</strong>
             <span style="font-size:11px; color:#64748b;">${m.ean ? 'EAN: ' + m.ean : 'Salvato in memoria'}</span>
@@ -1718,7 +1736,7 @@
       } else {
         boxDaComprare.innerHTML = daComprare.map(v => `
           <div class="item">
-            ${renderAvatarProdotto(v.prodotto, v.imageUrl)}
+            ${renderAvatarProdotto(v.prodotto, v.imageUrl, v.posizione)}
             <div style="flex:1; min-width:0;">
               <strong>${v.prodotto}</strong>
               <div class="meta">${v.ean ? 'EAN ' + v.ean + ' • ' : ''}aggiunto da ${v.aggiuntoDa}</div>
@@ -1740,7 +1758,7 @@
         boxCarrello.innerHTML = nelCarrello.map(v => `
           <div class="cart-item" data-row="${v.row}" data-ean="${v.ean || ''}" data-img="${v.imageUrl || ''}">
             <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
-              ${renderAvatarProdotto(v.prodotto, v.imageUrl)}
+              ${renderAvatarProdotto(v.prodotto, v.imageUrl, v.posizione)}
               <input type="text" class="cart-nome" value="${v.prodotto.replace(/"/g, '&quot;')}" style="margin:0; padding:7px 8px; font-size:15px; font-weight:600; flex:1;">
               <button type="button" class="small secondary" onclick="cambiaStatoSpesa(${v.row}, 'DaComprare')">↩</button>
             </div>
@@ -1838,23 +1856,6 @@
       }
     }
 
-    async function aggiungiIngredienteASpesa(event, nomeIngrediente) {
-      event.stopPropagation();
-      const btn = event.target;
-      const nomePulito = nomeIngrediente.replace(/\s*\(.*?\)\s*/g, '').replace(/\s+\d+\s*(g|gr|kg|ml|l|cucchiai|pz)\b/gi, '').trim();
-      btn.disabled = true;
-      btn.innerText = '⏳';
-      try {
-        await eseguiAggiuntaSpesa(nomePulito, '', 'Dispensa', '');
-        btn.innerText = '✓ In lista';
-        btn.style.background = '#dcfce7';
-        btn.style.color = '#166534';
-      } catch (e) {
-        btn.innerText = 'Errore';
-        btn.disabled = false;
-      }
-    }
-
     async function generaRicette() {
       const baseIngredients = document.getElementById('base-ingredients').value.trim();
       const outEl = document.getElementById('ricette-output');
@@ -1867,7 +1868,7 @@
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({ action: 'recipes', casaId: currentCasaId, baseIngredients: baseIngredients }),
-          signal: AbortSignal.timeout(30000)
+          signal: AbortSignal.timeout(45000)
         });
         const res = await resp.json();
 
@@ -1889,9 +1890,9 @@
               return `<span class="ing-pill urgente" onclick="toggleIngredienteRicetta(this)">🔥 ${i}</span>`;
             }).join('');
 
-     const altriHtml = (r.altriIngredienti || []).map(i => {
+            const altriHtml = (r.altriIngredienti || []).map(i => {
               return `<span class="ing-pill base" onclick="toggleIngredienteRicetta(this)">${i}</span>`;
-            }).join('');  
+            }).join('');
 
             const stepsHtml = (r.passaggi || []).map((s, sIdx) => `
               <li class="recipe-step-item" onclick="toggleStepRicetta(this)">
