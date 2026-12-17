@@ -708,7 +708,7 @@
       const membriRaw = localStorage.getItem('customMembri');
       const membri = membriRaw ? membriRaw.split(',').map(m => m.trim()).filter(Boolean) : DEFAULT_MEMBRI;
 
-      document.getElementById('app-title').innerText = "🛒 " + nomeCasa;
+      document.getElementById('app-title').innerText = "🚪 " + nomeCasa;
       document.title = nomeCasa;
 
       const sel = document.getElementById('utente');
@@ -1007,7 +1007,7 @@
       setStato("🤖 Analisi foto in corso (riconoscimento prodotto/farmaco)...");
 
       try {
-        const base64 = await comprimiImmagine(file, 1024, 0.82);
+        const base64 = await comprimiImmagine(file, 640, 0.72);
         const resp = await fetch(API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -1016,7 +1016,8 @@
             casaId: currentCasaId,
             imageBase64: base64,
             mimeType: 'image/jpeg'
-          })
+          }),
+          signal: AbortSignal.timeout(25000)
         });
         const res = await resp.json();
         input.value = "";
@@ -1041,7 +1042,11 @@
         }
       } catch (err) {
         input.value = "";
-        setStato("Errore analisi foto: " + err.message);
+        if (err.name === 'TimeoutError') {
+          setStato("⏱️ Analisi troppo lenta (timeout 25s). Riprova o inserisci il nome a mano.");
+        } else {
+          setStato("Errore analisi foto: " + err.message);
+        }
       }
     }
 
