@@ -402,7 +402,7 @@
       <label>Posizione</label>
       <select id="edit-posizione">
         <option value="Frigo">❄️ Frigo</option>
-        <option value="Dispensa">🗄️ Dispensa</option>
+        <option value="Dispensa">🚪 Dispensa</option>
         <option value="Medicinali">💊 Medicinali</option>
         <option value="Lavoro">💼 Lavoro</option>
       </select>
@@ -476,7 +476,7 @@
           <label>Dove lo conservi?</label>
           <div class="pos-pills" id="pos-pills">
             <button type="button" class="pos-pill" data-pos="Frigo" onclick="selezionaPosizione('Frigo')">❄️ Frigo</button>
-            <button type="button" class="pos-pill active" data-pos="Dispensa" onclick="selezionaPosizione('Dispensa')">🗄️ Dispensa</button>
+            <button type="button" class="pos-pill active" data-pos="Dispensa" onclick="selezionaPosizione('Dispensa')">🚪 Dispensa</button>
             <button type="button" class="pos-pill" data-pos="Medicinali" onclick="selezionaPosizione('Medicinali')">💊 Medicinali</button>
             <button type="button" class="pos-pill" data-pos="Lavoro" onclick="selezionaPosizione('Lavoro')">💼 Lavoro</button>
           </div>
@@ -498,7 +498,7 @@
         <div class="filters">
           <button type="button" class="active" onclick="filtra('Tutti', this)">Tutti</button>
           <button type="button" onclick="filtra('Frigo', this)">❄️ Frigo</button>
-          <button type="button" onclick="filtra('Dispensa', this)">🗄️ Dispensa</button>
+          <button type="button" onclick="filtra('Dispensa', this)">🚪 Dispensa</button>
           <button type="button" onclick="filtra('Medicinali', this)">💊 Medicinali</button>
           <button type="button" onclick="filtra('Lavoro', this)">💼 Lavoro</button>
           <button type="button" onclick="filtra('Consumati', this)">🗑️ Consumati</button>
@@ -625,6 +625,7 @@
       const t = String(nome || '').toLowerCase();
       if (isTestoMedicinale(t)) return '💊';
       if (/coca|fanta|sprite|cola|bibita|tè freddo|chinotto/.test(t)) return '🥤';
+      if (/the caldo/.test(t)) return '🍵';
       if (/acqua/.test(t)) return '💧';
       if (/birra/.test(t)) return '🍺';
       if (/vino/.test(t)) return '🍷';
@@ -636,7 +637,7 @@
       if (/yogurt|kefir|ricotta|stracchino|fresco|philadelphia|robiola/.test(t)) return '🥣';
       if (/latte|milk/.test(t)) return '🥛';
       if (/budino|dessert/.test(t)) return '🍮';
-      if (/formaggio|parmigiano|grana|pecorino|cheddar|emmental|biraghi/.test(t)) return '🧀';
+      if (/formaggio|parmigiano|grana|pecorino|cheddar|emmental|biraghi|asiago|auricchio|toma/.test(t)) return '🧀';
       if (/uova|uovo/.test(t)) return '🥚';
       if (/carne|pollo|manzo|suino|hamburger|macinato|bistecca|polpette|salsiccia/.test(t)) return '🥩';
       if (/prosciutto|salame|bresaola|mortadella|affettat|salumi|speck|pancetta/.test(t)) return '🥓';
@@ -647,17 +648,27 @@
       if (/biscott|merendin|cereali|fette biscottate|gocciol|panettone|pandoro/.test(t)) return '🍪';
       if (/cioccolat|nutella|kinder|ferrero|snack/.test(t)) return '🍫';
       if (/pomodor/.test(t)) return '🍅';
+      if (/peperoncin/.test(t)) return '🌶️';
+      if (/uva/.test(t)) return '🍇';
       if (/sushi|sashimi/.test(t)) return '🍣';
       if (/scatolett|passata|pelati|scatol/.test(t)) return '🥫';
-      if (/insalata|verdura|zucchin|spinaci/.test(t)) return '🥬';
-      if (/mela|mele|banan|aranc|frutta|fragol/.test(t)) return '🍎';
+      if (/insalata|verdura|spinaci|finocchi|radicchio/.test(t)) return '🥬';
+      if (/mela|mele|/.test(t)) return '🍎';
+      if (/banan/.test(t)) return '🍌';
+      if (/pera|pere/.test(t)) return '🍐';
+      if (/pesch/.test(t)) return '🍑';
+      if (/ciliegi/.test(t)) return '🍒';
+      if (/fragol/.test(t)) return '🍓';
       if (/anguri/.test(t)) return '🍉';
+      if (/melanzan/.test(t)) return '🍆';
+      if (/aranc|mandarin|pompelm/.test(t)) return '🍊';
+      if (/mirtill|bosco/.test(t)) return '🫐';
       if (/gamber/.test(t)) return '🦐';
-      if (/olio/.test(t)) return '🏺';
+      if (/olio/.test(t)) return '🛢️';
       if (/oliv/.test(t)) return '🫒';
       if (/surgelat|gelat/.test(t)) return '🧊';
       if (/salviette|igienica|fazzolett/.test(t)) return '🧻';
-      if (/arachidi|nocciolin|noc|anacard/.test(t)) return '🥜';
+      if (/arachidi|nocciolin|noc|anacard|secca/.test(t)) return '🥜';
       if (/castagn/.test(t)) return '🌰';
       if (/pizza/.test(t)) return '🍕';
       if (/fung/.test(t)) return '🍄‍🟫';
@@ -669,13 +680,28 @@
       if (/pannocchi/.test(t)) return '🌽';
       if (/cornett|croissant/.test(t)) return '🥐';
       if (/gomme da masticare|cicles|gum|xilitol|caramell/.test(t)) return '🍬';
-      if (/soffritto/.test(t)) return '🫕';
+      if (/soffritto/.test(t)) return '🥘';
       if (/carot/.test(t)) return '🥕';
       if (/peperon/.test(t)) return '🫑';
-      if (/sapone|bagnoschiuma|shampoo|detersivo/.test(t)) return '🫧';
+      if (/sapone|bagnoschiuma|shampoo|detersivo/.test(t)) return '🧴';
       if (/spazzolin|dentifricio/.test(t)) return '🪥';
       if (/ravanell|rap|barbabiet/.test(t)) return '🫜';
       if (/sale|pepe|zucchero/.test(t)) return '🧂';
+      if (/cipoll/.test(t)) return '🧅';
+      if (/aglio/.test(t)) return '🧄';
+      if (/zucchin|cetriol/.test(t)) return '🥒';
+      if (/limon/.test(t)) return '🍋';
+      if (/ananas/.test(t)) return '🍍';
+      if (/pisell/.test(t)) return '🫛';
+      if (/kiwi/.test(t)) return '🥝';
+      if (/frutta/.test(t)) return '🍏';
+      if (/broccol|cavolfior|/.test(t)) return '🥦';
+      if (/pop corn/.test(t)) return '🍿';
+      if (/spiedin/.test(t)) return '🍡';
+      if (/pollo|tacchino/.test(t)) return '🍗';
+      if (/omogeneizzati|bambin/.test(t)) return '🍼';
+      if (/miele/.test(t)) return '🍯';
+      
       
       return '📦';
     }
@@ -1259,7 +1285,7 @@
               <div style="display:flex; gap:6px;">
                 <select class="ocr-pos" style="margin:0; padding:6px; font-size:13px;">
                   <option value="Frigo" ${art.posizione === 'Frigo' ? 'selected' : ''}>❄️ Frigo</option>
-                  <option value="Dispensa" ${art.posizione === 'Dispensa' ? 'selected' : ''}>🗄️ Dispensa</option>
+                  <option value="Dispensa" ${art.posizione === 'Dispensa' ? 'selected' : ''}>🚪 Dispensa</option>
                   <option value="Medicinali" ${art.posizione === 'Medicinali' ? 'selected' : ''}>💊 Medicinali</option>
                   <option value="Lavoro" ${art.posizione === 'Lavoro' ? 'selected' : ''}>💼 Lavoro</option>
                 </select>
@@ -1431,7 +1457,7 @@
               <div class="meta">
                 <select class="move-select" onchange="sposta(${p.row}, this.value)">
                   <option value="Frigo" ${p.posizione === 'Frigo' ? 'selected' : ''}>❄️ Frigo</option>
-                  <option value="Dispensa" ${p.posizione === 'Dispensa' ? 'selected' : ''}>🗄️ Dispensa</option>
+                  <option value="Dispensa" ${p.posizione === 'Dispensa' ? 'selected' : ''}>🚪 Dispensa</option>
                   <option value="Medicinali" ${p.posizione === 'Medicinali' ? 'selected' : ''}>💊 Medicinali</option>
                   <option value="Lavoro" ${p.posizione === 'Lavoro' ? 'selected' : ''}>💼 Lavoro</option>
                 </select>
